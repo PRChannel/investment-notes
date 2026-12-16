@@ -3,35 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>概览 · 投资笔记</title>
-<meta name="description" content="个人投资组合跟踪：持仓财报分析、指数估值分位、决策日志与数据方法论">
+<title>首页 · 杨小乐投资笔记</title>
+<meta name="description" content="一个普通投资者的长期记录。数据只取官方一手源，决策写下来，事后复盘。">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/echarts.min.js"></script>
 </head>
 <body>
-<header class="topbar"><div class="topbar-in">
-<a class="logo" href="index.html">投资<i>·</i>笔记</a>
-<nav class="nav"><a href="index.html" class="active">概览</a><a href="portfolio.html">组合</a><a href="holdings.html">持仓分析</a><a href="market.html">市场估值</a><a href="decisions.html">决策日志</a><a href="methodology.html">方法论</a><a href="reports/all-in-one-20261216.html">40 万资产配置方案<span class="dot">终版</span></a></nav>
-<span class="topdate">更新于 2026-12-16</span>
-</div></header>
-<section class="hero"><div class="hero-in"><div class="eyebrow">Investment Notes</div><h1>投资笔记</h1><p>个人投资组合的持续跟踪记录。所有数据取自中证指数公司、中国债券信息网、交易所定期报告等一手源，不采信新闻稿与营销稿。</p><div class="rule"></div></div></section><div class="kpis"><div class="kpi-grid"><div class="kpi"><div class="k-label">总可投资资金</div><div class="k-val">¥400,000</div><div class="k-note">含待转入 ¥200,000</div></div><div class="kpi"><div class="k-label">已投金额</div><div class="k-val">¥36,762</div><div class="k-note">占 9.19%</div></div><div class="kpi"><div class="k-label">目标权益占比</div><div class="k-val">69.2%</div><div class="k-note">沪深300 + A500 + 存量</div></div><div class="kpi"><div class="k-label">沪深300 PE</div><div class="k-val">13.16</div><div class="k-note">近五年分位 72.8%</div></div></div></div>
-<main class="main"><h2>目录</h2><div class="cards"><a class="card" href="portfolio.html"><div class="c-idx">01</div><h3>组合总览</h3><p>持仓明细、目标配置、执行进度与定投节奏</p></a><a class="card" href="holdings.html"><div class="c-idx">02</div><h3>持仓财报分析</h3><p>7 只标的逐个财务分析：营收、利润、ROE、股息与估值</p></a><a class="card" href="market.html"><div class="c-idx">03</div><h3>市场估值</h3><p>指数估值分位、利率环境与股债利差</p></a><a class="card" href="decisions.html"><div class="c-idx">04</div><h3>决策日志</h3><p>每次决策的依据、数据与事后复盘</p></a><a class="card" href="methodology.html"><div class="c-idx">05</div><h3>方法论与数据源</h3><p>官方接口清单、口径陷阱与避坑记录</p></a><a class="card" href="reports/all-in-one-20261216.html"><div class="c-idx">06</div><h3>40 万资产配置方案</h3><p>终版完整报告（含交互图表）</p></a></div>
-
-
-<h2>核心原则</h2>
-<ol>
-<li><strong>只用一手数据源</strong>：中证指数公司官方 API、中国债券信息网、交易所披露的定期报告。第三方平台的预计算分位数一律不用。</li>
-<li><strong>决策前先确认真实持仓规模</strong>：同一个事实（如费率差 0.40%/年）在不同规模下结论完全相反。</li>
-<li><strong>图表数据必须来自接口返回</strong>：禁止手写填充。</li>
-<li><strong>区分"相对便宜"和"绝对便宜"</strong>：股债利差高可能来自债券端而非股票端。</li>
-</ol>
-
-<hr>
-<blockquote>
-<p>本笔记内容基于公开数据和量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。</p>
-</blockquote></main>
-<footer class="foot">
-<b>数据来源</b>　中证指数公司 · 中国债券信息网 · 深交所 / 上交所 · 天天基金 · 腾讯行情<br>
-<b>说明</b>　本站为个人投资记录，基于公开数据与量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。
-</footer>
+<header class="site-head"><div class="site-head-in"><a class="site-name" href="index.html">杨小乐投资笔记</a><nav class="menu"><a href="index.html" class="on">首页</a><a href="archive.html">归档</a><a href="about.html">关于</a></nav></div></header>
+<main class="wrap"><section class="intro"><h1>杨小乐投资笔记</h1><p>一个普通投资者的长期记录。数据只取官方一手源，决策写下来，事后复盘。</p></section><div class="sec-title">全部文章</div><ul class="post-list"><li class="post-item"><div class="post-top"><span>2026-12-16</span><span class="post-cat">配置方案</span><span class="post-pin">置顶</span></div><h2><a href="posts/allocation-plan.html">40 万资产配置方案</a></h2><p>权益 69% / 稳健 22.5% / 应急 7.5% / 机动 0.8%。钱分两批到，所以执行分两段：先用完账户现金 16.3 万，20 万转入后权益剩余 19.7 万分 12 个月定投，每月 1.64 万。</p></li><li class="post-item"><div class="post-top"><span>2026-12-16</span><span class="post-cat">持仓分析</span></div><h2><a href="posts/holdings-analysis.html">持仓财报分析</a></h2><p>7 只标的逐个过财务：营收、利润、ROE、毛利率、股息与估值。结论是组合加权 PE 16.90，比沪深300 贵 28%。</p></li><li class="post-item"><div class="post-top"><span>2026-12-16</span><span class="post-cat">组合记录</span></div><h2><a href="posts/portfolio.html">组合总览</a></h2><p>持仓明细、目标配置、当前执行进度与定投节奏。这是整个组合的底账。</p></li><li class="post-item"><div class="post-top"><span>2026-12-16</span><span class="post-cat">市场观察</span></div><h2><a href="posts/market-valuation.html">市场估值快照</a></h2><p>沪深300、A500、中证500 等指数的估值分位，10 年国债利率环境与股债利差。</p></li><li class="post-item"><div class="post-top"><span>2026-12-16</span><span class="post-cat">决策记录</span></div><h2><a href="posts/decision-log.html">决策日志</a></h2><p>每一次买入、卖出、换仓的依据与数据。写下来是为了半年后能回头看自己当初怎么想的。</p></li><li class="post-item"><div class="post-top"><span>2026-12-16</span><span class="post-cat">方法论</span></div><h2><a href="posts/methodology.html">方法论与数据源</a></h2><p>官方接口清单、口径陷阱与避坑记录。第一次报告因采信营销稿导致 6 处数据错误，这里记下教训。</p></li></ul></main>
+<footer class="site-foot"><div class="site-foot-in">
+杨小乐投资笔记 · 记录于 2026-12-16<br>
+数据来源：中证指数公司、中国债券信息网、深交所 / 上交所、天天基金、腾讯行情。<br>
+本站为个人投资记录，基于公开数据与量化分析，不构成投资建议。市场有风险，投资需谨慎。
+</div></footer>
 </body>
 </html>

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""把 investment-notes 渲染成静态站点（GitHub Pages 用）。
+"""把 investment-notes 渲染成博客站点（GitHub Pages 用）。
 
 用法: python3 build_site.py
 产物: docs/
@@ -17,162 +17,273 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 WORKSPACE = os.path.dirname(ROOT)
 OUT = os.path.join(ROOT, "docs")
 
-PAGES = [
-    ("index", "README.md", "概览"),
-    ("portfolio", "PORTFOLIO.md", "组合"),
-    ("holdings", "HOLDINGS-ANALYSIS.md", "持仓分析"),
-    ("market", "MARKET.md", "市场估值"),
-    ("decisions", "DECISIONS.md", "决策日志"),
-    ("methodology", "METHODOLOGY.md", "方法论"),
+SITE_NAME = "杨小乐投资笔记"
+SITE_DESC = "一个普通投资者的长期记录。数据只取官方一手源，决策写下来，事后复盘。"
+TODAY = date.today().isoformat()
+
+# 博文：(slug, 源文件, 标题, 分类, 日期, 摘要, 是否置顶)
+POSTS = [
+    ("allocation-plan", "REPORT", "40 万资产配置方案",
+     "配置方案", "2026-12-16",
+     "权益 69% / 稳健 22.5% / 应急 7.5% / 机动 0.8%。钱分两批到，所以执行分两段：先用完账户现金 16.3 万，20 万转入后权益剩余 19.7 万分 12 个月定投，每月 1.64 万。",
+     True),
+    ("holdings-analysis", "HOLDINGS-ANALYSIS.md", "持仓财报分析",
+     "持仓分析", "2026-12-16",
+     "7 只标的逐个过财务：营收、利润、ROE、毛利率、股息与估值。结论是组合加权 PE 16.90，比沪深300 贵 28%。",
+     False),
+    ("portfolio", "PORTFOLIO.md", "组合总览",
+     "组合记录", "2026-12-16",
+     "持仓明细、目标配置、当前执行进度与定投节奏。这是整个组合的底账。",
+     False),
+    ("market-valuation", "MARKET.md", "市场估值快照",
+     "市场观察", "2026-12-16",
+     "沪深300、A500、中证500 等指数的估值分位，10 年国债利率环境与股债利差。",
+     False),
+    ("decision-log", "DECISIONS.md", "决策日志",
+     "决策记录", "2026-12-16",
+     "每一次买入、卖出、换仓的依据与数据。写下来是为了半年后能回头看自己当初怎么想的。",
+     False),
+    ("methodology", "METHODOLOGY.md", "方法论与数据源",
+     "方法论", "2026-12-16",
+     "官方接口清单、口径陷阱与避坑记录。第一次报告因采信营销稿导致 6 处数据错误，这里记下教训。",
+     False),
 ]
 
-REPORTS = [
-    ("40万资产配置方案_完整版_20261216.html", "all-in-one-20261216.html",
-     "40 万资产配置方案", "终版"),
-]
-
-# 首页 KPI
-KPIS = [
-    ("总可投资资金", "¥400,000", "含待转入 ¥200,000"),
-    ("已投金额", "¥36,762", "占 9.19%"),
-    ("目标权益占比", "69.2%", "沪深300 + A500 + 存量"),
-    ("沪深300 PE", "13.16", "近五年分位 72.8%"),
-]
+REPORT_SRC = "40万资产配置方案_完整版_20261216.html"
 
 CSS = """
 :root{
-  --paper:#ffffff; --panel:#ffffff; --ink:#14181d; --ink2:#3b444e;
-  --sub:#6a737d; --faint:#9aa2ab; --line:#e8e9ec; --line2:#f2f3f5;
-  --gold:#9a7b3f; --gold-soft:#faf6ee; --navy:#1c3a5e; --navy-soft:#f3f6fa;
-  --up:#b3261e; --down:#1b7a3d;
-  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,"Times New Roman",serif;
-  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
-  --maxw:900px;
+  --ink:#1f2329; --ink2:#4a515a; --sub:#6b7280; --faint:#9aa1ab;
+  --line:#ebedf0; --line2:#f3f4f6; --accent:#2563a8; --accent-soft:#f2f6fb;
+  --up:#c0392b; --down:#1e8449;
+  --maxw:800px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.85 var(--sans);
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-a{color:var(--navy);text-decoration:none;border-bottom:1px solid rgba(28,58,94,.22);transition:border-color .15s,color .15s}
-a:hover{border-bottom-color:var(--navy)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);
+  font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
 
-/* ── 顶部 ── */
-.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);
-  backdrop-filter:saturate(180%) blur(12px);-webkit-backdrop-filter:saturate(180%) blur(12px);
-  border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1180px;margin:0 auto;padding:0 28px;height:56px;display:flex;align-items:center;gap:30px}
-.logo{font:600 15px/1 var(--serif);letter-spacing:.14em;color:var(--ink);border:0;white-space:nowrap}
-.logo i{font-style:normal;color:var(--gold)}
-.nav{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav a{font-size:13.5px;color:var(--sub);padding:7px 10px;border:0;white-space:nowrap;position:relative;
-  transition:color .15s}
-.nav a:hover{color:var(--ink)}
-.nav a.active{color:var(--ink);font-weight:600}
-.nav a.active::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--gold)}
-.nav a .dot{color:var(--gold);margin-left:5px;font-size:11px}
-.topdate{font-size:12px;color:var(--faint);letter-spacing:.04em;white-space:nowrap}
+/* ── 页头 ── */
+.site-head{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:30}
+.site-head-in{max-width:1040px;margin:0 auto;padding:0 24px;height:60px;
+  display:flex;align-items:center;gap:32px}
+.site-name{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
+.site-name:hover{text-decoration:none}
+.menu{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.menu a{color:var(--ink2);padding:4px 0;border-bottom:2px solid transparent}
+.menu a:hover{color:var(--ink);text-decoration:none}
+.menu a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
 
-/* ── 封面 ── */
-.hero{background:#fff;padding:70px 28px 30px;position:relative}
-.hero::before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;
-  background:linear-gradient(90deg,var(--navy) 0%,var(--gold) 62%,transparent 100%);opacity:.85}
-.hero-in{max-width:var(--maxw);margin:0 auto}
-.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
-.hero h1{font:400 42px/1.3 var(--serif);margin:0 0 18px;letter-spacing:.03em;color:var(--ink)}
-.hero p{margin:0;max-width:660px;color:var(--sub);font-size:15px;line-height:1.85}
-.hero .rule{width:44px;height:2px;background:var(--gold);margin:28px 0 0}
+/* ── 布局 ── */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:48px 24px 80px}
+.wrap.wide{max-width:1040px}
 
-/* ── KPI ── */
-.kpis{max-width:var(--maxw);margin:0 auto;padding:0 28px}
-.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--panel);
-  border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
-.kpi{padding:22px 24px 22px 0;border-right:1px solid var(--line2)}
-.kpi:not(:first-child){padding-left:24px}
-.kpi:last-child{border-right:0;padding-right:0}
-.kpi .k-label{font-size:11.5px;letter-spacing:.08em;color:var(--sub);margin-bottom:10px}
-.kpi .k-val{font:400 26px/1.2 var(--serif);color:var(--ink);letter-spacing:.01em;
-  font-variant-numeric:tabular-nums}
-.kpi .k-note{font-size:12px;color:var(--faint);margin-top:7px}
+/* ── 首页 ── */
+.intro{margin-bottom:44px}
+.intro h1{font-size:28px;font-weight:700;margin:0 0 12px;letter-spacing:.01em}
+.intro p{margin:0;color:var(--sub);font-size:15.5px;line-height:1.8}
+.sec-title{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.1em;
+  margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.post-list{list-style:none;margin:0;padding:0}
+.post-item{padding:22px 0;border-bottom:1px solid var(--line2)}
+.post-item:last-child{border-bottom:0}
+.post-top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--faint);margin-bottom:8px}
+.post-cat{color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:3px;font-size:12.5px}
+.post-pin{color:#b7791f;background:#fdf6e8;padding:1px 8px;border-radius:3px;font-size:12.5px}
+.post-item h2{font-size:19px;font-weight:600;margin:0 0 8px;line-height:1.5}
+.post-item h2 a{color:var(--ink)}
+.post-item h2 a:hover{color:var(--accent);text-decoration:none}
+.post-item p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.75}
 
-/* ── 正文 ── */
-.main{max-width:var(--maxw);margin:0 auto;padding:52px 28px 90px}
-.meta{font-size:12.5px;color:var(--sub);letter-spacing:.02em;margin:-6px 0 22px}
-h1{font:400 32px/1.4 var(--serif);margin:0 0 20px;letter-spacing:.03em}
-h2{font:600 20px/1.5 var(--serif);margin:54px 0 16px;padding-bottom:12px;
-  border-bottom:1px solid var(--line);position:relative;letter-spacing:.02em}
-h2::before{content:"";position:absolute;left:0;bottom:-1px;width:40px;height:2px;background:var(--gold)}
-h3{font:600 16px/1.6 var(--sans);margin:32px 0 10px;letter-spacing:.01em}
-h4{font:600 14px/1.6 var(--sans);margin:22px 0 6px;color:var(--ink2)}
-p{margin:12px 0}
-ul,ol{margin:12px 0;padding-left:24px}
-li{margin:6px 0}
-li::marker{color:var(--gold)}
-hr{border:0;border-top:1px solid var(--line);margin:36px 0}
-strong{font-weight:650;color:#0a0d11}
-blockquote{margin:22px 0;padding:14px 20px;background:var(--gold-soft);
-  border-left:2px solid var(--gold);border-radius:0 2px 2px 0;color:#5a4c2f;font-size:14.5px}
-blockquote p{margin:5px 0}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;
-  background:var(--line2);padding:2px 6px;border-radius:3px;color:#3d4854}
-pre{background:#f7f8fa;color:#2c3640;border:1px solid var(--line);
-  padding:16px 18px;border-radius:3px;overflow-x:auto;font-size:13px;line-height:1.75}
-pre code{background:none;color:inherit;padding:0}
+/* ── 文章页 ── */
+.crumb{font-size:13.5px;color:var(--faint);margin-bottom:26px}
+.crumb a{color:var(--sub)}
+.crumb span{margin:0 6px}
+.post-head{margin-bottom:34px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.post-head h1{font-size:28px;font-weight:700;line-height:1.45;margin:0 0 14px;letter-spacing:.01em}
+.post-meta{font-size:13.5px;color:var(--faint);display:flex;gap:12px;align-items:center}
+.post-body{font-size:16px;line-height:1.9}
+.post-body h2{font-size:20px;font-weight:700;margin:44px 0 14px;line-height:1.5}
+.post-body h3{font-size:17px;font-weight:600;margin:32px 0 10px}
+.post-body h4{font-size:15.5px;font-weight:600;margin:24px 0 6px;color:var(--ink2)}
+.post-body p{margin:14px 0}
+.post-body ul,.post-body ol{margin:14px 0;padding-left:24px}
+.post-body li{margin:7px 0}
+.post-body hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.post-body strong{font-weight:600;color:#111}
+.post-body blockquote{margin:20px 0;padding:12px 18px;background:#fafbfc;
+  border-left:3px solid var(--accent);color:var(--ink2);font-size:15px}
+.post-body blockquote p{margin:5px 0}
+.post-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;
+  background:var(--line2);padding:2px 6px;border-radius:3px;color:#374151}
+.post-body pre{background:#f7f8fa;border:1px solid var(--line);border-radius:4px;
+  padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.7}
+.post-body pre code{background:none;padding:0}
+.post-body .tablewrap{overflow-x:auto;margin:20px 0}
+.post-body table{border-collapse:collapse;width:100%;font-size:14px}
+.post-body th,.post-body td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
+.post-body table{font-size:13.5px}
+.post-body thead th{border-bottom:2px solid var(--line);font-weight:600;color:var(--ink2);font-size:13px}
+.post-body td:first-child,.post-body th:first-child{white-space:normal;min-width:92px}
+.post-body tbody tr:hover{background:#fafbfc}
 
-/* ── 表格 ── */
-.tablewrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:2px;background:var(--panel)}
-table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
-th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
-thead th{background:#fafbfc;font-weight:600;font-size:12.5px;letter-spacing:.05em;color:var(--ink2);
-  border-bottom:1px solid var(--line)}
-tbody tr:last-child td{border-bottom:0}
-tbody tr:hover{background:var(--navy-soft)}
-td:first-child,th:first-child{white-space:normal;min-width:112px;font-weight:600;color:var(--ink)}
+/* 上下篇 */
+.pager{display:flex;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px}
+.pager a{flex:1;padding:14px 16px;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+.pager a:hover{border-color:var(--accent);text-decoration:none}
+.pager a.next{text-align:right}
+.pager small{display:block;font-size:12.5px;color:var(--faint);margin-bottom:4px}
 
-/* ── 目录卡片 ── */
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:0;background:var(--panel);
-  border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin:26px 0}
-.card{background:var(--panel);padding:24px 26px 24px 0;display:block;border:0;position:relative;
-  transition:background .15s}
-.card:nth-child(odd){border-right:1px solid var(--line2)}
-.card:nth-child(even){padding-left:26px}
-.card:nth-child(-n+4){border-bottom:1px solid var(--line2)}
-.card:hover{background:var(--navy-soft);border:0}
-.card:hover h3{color:var(--navy)}
-.card .c-idx{font:400 12px/1 var(--serif);color:var(--gold);letter-spacing:.14em;margin-bottom:11px}
-.card h3{margin:0 0 6px;font:600 16px/1.5 var(--serif);color:var(--ink)}
-.card p{margin:0;font-size:13px;color:var(--sub);line-height:1.7}
+/* ── 归档 ── */
+.year{font-size:22px;font-weight:700;margin:40px 0 12px}
+.year:first-child{margin-top:0}
+.arc-list{list-style:none;margin:0;padding:0}
+.arc-list li{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:15px}
+.arc-list li span{color:var(--faint);font-size:13.5px;flex:0 0 96px;padding-top:2px}
+
+/* ── 关于 ── */
+.about h2{font-size:19px;font-weight:700;margin:40px 0 12px}
+.about p{margin:12px 0;color:var(--ink2)}
+.about ul{padding-left:22px;color:var(--ink2)}
+.about li{margin:8px 0}
 
 /* ── 页脚 ── */
-.foot{max-width:var(--maxw);margin:0 auto;padding:26px 28px 60px;border-top:1px solid var(--line);
-  font-size:12px;color:var(--faint);line-height:1.9}
-.foot b{color:var(--sub);font-weight:600}
+.site-foot{border-top:1px solid var(--line);padding:28px 24px 48px;
+  font-size:13px;color:var(--faint);line-height:1.9}
+.site-foot-in{max-width:1040px;margin:0 auto}
 
-@media (max-width:900px){
-  .hero{padding:46px 20px 24px}
-  .hero h1{font-size:29px}
-  .kpis{padding:0 16px}
-  .kpi-grid{grid-template-columns:repeat(2,1fr)}
-  .kpi{padding:18px 14px 18px 0}
-  .kpi:not(:first-child){padding-left:14px}
-  .kpi:nth-child(2){border-right:0;padding-right:0}
-  .kpi:nth-child(1),.kpi:nth-child(2){border-bottom:1px solid var(--line2)}
-  .main{padding:36px 18px 64px}
-  .cards{grid-template-columns:1fr}
-  .card{padding:20px 0!important;border-right:0!important;border-bottom:1px solid var(--line2)}
-  .card:last-child{border-bottom:0}
-  .topbar-in{padding:0 16px;gap:14px}
-  .topdate{display:none}
-  h1{font-size:25px}
+/* ── 内嵌报告 ── */
+.post-body .rb{font-size:15px;line-height:1.75;background:#fff!important;padding:0!important;
+  color:var(--ink);max-width:none}
+.rb *{box-sizing:border-box}
+.rb .wrap{max-width:none;padding:0;margin:0}
+.rb h2{font-size:20px;font-weight:700;margin:40px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.rb h3{font-size:16px;font-weight:600;margin:24px 0 9px;color:#1f4e79}
+.rb .meta{color:var(--sub);font-size:13px;margin-bottom:18px}
+.rb table{margin:14px 0;font-size:14px}
+.rb th,.rb td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+.rb th{background:#f5f7fa;font-weight:600;color:var(--sub);font-size:13px}
+.rb td:first-child,.rb th:first-child{text-align:left}
+.rb .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:16px 0}
+.rb .tldr{background:#f2f6fb;border-left:4px solid #1f4e79}
+.rb .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.rb .kpi>div{border:1px solid var(--line);border-radius:8px;padding:13px 14px}
+.rb .kpi .k{font-size:12.5px;color:var(--sub)}
+.rb .kpi .v{font-size:22px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.rb .kpi .n{font-size:12px;color:var(--sub);margin-top:2px}
+.rb .up{color:var(--up);font-weight:600}
+.rb .down{color:var(--down);font-weight:600}
+.rb .num{font-variant-numeric:tabular-nums}
+.rb .tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:600}
+.rb .t-buy{background:#fdecea;color:var(--up)}
+.rb .t-hold{background:#eaf3ec;color:var(--down)}
+.rb .t-wait{background:#e8f0f8;color:var(--accent)}
+.rb .warn{background:#fff8e6;border-left:4px solid #b7791f;padding:13px 16px;border-radius:6px;margin:14px 0}
+.rb .bad{background:#fdecea;border-left:4px solid var(--up);padding:13px 16px;border-radius:6px;margin:14px 0}
+.rb .good{background:#eaf3ec;border-left:4px solid var(--down);padding:13px 16px;border-radius:6px;margin:14px 0}
+.rb .info{background:#e8f0f8;border-left:4px solid var(--accent);padding:13px 16px;border-radius:6px;margin:14px 0}
+.rb .step{border:1px solid var(--line);border-left:4px solid #1f4e79;border-radius:8px;padding:15px 18px;margin:12px 0}
+.rb .step .hd{font-weight:700;font-size:16px;margin-bottom:7px}
+.rb .chart{width:100%;height:340px}
+.rb .chart-t{font-size:13.5px;color:var(--sub);margin:20px 0 2px;font-weight:600}
+.rb .foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px}
+.rb .src{font-size:12px;color:var(--sub);margin-top:6px}
+.rb .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rb .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rb .bar{height:8px;background:#eef1f4;border-radius:4px;overflow:hidden;margin-top:6px}
+.rb .bar>i{display:block;height:100%;background:#1f4e79}
+
+@media (max-width:760px){
+  .site-head-in{padding:0 16px;gap:16px}
+  .site-name{font-size:16px}
+  .menu{gap:16px;font-size:14px}
+  .wrap{padding:32px 16px 56px}
+  .intro h1,.post-head h1{font-size:23px}
+  .post-item h2{font-size:17px}
+  .pager{flex-direction:column}
+  .rb .kpi{grid-template-columns:repeat(2,1fr)}
+  .rb .two,.rb .three{grid-template-columns:1fr}
+  .rb .chart{height:260px}
 }
 """
 
 
-def md_to_html(fname):
+def scope_css(css, prefix=".rb"):
+    """把报告样式的作用域限定到 prefix 下，避免与博客样式冲突。"""
+    out = []
+    i, n = 0, len(css)
+
+    def scope_selectors(sel):
+        parts = []
+        for s in sel.split(","):
+            s = s.strip()
+            if not s:
+                continue
+            if s in (":root", "html", "body"):
+                parts.append(prefix)
+            elif s == "*":
+                parts.append(prefix + " *")
+            else:
+                parts.append(prefix + " " + s)
+        return ", ".join(parts)
+
+    while i < n:
+        brace = css.find("{", i)
+        if brace < 0:
+            break
+        sel = css[i:brace].strip()
+        depth, j = 0, brace
+        while j < n:
+            if css[j] == "{":
+                depth += 1
+            elif css[j] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        inner = css[brace + 1:j]
+        if sel.startswith("@media") or sel.startswith("@supports"):
+            out.append("%s{%s}" % (sel, scope_css(inner, prefix)))
+        elif sel.startswith("@"):
+            out.append("%s{%s}" % (sel, inner))
+        else:
+            out.append("%s{%s}" % (scope_selectors(sel), inner))
+        i = j + 1
+    return "\n".join(out)
+
+
+def report_body():
+    """把终版配置方案 HTML 的正文、样式、图表脚本拆出来内嵌进博文。"""
+    with open(os.path.join(WORKSPACE, REPORT_SRC), encoding="utf-8") as f:
+        raw = f.read()
+
+    style = re.search(r"<style>(.*?)</style>", raw, re.S).group(1)
+    body = re.search(r"<body[^>]*>(.*)</body>", raw, re.S).group(1)
+    scripts = re.findall(r"<script>(.*?)</script>", raw, re.S)
+    js = scripts[-1] if scripts else ""
+
+    # 去掉报告自带大标题（博文头部已有）与外层 wrap
+    body = re.sub(r"<header>.*?</header>", "", body, flags=re.S)
+    body = re.sub(r"<script>.*?</script>", "", body, flags=re.S)
+    body = re.sub(r'<div class="wrap">', "", body, count=1)
+    body = re.sub(r"</div>\s*$", "", body.rstrip(), count=1)
+
+    return (
+        "<style>%s</style>"
+        '<div class="rb">%s</div>'
+        "<script>%s</script>" % (scope_css(style), body, js)
+    )
+
+
+def md_body(fname):
     with open(os.path.join(ROOT, fname), encoding="utf-8") as f:
         text = f.read()
-    for slug, fn, _ in PAGES:
-        text = text.replace("](./%s)" % fn, "](%s.html)" % slug)
+    for slug, fn, *_ in POSTS:
+        if fn.endswith(".md"):
+            text = text.replace("](./%s)" % fn, "](%s.html)" % slug)
     text = text.replace("](./data/)", "](data/snapshot_20261216.json)")
     body = markdown.markdown(
         text, extensions=["tables", "fenced_code", "attr_list", "sane_lists"],
@@ -182,132 +293,186 @@ def md_to_html(fname):
     return body
 
 
-def nav_html(active):
-    items = []
-    for slug, _, label in PAGES:
-        cls = ' class="active"' if slug == active else ""
-        items.append('<a href="%s.html"%s>%s</a>' % (slug, cls, label))
-    for _, out, title, tag in REPORTS:
-        items.append('<a href="reports/%s">%s<span class="dot">%s</span></a>'
-                     % (out, html.escape(title), html.escape(tag)))
-    return "".join(items)
-
-
-def hero_html():
-    kpi = "".join(
-        '<div class="kpi"><div class="k-label">%s</div><div class="k-val">%s</div><div class="k-note">%s</div></div>'
-        % tuple(html.escape(x) for x in k) for k in KPIS
+def head_html(active):
+    items = [("index.html", "首页"), ("archive.html", "归档"), ("about.html", "关于")]
+    menu = "".join(
+        '<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == active else "", t)
+        for u, t in items
     )
     return (
-        '<section class="hero"><div class="hero-in">'
-        '<div class="eyebrow">Investment Notes</div>'
-        '<h1>投资笔记</h1>'
-        '<p>个人投资组合的持续跟踪记录。所有数据取自中证指数公司、中国债券信息网、交易所定期报告等一手源，'
-        '不采信新闻稿与营销稿。</p><div class="rule"></div></div></section>'
-        '<div class="kpis"><div class="kpi-grid">%s</div></div>' % kpi
+        '<header class="site-head"><div class="site-head-in">'
+        '<a class="site-name" href="index.html">%s</a>'
+        '<nav class="menu">%s</nav></div></header>' % (SITE_NAME, menu)
     )
 
 
-def toc_cards():
-    items = [
-        ("01", "portfolio.html", "组合总览", "持仓明细、目标配置、执行进度与定投节奏"),
-        ("02", "holdings.html", "持仓财报分析", "7 只标的逐个财务分析：营收、利润、ROE、股息与估值"),
-        ("03", "market.html", "市场估值", "指数估值分位、利率环境与股债利差"),
-        ("04", "decisions.html", "决策日志", "每次决策的依据、数据与事后复盘"),
-        ("05", "methodology.html", "方法论与数据源", "官方接口清单、口径陷阱与避坑记录"),
-        ("06", "reports/all-in-one-20261216.html", "40 万资产配置方案", "终版完整报告（含交互图表）"),
-    ]
-    cards = "".join(
-        '<a class="card" href="%s"><div class="c-idx">%s</div><h3>%s</h3><p>%s</p></a>'
-        % (u, i, html.escape(t), html.escape(d)) for i, u, t, d in items
-    )
-    return '<h2>目录</h2><div class="cards">%s</div>' % cards
-
-
-def page(slug, title, body, with_hero=False, with_toc=False):
-    hero = hero_html() if with_hero else ""
-    if with_toc:
-        body = body + toc_cards()
+def shell(title, active, body, wide=False):
     return """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · 投资笔记</title>
-<meta name="description" content="个人投资组合跟踪：持仓财报分析、指数估值分位、决策日志与数据方法论">
+<title>{title} · {site}</title>
+<meta name="description" content="{desc}">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/echarts.min.js"></script>
 </head>
 <body>
-<header class="topbar"><div class="topbar-in">
-<a class="logo" href="index.html">投资<i>·</i>笔记</a>
-<nav class="nav">{nav}</nav>
-<span class="topdate">更新于 {date}</span>
-</div></header>
-{hero}
-<main class="main">{body}</main>
-<footer class="foot">
-<b>数据来源</b>　中证指数公司 · 中国债券信息网 · 深交所 / 上交所 · 天天基金 · 腾讯行情<br>
-<b>说明</b>　本站为个人投资记录，基于公开数据与量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。
-</footer>
+{head}
+<main class="wrap{wide}">{body}</main>
+<footer class="site-foot"><div class="site-foot-in">
+{site} · 记录于 {today}<br>
+数据来源：中证指数公司、中国债券信息网、深交所 / 上交所、天天基金、腾讯行情。<br>
+本站为个人投资记录，基于公开数据与量化分析，不构成投资建议。市场有风险，投资需谨慎。
+</div></footer>
 </body>
 </html>
-""".format(title=html.escape(title), nav=nav_html(slug), date=date.today().isoformat(),
-           hero=hero, body=body)
+""".format(title=html.escape(title), site=SITE_NAME, desc=html.escape(SITE_DESC),
+           head=head_html(active), body=body, wide=" wide" if wide else "",
+           today=TODAY)
+
+
+def build_index():
+    items = []
+    for slug, _, title, cat, dt, summ, pin in POSTS:
+        pins = '<span class="post-pin">置顶</span>' if pin else ""
+        items.append(
+            '<li class="post-item">'
+            '<div class="post-top"><span>%s</span><span class="post-cat">%s</span>%s</div>'
+            '<h2><a href="posts/%s.html">%s</a></h2>'
+            '<p>%s</p></li>' % (dt, html.escape(cat), pins, slug, html.escape(title), html.escape(summ))
+        )
+    body = (
+        '<section class="intro"><h1>%s</h1><p>%s</p></section>'
+        '<div class="sec-title">全部文章</div>'
+        '<ul class="post-list">%s</ul>' % (SITE_NAME, html.escape(SITE_DESC), "".join(items))
+    )
+    return shell("首页", "index.html", body)
+
+
+def build_archive():
+    by_year = {}
+    for slug, _, title, cat, dt, _, _ in POSTS:
+        by_year.setdefault(dt[:4], []).append((dt, slug, title, cat))
+    blocks = []
+    for year in sorted(by_year, reverse=True):
+        rows = "".join(
+            '<li><span>%s</span><a href="posts/%s.html">%s</a></li>'
+            % (dt[5:], slug, html.escape(title))
+            for dt, slug, title, cat in sorted(by_year[year], reverse=True)
+        )
+        blocks.append('<h2 class="year">%s</h2><ul class="arc-list">%s</ul>' % (year, rows))
+    body = '<div class="sec-title">归档</div>' + "".join(blocks)
+    return shell("归档", "archive.html", body)
+
+
+def build_about():
+    body = """<div class="about">
+<div class="sec-title">关于</div>
+<p>这是<strong>杨小乐</strong>的个人投资记录站。第一次正式把投资这件事写下来，是 2026 年 12 月 16 日。</p>
+<p>以前买什么、为什么买，全凭当时的感觉，过几个月就记不清了。所以决定换个做法：每一次决策都写下来，数据只取官方一手源，事后回头复盘。</p>
+
+<h2>记录原则</h2>
+<ul>
+<li><strong>只用一手数据源</strong>：中证指数公司官方接口、中国债券信息网、交易所披露的定期报告。第三方平台的预计算分位数一律不用。</li>
+<li><strong>决策前先确认真实规模</strong>：同一个事实（如费率差 0.40%/年）在不同持仓规模下，结论完全相反。</li>
+<li><strong>图表数据必须来自接口返回</strong>：禁止手写填充。</li>
+<li><strong>区分"相对便宜"和"绝对便宜"</strong>：股债利差高，可能来自债券端而非股票端。</li>
+</ul>
+
+<h2>这里会写什么</h2>
+<ul>
+<li>资产配置方案与执行进度</li>
+<li>持仓标的的财报分析</li>
+<li>市场估值与利率环境的定期快照</li>
+<li>每一次决策的依据与事后复盘</li>
+<li>分析方法、数据源与踩过的坑</li>
+</ul>
+
+<h2>数据文件</h2>
+<ul>
+<li><a href="data/snapshot_20261216.json">组合快照 JSON</a></li>
+<li><a href="data/holdings_20261216.csv">持仓明细 CSV</a></li>
+<li><a href="data/index_valuation_20261216.csv">指数估值 CSV</a></li>
+<li><a href="data/etf_facts_20261216.csv">ETF 要素 CSV</a></li>
+</ul>
+</div>"""
+    return shell("关于", "about.html", body)
+
+
+def build_post(idx):
+    slug, src, title, cat, dt, summ, _ = POSTS[idx]
+    if src == "REPORT":
+        body_html = report_body()
+    else:
+        body_html = md_body(src)
+        body_html = re.sub(r"<h1>.*?</h1>", "", body_html, count=1, flags=re.S)
+
+    prev = POSTS[idx - 1] if idx > 0 else None
+    nxt = POSTS[idx + 1] if idx < len(POSTS) - 1 else None
+    pager = []
+    if prev:
+        pager.append('<a href="%s.html"><small>上一篇</small>%s</a>'
+                     % (prev[0], html.escape(prev[2])))
+    else:
+        pager.append('<span style="flex:1"></span>')
+    if nxt:
+        pager.append('<a class="next" href="%s.html"><small>下一篇</small>%s</a>'
+                     % (nxt[0], html.escape(nxt[2])))
+    else:
+        pager.append('<span style="flex:1"></span>')
+
+    body = (
+        '<nav class="crumb"><a href="../index.html">首页</a><span>/</span>'
+        '<a href="../archive.html">%s</a></nav>'
+        '<header class="post-head"><h1>%s</h1>'
+        '<div class="post-meta"><span>%s</span><span>·</span><span>%s</span></div></header>'
+        '<article class="post-body">%s</article>'
+        '<nav class="pager">%s</nav>'
+        % (html.escape(cat), html.escape(title), dt, html.escape(cat),
+           body_html, "".join(pager))
+    )
+    page = shell(title, "", body)
+    page = page.replace('href="assets/', 'href="../assets/')
+    page = page.replace('src="assets/', 'src="../assets/')
+    page = page.replace('href="index.html"', 'href="../index.html"')
+    page = page.replace('href="archive.html"', 'href="../archive.html"')
+    page = page.replace('href="about.html"', 'href="../about.html"')
+    page = page.replace('href="data/', 'href="../data/')
+    page = page.replace('href="posts/', 'href="')
+    return page
 
 
 def build():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(os.path.join(OUT, "assets"))
-    os.makedirs(os.path.join(OUT, "reports"))
+    os.makedirs(os.path.join(OUT, "posts"))
     os.makedirs(os.path.join(OUT, "data"))
 
     with open(os.path.join(OUT, "assets", "style.css"), "w", encoding="utf-8") as f:
         f.write(CSS)
 
-    for slug, fname, label in PAGES:
-        body = md_to_html(fname)
-        if slug == "index":
-            # 首页：去掉重复标题、引言段落与旧目录表（改用卡片），去掉与 KPI 重复的"当前状态"
-            body = re.sub(r"<h1>.*?</h1>", "", body, count=1, flags=re.S)
-            body = re.sub(r"<h2>目录</h2>.*?</table></div>", "", body, flags=re.S)
-            body = re.sub(r"<p>个人投资组合的持续跟踪记录。.*?</p>", "", body, count=1, flags=re.S)
-            body = re.sub(r"<h2>当前状态</h2>.*?</ul>", "", body, flags=re.S)
-            body = re.sub(r"^\s*<hr\s*/?>\s*", "", body)
-            body = re.sub(r"(<blockquote>.*?</blockquote>)", r"\1", body, flags=re.S)
-            html_out = page(slug, label, toc_cards() + body, with_hero=True)
-        else:
-            html_out = page(slug, label, body)
-        with open(os.path.join(OUT, slug + ".html"), "w", encoding="utf-8") as f:
-            f.write(html_out)
-
-    for src, dst, title, tag in REPORTS:
-        s = os.path.join(WORKSPACE, src)
-        if not os.path.exists(s):
-            print("  ! 缺少报告:", src)
-            continue
-        with open(s, encoding="utf-8") as f:
-            raw = f.read()
-        backbar = (
-            '<div style="position:sticky;top:0;z-index:99;background:rgba(250,249,246,.94);'
-            'backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);'
-            'border-bottom:1px solid #e6e3dc;padding:0 20px;height:44px;display:flex;'
-            'align-items:center;gap:14px;font:13px/1 -apple-system,\'PingFang SC\',sans-serif">'
-            '<a href="../index.html" style="color:#1d3a5f;text-decoration:none;font-weight:600">'
-            '← 返回投资笔记</a>'
-            '<span style="color:#98a1ab">|</span>'
-            '<span style="color:#3a434d">%s</span>'
-            '<span style="margin-left:auto;font-size:11px;color:#9a7b3f;'
-            'background:#f3ecdd;padding:2px 9px;border-radius:20px">%s</span></div>'
-            % (html.escape(title), html.escape(tag))
-        )
-        raw = re.sub(r"(<body[^>]*>)", r"\1" + backbar, raw, count=1)
-        with open(os.path.join(OUT, "reports", dst), "w", encoding="utf-8") as f:
-            f.write(raw)
+    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
+        f.write(build_index())
+    with open(os.path.join(OUT, "archive.html"), "w", encoding="utf-8") as f:
+        f.write(build_archive())
+    with open(os.path.join(OUT, "about.html"), "w", encoding="utf-8") as f:
+        f.write(build_about())
+    for i in range(len(POSTS)):
+        with open(os.path.join(OUT, "posts", POSTS[i][0] + ".html"), "w", encoding="utf-8") as f:
+            f.write(build_post(i))
 
     srcdir = os.path.join(ROOT, "data")
     for fn in os.listdir(srcdir):
         shutil.copyfile(os.path.join(srcdir, fn), os.path.join(OUT, "data", fn))
+
+    # ECharts 自托管，避免 CDN 被墙导致图表空白
+    vendor = os.path.join(ROOT, "vendor", "echarts.min.js")
+    if os.path.exists(vendor):
+        shutil.copyfile(vendor, os.path.join(OUT, "assets", "echarts.min.js"))
+    else:
+        print("  ! 缺少 vendor/echarts.min.js，图表将无法渲染")
 
     with open(os.path.join(OUT, ".nojekyll"), "w") as f:
         f.write("")
@@ -316,7 +481,7 @@ def build():
     for root, _, files in os.walk(OUT):
         for fn in sorted(files):
             p = os.path.join(root, fn)
-            print("  %-42s %6.1f KB" % (os.path.relpath(p, OUT), os.path.getsize(p) / 1024))
+            print("  %-40s %6.1f KB" % (os.path.relpath(p, OUT), os.path.getsize(p) / 1024))
 
 
 if __name__ == "__main__":
