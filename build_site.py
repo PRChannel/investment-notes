@@ -41,6 +41,37 @@ MERGE_PARTS = [
 
 REPORT_SRC = "40万资产配置方案_完整版_20261216.html"
 
+# 内嵌报告的样式覆盖：去掉卡片/色块/胶囊/进度条，改为纯排版。
+# 必须放在报告自带样式之后，等权重下后写的生效。
+RB_OVERRIDE = """
+.rb .card,.rb .tldr,.rb .warn,.rb .bad,.rb .good,.rb .info,.rb .step{
+  background:none!important;border-radius:0!important;box-shadow:none!important}
+.rb .card{border:0!important;padding:0;margin:28px 0}
+.rb .tldr{border:0!important;border-top:1px solid var(--line)!important;
+  border-bottom:1px solid var(--line)!important;padding:18px 0!important;margin:28px 0!important;
+  font-size:16.5px;line-height:1.85;color:var(--ink)}
+.rb .tldr h3{font-size:13px!important;font-weight:600;letter-spacing:.1em;
+  color:var(--faint);margin:0 0 10px!important}
+.rb .warn,.rb .bad,.rb .good,.rb .info{border:0!important;border-left:2px solid var(--line)!important;
+  padding:0 0 0 16px!important;margin:22px 0!important;color:var(--ink2);font-size:15px;line-height:1.85}
+.rb .step{border:0!important;padding:0!important;margin:26px 0!important}
+.rb .step .hd{font-size:16px;font-weight:600;margin-bottom:6px}
+.rb .tag{background:none!important;border-radius:0!important;padding:0!important;
+  font-size:13.5px;font-weight:600;letter-spacing:.04em;color:var(--ink)}
+.rb .kpi{gap:0;margin:28px 0;border-top:1px solid var(--line)}
+.rb .kpi>div{border:0!important;border-radius:0!important;padding:16px 20px 14px 0!important}
+.rb .kpi .v{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.rb .two{gap:36px}
+.rb .three{gap:30px}
+.rb .three>.card{border-top:1px solid var(--line)!important;padding-top:14px!important}
+.rb .bar{height:2px;background:var(--line);border-radius:0;margin-top:10px}
+.rb .bar>i{background:var(--ink2)!important}
+.rb th{background:none!important;border-bottom:1px solid var(--ink2)!important;
+  color:var(--sub);font-weight:600}
+.rb td{border-bottom:1px solid var(--line2)}
+.rb h3{color:var(--ink)!important;padding-left:0!important;border-left:0!important}
+"""
+
 CSS = """
 :root{
   --ink:#1f2329; --ink2:#4a515a; --sub:#6b7280; --faint:#9aa1ab;
@@ -81,8 +112,8 @@ a:hover{text-decoration:underline}
 .post-item{padding:22px 0;border-bottom:1px solid var(--line2)}
 .post-item:last-child{border-bottom:0}
 .post-top{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--faint);margin-bottom:8px}
-.post-cat{color:var(--accent);background:var(--accent-soft);padding:1px 8px;border-radius:3px;font-size:12.5px}
-.post-pin{color:#b7791f;background:#fdf6e8;padding:1px 8px;border-radius:3px;font-size:12.5px}
+.post-cat{color:var(--sub)}
+.post-pin{color:var(--sub)}
 .post-item h2{font-size:19px;font-weight:600;margin:0 0 8px;line-height:1.5}
 .post-item h2 a{color:var(--ink)}
 .post-item h2 a:hover{color:var(--accent);text-decoration:none}
@@ -104,38 +135,38 @@ a:hover{text-decoration:underline}
 .post-body li{margin:7px 0}
 .post-body hr{border:0;border-top:1px solid var(--line);margin:34px 0}
 .post-body strong{font-weight:600;color:#111}
-.post-body blockquote{margin:20px 0;padding:12px 18px;background:#fafbfc;
-  border-left:3px solid var(--accent);color:var(--ink2);font-size:15px}
+.post-body blockquote{margin:22px 0;padding:0 0 0 18px;
+  border-left:2px solid var(--line);color:var(--ink2);font-size:15px}
 .post-body blockquote p{margin:5px 0}
 .post-body code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;
   background:var(--line2);padding:2px 6px;border-radius:3px;color:#374151}
-.post-body pre{background:#f7f8fa;border:1px solid var(--line);border-radius:4px;
+.post-body pre{background:#fafbfc;border:0;border-radius:0;
   padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.7}
 .post-body pre code{background:none;padding:0}
 .post-body .tablewrap{overflow-x:auto;margin:20px 0}
 .post-body table{border-collapse:collapse;width:100%;font-size:14px}
 .post-body th,.post-body td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
 .post-body table{font-size:13.5px}
-.post-body thead th{border-bottom:2px solid var(--line);font-weight:600;color:var(--ink2);font-size:13px}
+.post-body thead th{border-bottom:1px solid var(--ink2);font-weight:600;color:var(--sub);font-size:13px}
 .post-body td:first-child,.post-body th:first-child{white-space:normal;min-width:92px}
-.post-body tbody tr:hover{background:#fafbfc}
+.post-body tbody tr:hover{background:#fcfcfd}
 /* 大节：合并进来的各部分 */
 .post-body h2.part{margin:72px 0 26px;padding:14px 0 0;border-top:2px solid var(--ink);
   border-bottom:0;font-size:22px;font-weight:700;letter-spacing:.02em}
 .post-body h2.part:first-child{margin-top:0}
-.post-body h3{font-size:17.5px;font-weight:600;margin:34px 0 10px;padding-left:11px;
-  border-left:3px solid var(--accent)}
+.post-body h3{font-size:17.5px;font-weight:600;margin:36px 0 10px}
 /* 文章目录 */
-.toc{background:#fafbfc;border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:0 0 38px}
-.toc-title{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.08em;margin-bottom:10px}
-.toc ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.9}
-.toc a{color:var(--ink2)}
+.toc{margin:0 0 44px;padding:0}
+.toc-title{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.08em;
+  margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.toc ol{margin:0;padding-left:22px;font-size:15px;line-height:2}
+.toc a{color:var(--ink2);border:0}
 .toc a:hover{color:var(--accent)}
 
 /* 上下篇 */
 .pager{display:flex;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px}
-.pager a{flex:1;padding:14px 16px;border:1px solid var(--line);border-radius:6px;color:var(--ink)}
-.pager a:hover{border-color:var(--accent);text-decoration:none}
+.pager a{flex:1;color:var(--ink)}
+.pager a:hover{color:var(--accent);text-decoration:none}
 .pager a.next{text-align:right}
 .pager small{display:block;font-size:12.5px;color:var(--faint);margin-bottom:4px}
 
@@ -272,11 +303,33 @@ def report_body():
     body = re.sub(r"<script>.*?</script>", "", body, flags=re.S)
     body = re.sub(r'<div class="wrap">', "", body, count=1)
     body = re.sub(r"</div>\s*$", "", body.rstrip(), count=1)
+    # 去掉 emoji，正文用文字表达
+    body = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]\uFE0F?", "", body)
+    # 去掉表格行的内联底色（保留字重，靠粗体区分重点行）
+    body = re.sub(r'(<tr style=")(?:font-weight:700;)?background:#[0-9a-fA-F]{6}(")',
+                  lambda m: m.group(1) + ('font-weight:700' if "font-weight" in m.group(0) else "") + m.group(2),
+                  body)
+    # 图表去掉红绿阈值配色：统一深色柱，阈值信息交给数字和正文
+    js = js.replace(
+        "color: function(p){ return p.value >= 80 ? C.red : (p.value <= 30 ? C.green : C.blue); }",
+        "color: C.accent")
+    js = js.replace("itemStyle: { color: '#9db8d4' }", "itemStyle: { color: '#a8b4c0' }")
+    # 折线与参考线去掉红色：主线用深蓝，参考线用灰
+    js = js.replace(
+        "lineStyle: { width: 2.2, color: C.red }, itemStyle: { color: C.red }, areaStyle: { color: 'rgba(208,52,44,0.08)' }",
+        "lineStyle: { width: 2.2, color: C.accent }, itemStyle: { color: C.accent }, areaStyle: { color: 'rgba(31,78,121,0.06)' }")
+    js = js.replace("itemStyle: { color: C.red }", "itemStyle: { color: C.accent }")
+    js = re.sub(r"lineStyle: \{ width: 2\.2, color: C\.red \}", "lineStyle: { width: 2.2, color: C.accent }", js)
+    js = js.replace("areaStyle: { color: 'rgba(208,52,44,0.08)' }", "areaStyle: { color: 'rgba(31,78,121,0.06)' }")
+    js = js.replace("fontSize: 11, color: C.red }, lineStyle: { color: C.red, type: 'dashed' }",
+                    "fontSize: 11, color: C.ink }, lineStyle: { color: C.sub, type: 'dashed' }")
+    js = js.replace("fontSize: 11, color: C.red }, lineStyle: { color: C.red, type: 'dotted' }",
+                    "fontSize: 11, color: C.sub }, lineStyle: { color: C.sub, type: 'dotted' }")
 
     return (
-        "<style>%s</style>"
+        "<style>%s\n%s</style>"
         '<div class="rb">%s</div>'
-        "<script>%s</script>" % (scope_css(style), body, js)
+        "<script>%s</script>" % (scope_css(style), RB_OVERRIDE, body, js)
     )
 
 
@@ -291,8 +344,8 @@ def part_body(fname, part_title, drop_nums):
         text = f.read()
 
     text = text.replace("](./data/)", "](../data/snapshot_20261216.json)")
-    for other, _, _ in MERGE_PARTS:
-        text = text.replace("](./%s)" % other, "#%s" % part_title)
+    for other, other_title, _ in MERGE_PARTS:
+        text = text.replace("](./%s)" % other, "](#%s)" % other_title)
 
     # 剔除重复小节：从 "## 编号、" 到下一个 "## " 或文末
     for num in drop_nums:
@@ -309,6 +362,8 @@ def part_body(fname, part_title, drop_nums):
     text = text.replace("@@H2@@ ", "### ").replace("@@H3@@ ", "#### ")
     # 去掉孤立的分隔线
     text = re.sub(r"\n---\n(?=\n)", "\n", text)
+    # 去掉 emoji（标题里的 ⚠️ 等），正文用文字表达
+    text = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]\uFE0F?\s?", "", text)
 
     body = markdown.markdown(
         text, extensions=["tables", "fenced_code", "attr_list", "sane_lists"],

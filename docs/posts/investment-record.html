@@ -61,7 +61,35 @@
 .rb .bar{height:8px;background:#eef1f4;border-radius:4px;overflow:hidden;margin-top:6px}
 .rb .bar>i{display:block;height:100%;background:var(--accent)}
 @media(max-width:760px){.rb .kpi{grid-template-columns:repeat(2,1fr)}
-.rb .two, .rb .three{grid-template-columns:1fr}}</style><div class="rb">
+.rb .two, .rb .three{grid-template-columns:1fr}}
+
+.rb .card,.rb .tldr,.rb .warn,.rb .bad,.rb .good,.rb .info,.rb .step{
+  background:none!important;border-radius:0!important;box-shadow:none!important}
+.rb .card{border:0!important;padding:0;margin:28px 0}
+.rb .tldr{border:0!important;border-top:1px solid var(--line)!important;
+  border-bottom:1px solid var(--line)!important;padding:18px 0!important;margin:28px 0!important;
+  font-size:16.5px;line-height:1.85;color:var(--ink)}
+.rb .tldr h3{font-size:13px!important;font-weight:600;letter-spacing:.1em;
+  color:var(--faint);margin:0 0 10px!important}
+.rb .warn,.rb .bad,.rb .good,.rb .info{border:0!important;border-left:2px solid var(--line)!important;
+  padding:0 0 0 16px!important;margin:22px 0!important;color:var(--ink2);font-size:15px;line-height:1.85}
+.rb .step{border:0!important;padding:0!important;margin:26px 0!important}
+.rb .step .hd{font-size:16px;font-weight:600;margin-bottom:6px}
+.rb .tag{background:none!important;border-radius:0!important;padding:0!important;
+  font-size:13.5px;font-weight:600;letter-spacing:.04em;color:var(--ink)}
+.rb .kpi{gap:0;margin:28px 0;border-top:1px solid var(--line)}
+.rb .kpi>div{border:0!important;border-radius:0!important;padding:16px 20px 14px 0!important}
+.rb .kpi .v{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.rb .two{gap:36px}
+.rb .three{gap:30px}
+.rb .three>.card{border-top:1px solid var(--line)!important;padding-top:14px!important}
+.rb .bar{height:2px;background:var(--line);border-radius:0;margin-top:10px}
+.rb .bar>i{background:var(--ink2)!important}
+.rb th{background:none!important;border-bottom:1px solid var(--ink2)!important;
+  color:var(--sub);font-weight:600}
+.rb td{border-bottom:1px solid var(--line2)}
+.rb h3{color:var(--ink)!important;padding-left:0!important;border-left:0!important}
+</style><div class="rb">
 
 
 
@@ -87,13 +115,13 @@
 <tbody>
 <tr><td>股票持仓（7 只）</td><td class="num">¥36,762</td><td class="num">9.19%</td><td>6 只个股 + 创业板50ETF</td></tr>
 <tr><td>账户可用现金</td><td class="num">¥163,238</td><td class="num">40.81%</td><td>现在就能用</td></tr>
-<tr style="font-weight:700;background:#f7f9fb"><td>账户总资产</td><td class="num">¥200,000</td><td class="num">50.00%</td><td>—</td></tr>
+<tr style="font-weight:700"><td>账户总资产</td><td class="num">¥200,000</td><td class="num">50.00%</td><td>—</td></tr>
 <tr><td>待转入资金</td><td class="num">¥200,000</td><td class="num">50.00%</td><td>时间未定 ← 关键变量</td></tr>
 </tbody>
 </table>
 
 <div class="warn">
-<b>⚠️ 现金约束决定整个节奏。</b>目标配置需新买入 36 万，账户现金只有 16.3 万，<b>缺口 19.7 万必须等那 20 万转入。</b>
+<b> 现金约束决定整个节奏。</b>目标配置需新买入 36 万，账户现金只有 16.3 万，<b>缺口 19.7 万必须等那 20 万转入。</b>
 所以不能用常规"首批 30% + 剩余定投"打法——权益首批只能做到 18%。
 </div>
 
@@ -109,7 +137,7 @@
 <tr><td>创业板50ETF华安</td><td class="num">¥1,056</td><td class="num">1.034</td><td class="num">1.056</td><td class="num up">+22.00</td><td class="num up">+2.12%</td><td class="num">0.26%</td></tr>
 <tr><td>中国核电</td><td class="num">¥981</td><td class="num">9.860</td><td class="num">9.810</td><td class="num down">−5.01</td><td class="num down">−0.51%</td><td class="num">0.25%</td></tr>
 <tr><td>中国银行</td><td class="num">¥682</td><td class="num">6.960</td><td class="num">6.820</td><td class="num down">−14.01</td><td class="num down">−2.01%</td><td class="num">0.17%</td></tr>
-<tr style="font-weight:700;background:#f7f9fb"><td>合计</td><td class="num">¥36,762</td><td colspan="3" class="num">总浮亏 −¥45.36</td><td class="num down">−0.12%</td><td class="num">9.19%</td></tr>
+<tr style="font-weight:700"><td>合计</td><td class="num">¥36,762</td><td colspan="3" class="num">总浮亏 −¥45.36</td><td class="num down">−0.12%</td><td class="num">9.19%</td></tr>
 </tbody>
 </table>
 
@@ -153,11 +181,11 @@
 <tr><td>权益 · 核心</td><td>沪深300ETF 易方达</td><td class="num">510310</td><td class="num">¥152,000</td><td class="num">38.00%</td><td class="num">0.20%</td><td>股票账户</td></tr>
 <tr><td>权益 · 均衡</td><td>A500ETF 南方</td><td class="num">159352</td><td class="num">¥88,000</td><td class="num">22.00%</td><td class="num">0.20%</td><td>股票账户</td></tr>
 <tr><td>权益 · 存量</td><td>现有 7 只持仓</td><td class="num">—</td><td class="num">¥36,762</td><td class="num">9.19%</td><td class="num">—</td><td>已持有</td></tr>
-<tr style="background:#f7f9fb"><td>稳健层</td><td>国债ETF 招商</td><td class="num">511580</td><td class="num">¥90,000</td><td class="num">22.50%</td><td class="num">0.20%</td><td>股票账户</td></tr>
+<tr style=""><td>稳健层</td><td>国债ETF 招商</td><td class="num">511580</td><td class="num">¥90,000</td><td class="num">22.50%</td><td class="num">0.20%</td><td>股票账户</td></tr>
 <tr><td>应急金 · 场内</td><td>银华日利ETF</td><td class="num">511880</td><td class="num">¥15,000</td><td class="num">3.75%</td><td class="num">0.39%</td><td>股票账户 T+0</td></tr>
 <tr><td>应急金 · 场外</td><td>泰达宏利货币A</td><td class="num">000700</td><td class="num">¥15,000</td><td class="num">3.75%</td><td class="num">0.20%</td><td>需基金账户</td></tr>
 <tr><td>机动现金</td><td>留账户备用</td><td class="num">—</td><td class="num">¥3,238</td><td class="num">0.81%</td><td class="num">—</td><td>不投</td></tr>
-<tr style="font-weight:700;background:#f0f3f7"><td>合计</td><td colspan="2">权益 69.2% / 稳健 22.5% / 应急 7.5% / 机动 0.8%</td><td class="num">¥400,000</td><td class="num">100%</td><td colspan="2">—</td></tr>
+<tr style="font-weight:700"><td>合计</td><td colspan="2">权益 69.2% / 稳健 22.5% / 应急 7.5% / 机动 0.8%</td><td class="num">¥400,000</td><td class="num">100%</td><td colspan="2">—</td></tr>
 </tbody>
 </table>
 
@@ -242,7 +270,7 @@
   <tr><td>稳健层</td><td>国债ETF 招商</td><td class="num">511580</td><td class="num">¥90,000</td><td>利率历史最低位锁定；T+0、不含信用债</td></tr>
   <tr><td>权益首批</td><td>沪深300ETF 易方达</td><td class="num">510310</td><td class="num">¥27,240</td><td>股债利差 6.10pp 处近十年 84.8% 分位</td></tr>
   <tr><td>权益首批</td><td>A500ETF 南方</td><td class="num">159352</td><td class="num">¥15,998</td><td>同上</td></tr>
-  <tr style="font-weight:700;background:#f7f9fb"><td>小计</td><td colspan="2">—</td><td class="num">¥163,238</td><td>现金清零</td></tr>
+  <tr style="font-weight:700"><td>小计</td><td colspan="2">—</td><td class="num">¥163,238</td><td>现金清零</td></tr>
   </tbody>
   </table>
   <p style="margin:10px 0 0;font-size:14px"><b>注意：</b>权益首批 4.3 万 = 权益总额 <b>18%</b>，低于常规建议的 30%。
@@ -255,7 +283,7 @@
   <thead><tr><th>时间</th><th>沪深300 510310</th><th>A500 159352</th><th>月合计</th></tr></thead>
   <tbody>
   <tr><td>第 1–12 个月</td><td class="num">¥10,385</td><td class="num">¥6,012</td><td class="num" style="font-weight:700">¥16,397</td></tr>
-  <tr style="background:#f7f9fb"><td>12 个月累计</td><td class="num">¥124,620</td><td class="num">¥72,144</td><td class="num" style="font-weight:700">¥196,762</td></tr>
+  <tr style=""><td>12 个月累计</td><td class="num">¥124,620</td><td class="num">¥72,144</td><td class="num" style="font-weight:700">¥196,762</td></tr>
   </tbody>
   </table>
   <p style="margin:10px 0 0;font-size:14px"><b>机械执行，不看点位。</b>每月固定日期扣款，涨也买跌也买。
@@ -296,7 +324,7 @@
 <table>
 <thead><tr><th>产品</th><th>代码</th><th>规模</th><th>费率</th><th>实测年化</th><th>1.5 万一年</th><th>到账</th></tr></thead>
 <tbody>
-<tr style="background:#eaf3ec"><td><b>银华日利ETF</b></td><td class="num">511880</td><td class="num">1,073.76 亿</td><td class="num">0.39%</td><td class="num">1.00%</td><td class="num">¥150</td><td><b>T+0 当天可用</b></td></tr>
+<tr style=""><td><b>银华日利ETF</b></td><td class="num">511880</td><td class="num">1,073.76 亿</td><td class="num">0.39%</td><td class="num">1.00%</td><td class="num">¥150</td><td><b>T+0 当天可用</b></td></tr>
 <tr><td><b>泰达宏利货币A</b></td><td class="num">000700</td><td class="num">304.29 亿</td><td class="num up">0.20%</td><td class="num up">1.23%</td><td class="num">¥185</td><td>T+1，快赎 1 万/天</td></tr>
 <tr style="color:var(--sub)"><td>（原方案）南方现金通E</td><td class="num">000719</td><td class="num">2,498 亿</td><td class="num">—</td><td class="num">0.85%</td><td class="num">¥127</td><td>同花顺买不到</td></tr>
 </tbody>
@@ -337,7 +365,7 @@
 <tbody>
 <tr><td>全样本（2011 起 3841 日）</td><td class="num">57.1%</td><td>略偏贵</td></tr>
 <tr><td>近十年</td><td class="num">53.5%</td><td>中枢</td></tr>
-<tr style="background:#fff8e6"><td><b>近五年</b></td><td class="num"><b>72.8%</b></td><td><b>偏贵</b></td></tr>
+<tr style=""><td><b>近五年</b></td><td class="num"><b>72.8%</b></td><td><b>偏贵</b></td></tr>
 <tr><td>近三年</td><td class="num">56.2%</td><td>中枢</td></tr>
 </tbody>
 </table>
@@ -405,10 +433,10 @@ echarts.init(document.getElementById('chart1')).setOption({
   yAxis: { type: 'value', max: 100, name: '分位 %', nameTextStyle: { color: C.sub }, axisLabel: { color: C.sub, formatter: '{value}%' }, splitLine: { lineStyle: { color: C.line } } },
   series: [
     { name: '近五年分位', type: 'bar', data: fw.map(function(x){ return x.p5; }),
-      itemStyle: { color: function(p){ return p.value >= 80 ? C.red : (p.value <= 30 ? C.green : C.blue); } },
+      itemStyle: { color: C.accent },
       label: { show: true, position: 'top', formatter: function(p){ return p.value.toFixed(1) + '%'; }, color: C.sub, fontSize: 11 } },
     { name: '近十年分位', type: 'bar', data: fw.map(function(x){ return x.p10; }),
-      itemStyle: { color: '#9db8d4' },
+      itemStyle: { color: '#a8b4c0' },
       label: { show: true, position: 'top', formatter: function(p){ return p.value.toFixed(1) + '%'; }, color: C.sub, fontSize: 11 } }
   ]
 });
@@ -423,7 +451,7 @@ echarts.init(document.getElementById('chart2')).setOption({
     name: '10年国债', type: 'line', data: D.cgbY10, smooth: true, symbol: 'none',
     lineStyle: { width: 2.2, color: C.accent }, itemStyle: { color: C.accent },
     areaStyle: { color: 'rgba(31,78,121,0.08)' },
-    markPoint: { data: [{ type: 'min', name: '历史最低' }], label: { formatter: function(p){ return p.value.toFixed(3) + '%'; }, fontSize: 11 }, itemStyle: { color: C.red } }
+    markPoint: { data: [{ type: 'min', name: '历史最低' }], label: { formatter: function(p){ return p.value.toFixed(3) + '%'; }, fontSize: 11 }, itemStyle: { color: C.accent } }
   }]
 });
 
@@ -435,10 +463,10 @@ echarts.init(document.getElementById('chart3')).setOption({
   yAxis: { type: 'value', name: '利差 pp', nameTextStyle: { color: C.sub }, axisLabel: { color: C.sub }, splitLine: { lineStyle: { color: C.line } } },
   series: [{
     name: '盈利收益率−10年国债', type: 'line', data: D.spread, smooth: true, symbol: 'none',
-    lineStyle: { width: 2.2, color: C.red }, itemStyle: { color: C.red },
-    areaStyle: { color: 'rgba(208,52,44,0.08)' },
+    lineStyle: { width: 2.2, color: C.accent }, itemStyle: { color: C.accent },
+    areaStyle: { color: 'rgba(31,78,121,0.06)' },
     markLine: { silent: true, symbol: 'none',
-      data: [{ yAxis: 6.098, label: { formatter: '当前 6.10pp（近十年84.8%分位）', position: 'insideEndTop', fontSize: 11, color: C.red }, lineStyle: { color: C.red, type: 'dashed' } }] }
+      data: [{ yAxis: 6.098, label: { formatter: '当前 6.10pp（近十年84.8%分位）', position: 'insideEndTop', fontSize: 11, color: C.ink }, lineStyle: { color: C.sub, type: 'dashed' } }] }
   }]
 });
 
@@ -454,7 +482,7 @@ echarts.init(document.getElementById('chart4')).setOption({
     markLine: { silent: true, symbol: 'none',
       data: [
         { yAxis: 13.16, label: { formatter: '当前 13.16', position: 'insideEndTop', fontSize: 11, color: C.blue }, lineStyle: { color: C.blue, type: 'dashed' } },
-        { yAxis: 16, label: { formatter: '16 = 真高位（历史仅占5.6%时间）', position: 'insideStartTop', fontSize: 11, color: C.red }, lineStyle: { color: C.red, type: 'dotted' } }
+        { yAxis: 16, label: { formatter: '16 = 真高位（历史仅占5.6%时间）', position: 'insideStartTop', fontSize: 11, color: C.sub }, lineStyle: { color: C.sub, type: 'dotted' } }
       ] }
   }]
 });
@@ -558,7 +586,7 @@ echarts.init(document.getElementById('chart4')).setOption({
 </tr>
 </tbody>
 </table></div>
-<p><strong>详细财报分析</strong> → [HOLDINGS-ANALYSIS.md#持仓明细与存量处理</p>
+<p><strong>详细财报分析</strong> → <a href="#持仓财报分析">HOLDINGS-ANALYSIS.md</a></p>
 <h4>行业分布（个股组合内）</h4>
 <div class="tablewrap"><table>
 <thead>
@@ -1388,7 +1416,7 @@ echarts.init(document.getElementById('chart4')).setOption({
 </tr>
 </tbody>
 </table></div>
-<h4>⚠️ 这个 84.8% 的真实来源</h4>
+<h4>这个 84.8% 的真实来源</h4>
 <p><strong>利差高 ≠ 股票便宜。</strong> 拆开看：</p>
 <div class="tablewrap"><table>
 <thead>
@@ -1455,8 +1483,8 @@ echarts.init(document.getElementById('chart4')).setOption({
 <p><strong>股债两层现在相关性同向</strong>：利率回升时，稳健层下跌 + 股票的"相对便宜"溢价消失，可能同时跌。这不是分散，是同一个风险押两次。</p>
 <p><strong>缓释因素</strong>：稳健层用 511580 招商国债ETF，<strong>只投 0-3 年国债和政金债</strong>，久期短。10 年国债回到 2.5% 时，0-3 年品种价格影响约 2-3%，不是长债的 −4% 级别。</p>
 <p><strong>表述必须准确</strong>：
-- ❌ "股债利差处近十年 84.8% 分位，权益便宜"
-- ✅ "国债历史最低，稳健层一年只赚 972 元；权益端在中位数，不便宜也不贵。<strong>给 69% 是因为没有更好的去处，不是抄底</strong>"</p>
+- "股债利差处近十年 84.8% 分位，权益便宜"
+- "国债历史最低，稳健层一年只赚 972 元；权益端在中位数，不便宜也不贵。<strong>给 69% 是因为没有更好的去处，不是抄底</strong>"</p>
 <p>这个区别影响行为：以为是"低估抄底"，沪深300 再跌 20% 会觉得逻辑破了、可能停投。知道是"债券没地方去"，会明白权益 69% 是相对选择，跌了照样该投。</p>
 <h3>指数估值分位全表</h3>
 <p><strong>口径</strong>：中证指数公司官方"市盈率2（计算用股本）"，分位数用官方长序列自算。</p>
@@ -1625,7 +1653,7 @@ echarts.init(document.getElementById('chart4')).setOption({
 </table></div>
 <p>真高位（PE&gt;16）只占历史 <strong>5.6%</strong> 时间，当前距那还有 <strong>22%</strong> 空间。</p>
 <p><strong>结论：不在高位，但在半山腰。</strong></p>
-<h3>⚠️ A500 分位不可用</h3>
+<h3>A500 分位不可用</h3>
 <p>中证A500 官方 PE 序列<strong>仅 595 个交易日</strong>（2024-09-02 起），不足一个完整牛熊周期。</p>
 <p><strong>四个窗口分位全是 45.7%</strong> —— 这不是稳定，是样本太短的假象。</p>
 <p><strong>同窗口重算沪深300</strong>（2024-09-02 起）：分位 <strong>46.5%</strong> vs A500 <strong>45.7%</strong>，差 0.8pp，等于没差异。</p>
@@ -1773,7 +1801,7 @@ echarts.init(document.getElementById('chart4')).setOption({
 </table></div>
 <p><strong>关键差异</strong>：511880 <strong>T+0 当天可用</strong>（股票账户直接买）；000700 收益高 23% 但 T+1 确认、快速赎回限额 1 万/天。</p>
 <p><strong>方案</strong>：应急金 3 万拆两半，各 1.5 万。若平台买不了场外基金，<strong>全放 511880</strong> —— 一年差 ¥70，不值得为此折腾开户。</p>
-<h4>⚠️ 货币基金"7 日年化"两种口径不能直接比</h4>
+<h4>货币基金"7 日年化"两种口径不能直接比</h4>
 <ul>
 <li>银华日利 511880：<strong>百元面值</strong>（净值 101.0562），日收益按面值算</li>
 <li>华宝添益 511990：<strong>每万份收益型</strong>（0.2646 元）</li>
@@ -1793,7 +1821,7 @@ echarts.init(document.getElementById('chart4')).setOption({
 - 10 年国债 1.5010%，2011 年以来 3,693 个交易日<strong>最低值（分位 0.0%）</strong>
 - 稳健层 9 万按 1 年国债 1.0804% 一年仅 ¥972
 - 沪深300 盈利收益率 7.60% − 国债 1.501% = 6.10pp，近 10 年 84.8% 分位</p>
-<p><strong>⚠️ 重要修正</strong>：这个理由的<strong>性质</strong>是错的。</p>
+<p><strong>重要修正</strong>：这个理由的<strong>性质</strong>是错的。</p>
 <p>拆解显示利差高分位<strong>全部来自债券端</strong>：</p>
 <div class="tablewrap"><table>
 <thead>
@@ -1823,14 +1851,14 @@ echarts.init(document.getElementById('chart4')).setOption({
 </table></div>
 <p><strong>股票端一个点都没便宜。</strong> 反事实检验：若国债回到全样本中位 3.11%，利差降到 4.49pp，分位掉到 <strong>37.4%</strong>。</p>
 <p><strong>正确表述</strong>：
-- ❌ "股债利差处近十年 84.8% 分位，权益便宜"
-- ✅ "国债历史最低，稳健层一年只赚 972 元；权益端在中位数。<strong>给 69% 是因为没有更好的去处，不是抄底</strong>"</p>
+- "股债利差处近十年 84.8% 分位，权益便宜"
+- "国债历史最低，稳健层一年只赚 972 元；权益端在中位数。<strong>给 69% 是因为没有更好的去处，不是抄底</strong>"</p>
 <p><strong>这个区别影响行为</strong>：以为是"低估抄底"，沪深300 再跌 20% 会觉得逻辑破了、可能停投。知道是"债券没地方去"，会明白权益 69% 是相对选择，跌了照样该投。</p>
 <h4>决策 2：沪深300 38% &gt; A500 22%</h4>
 <p><strong>依据</strong>：
 - 沪深300 官方 PE 序列 3,841 日（2011 起），分位可验证
 - <strong>A500 官方序列仅 595 日（2024-09-02 起），不足一个牛熊周期</strong></p>
-<p><strong>⚠️ 被推翻的推荐理由</strong>：</p>
+<p><strong>被推翻的推荐理由</strong>：</p>
 <p>原判断"中证500 → A500，因为 A500 分位更低"<strong>不成立</strong>。用相同 2.3 年窗口重算：</p>
 <div class="tablewrap"><table>
 <thead>
@@ -1857,7 +1885,7 @@ echarts.init(document.getElementById('chart4')).setOption({
 <p><strong>依据</strong>：
 - 只投 0-3 年国债和政金债，<strong>不含信用债</strong>，支持 T+0
 - 久期短，10 年国债回到 2.5% 时价格影响约 2-3%</p>
-<p><strong>⚠️ 避坑</strong>：南方中债 7-10 年国开行（006961）近一年涨 5.75%，但那是<strong>利率从 2.3% 降到 1.50% 的债券价格上涨，不是票息</strong>。国债已在历史最低位，若回到 2.0% 长债约跌 4%。<strong>别追长债基金。</strong></p>
+<p><strong>避坑</strong>：南方中债 7-10 年国开行（006961）近一年涨 5.75%，但那是<strong>利率从 2.3% 降到 1.50% 的债券价格上涨，不是票息</strong>。国债已在历史最低位，若回到 2.0% 长债约跌 4%。<strong>别追长债基金。</strong></p>
 <h4>决策 4：应急金 3 万拆分</h4>
 <p><strong>原方案</strong>：000719 南方现金通货币E ¥30,000</p>
 <p><strong>问题</strong>：000719 是<strong>南方基金直销 E 类份额，第三方平台买不到</strong>。</p>
@@ -1884,7 +1912,7 @@ echarts.init(document.getElementById('chart4')).setOption({
 </tbody>
 </table></div>
 <p><strong>若平台买不了场外基金，全放 511880</strong> —— 一年差 ¥70，不值得为此折腾开户。</p>
-<p><strong>⚠️ 核数据发现的坑</strong>：货币基金"7 日年化"<strong>两种口径不能直接比</strong>：
+<p><strong>核数据发现的坑</strong>：货币基金"7 日年化"<strong>两种口径不能直接比</strong>：
 - 银华日利 511880：<strong>百元面值</strong>（净值 101.0562）
 - 华宝添益 511990：<strong>每万份收益型</strong>（0.2646 元）</p>
 <p>混着比会得出错误结论 —— 华宝"1.0070"看着比银华"134.32"低得多，实际几乎一样（0.97% vs 1.00%）。<strong>必须用区间累计收益重算。</strong></p>
@@ -2153,13 +2181,13 @@ echarts.init(document.getElementById('chart4')).setOption({
 -H 'Referer: https://www.csindex.com.cn/'
 </code></pre>
 <p><strong>前端 JS</strong>：<code>https://www.csindex.com.cn/static/js/app.d6c5c993.js</code> —— 接口路径从这里挖出来的。</p>
-<p><strong>⚠️ 陷阱</strong>：<code>perf/{code}perf.xls</code> 是<strong>旧缓存</strong>，日期是 Excel 序列号，不能用作当日行情。以 <code>data-service/indexPerformance</code> 接口为准（有明确 tradeDate）。</p>
+<p><strong>陷阱</strong>：<code>perf/{code}perf.xls</code> 是<strong>旧缓存</strong>，日期是 Excel 序列号，不能用作当日行情。以 <code>data-service/indexPerformance</code> 接口为准（有明确 tradeDate）。</p>
 <h4>中国债券信息网（国债收益率曲线）</h4>
 <pre><code>https://yield.chinabond.com.cn/cbweb-cbrc-web/cbrc/historyQuery
   ?startDate=2011-01-01&amp;endDate=2011-12-31&amp;gjqx=0&amp;qxId=ycqx&amp;locale=zh_CN
 </code></pre>
 <p><strong>分段拉取</strong>（每年一段），可拿到 2011 年至今 <strong>3,693 个交易日</strong>的 1 年/10 年国债收益率。</p>
-<p><strong>⚠️ 陷阱</strong>：
+<p><strong>陷阱</strong>：
 - <code>queryGjqxInfo?workTime=YYYYMMDD</code> <strong>只能查当天</strong>，历史日期返回空页面
 - 返回的 HTML <strong>表头单元格含注释</strong>，会导致列错位 → 解析前必须 <code>re.sub(r'&lt;!--.*?--&gt;','',t,flags=re.S)</code></p>
 <h4>东方财富（转录交易所定期报告）</h4>
@@ -2189,7 +2217,7 @@ echarts.init(document.getElementById('chart4')).setOption({
 </tr>
 </tbody>
 </table></div>
-<p><strong>⚠️ 陷阱</strong>：
+<p><strong>陷阱</strong>：
 - <code>FundArchivesDatas.aspx?type=jbgk</code> <strong>批量接口会被拦</strong>，改用单页抓取
 - 净值接口<strong>历史回溯只有约 60 个交易日</strong>，<code>startDate/endDate</code> 参数无效，只能分页
 - 分红方案字段是 <strong><code>IMPL_PLAN_PROFILE</code></strong>（文本如"10派1.41元(含税,扣税后1.269元)"），不是 <code>BONUS_IT_RATIO</code>（那是送转比例）</p>
@@ -2198,13 +2226,13 @@ echarts.init(document.getElementById('chart4')).setOption({
   ?SHOWTYPE=JSON&amp;CATALOGID=1945&amp;TABKEY=tab1&amp;txtDate=2026-12-16&amp;PAGENO=1
 </code></pre>
 <p><strong>782 只 ETF 含实时规模</strong>，分页抓取（PAGENO 1→89）。</p>
-<p><strong>⚠️ 陷阱</strong>：返回的 JSON <strong>含裸换行符</strong>，解析前必须 <code>re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]','',raw)</code>。</p>
+<p><strong>陷阱</strong>：返回的 JSON <strong>含裸换行符</strong>，解析前必须 <code>re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]','',raw)</code>。</p>
 <h4>行情（腾讯）</h4>
 <pre><code>https://qt.gtimg.cn/q=sh600795,sh600030
 </code></pre>
 <p><strong>GBK 编码</strong>，必须 <code>capture_output=True</code> 取字节后 <code>.decode('gbk','ignore')</code>。</p>
 <p>字段位置：<code>f[3]</code>现价 <code>f[4]</code>昨收 <code>f[32]</code>涨跌幅 <code>f[37]</code>成交额 <code>f[38]</code>换手率 <code>f[39]</code>PE <code>f[44]</code>流通市值 <code>f[45]</code>总市值 <code>f[46]</code>PB</p>
-<p><strong>⚠️ 东财 push2 接口（<code>push2.eastmoney.com/api/qt/stock/get</code>）会限流</strong>，返回空数据。腾讯接口更稳。</p>
+<p><strong>东财 push2 接口（<code>push2.eastmoney.com/api/qt/stock/get</code>）会限流</strong>，返回空数据。腾讯接口更稳。</p>
 <h3>口径陷阱清单</h3>
 <h4>1. 中证 PE 有两套口径</h4>
 <p>中证同时发布：
