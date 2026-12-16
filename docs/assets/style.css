@@ -140,6 +140,9 @@ html{scroll-behavior:smooth}
 .site-foot{border-top:1px solid var(--line);padding:28px 24px 48px;
   font-size:13px;color:var(--faint);line-height:1.9}
 .site-foot-in{max-width:1040px;margin:0 auto}
+.foot-links{margin-top:14px;padding-top:14px;border-top:1px solid var(--line2)}
+.foot-links a{color:var(--ink2)}
+.foot-links a:hover{color:var(--accent)}
 
 /* ── 内嵌报告 ── */
 .post-body .rb{font-size:15px;line-height:1.75;background:#fff!important;padding:0!important;

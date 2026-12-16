@@ -218,6 +218,9 @@ html{scroll-behavior:smooth}
 .site-foot{border-top:1px solid var(--line);padding:28px 24px 48px;
   font-size:13px;color:var(--faint);line-height:1.9}
 .site-foot-in{max-width:1040px;margin:0 auto}
+.foot-links{margin-top:14px;padding-top:14px;border-top:1px solid var(--line2)}
+.foot-links a{color:var(--ink2)}
+.foot-links a:hover{color:var(--accent)}
 
 /* ── 内嵌报告 ── */
 .post-body .rb{font-size:15px;line-height:1.75;background:#fff!important;padding:0!important;
@@ -463,6 +466,7 @@ def shell(title, active, body, wide=False):
 {site} · 记录于 {today}<br>
 数据来源：中证指数公司、中国债券信息网、深交所 / 上交所、天天基金、腾讯行情。<br>
 本站为个人投资记录，基于公开数据与量化分析，不构成投资建议。市场有风险，投资需谨慎。
+<div class="foot-links">友情链接：<a href="https://www.epr.ink/?=touzibiji" target="_blank" rel="noopener">新闻稿发布</a></div>
 </div></footer>
 </body>
 </html>
@@ -481,11 +485,7 @@ def build_index():
             '<h2><a href="posts/%s.html">%s</a></h2>'
             '<p>%s</p></li>' % (dt, html.escape(cat), pins, slug, html.escape(title), html.escape(summ))
         )
-    body = (
-        '<section class="intro"><h1>%s</h1><p>%s</p></section>'
-        '<div class="sec-title">全部文章</div>'
-        '<ul class="post-list">%s</ul>' % (SITE_NAME, html.escape(SITE_DESC), "".join(items))
-    )
+    body = '<ul class="post-list">%s</ul>' % "".join(items)
     return shell("首页", "index.html", body)
 
 
