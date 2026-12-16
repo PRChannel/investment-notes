@@ -72,6 +72,8 @@ RB_OVERRIDE = """
 .rb td{border-bottom:1px solid var(--line2);white-space:normal}
 .rb td.num{white-space:nowrap}
 .rb h3{color:var(--ink)!important;padding-left:0!important;border-left:0!important}
+/* 表格内容左对齐：RB_OVERRIDE 排在报告自带样式之后，同权重下靠后生效 */
+.rb th,.rb td,.rb td:first-child,.rb th:first-child{text-align:left!important}
 """
 
 CSS = """
