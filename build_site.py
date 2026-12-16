@@ -305,6 +305,17 @@ a:hover{text-decoration:underline}
   .post-body figure.fig{margin:24px 0}
   .post-body figure.fig figcaption{font-size:12.5px}
 }
+/* ── 速查卡迷你图示：嵌在表格单元格里，尺寸固定，不参与列宽分配 ── */
+.post-body svg.mini{display:block;width:132px;height:68px;overflow:visible;
+  margin:0;flex:none}
+.post-body td:has(>svg.mini){padding:6px 8px;vertical-align:middle}
+.post-body th:has(>svg.mini){padding:9px 8px}
+/* 图示列不换行、不被压缩：SVG 自身有固定宽高，避免撑破表格 */
+.post-body table:has(svg.mini){table-layout:auto}
+@media (max-width:760px){
+  .post-body svg.mini{width:104px;height:54px}
+  .post-body td:has(>svg.mini){padding:5px 6px}
+}
 /* ── 注释：正文上标数字 ↔ 文末注释列表（学术论文式） ── */
 .post-body sup.fn-ref{font-size:12px;line-height:1;vertical-align:super;margin:0 1px;
   scroll-margin-top:120px}
