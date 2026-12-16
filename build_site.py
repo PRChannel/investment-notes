@@ -105,6 +105,10 @@ POSTS = [
      "复盘", "2026-12-16",
      "把每笔买入当时的理由原话记下来，再拿数据核对一遍，每只都配了当时的行情截图。国电电力的月K趋势判断是六笔里唯一站得住的，但它占个股 39.1%，同期净利掉了 41.5%——理由成立不等于仓位正确。山东高速的 RSI 37 其实不算低，中国核电买的是「我上次卖错了」，中信证券的分位确实低但低的原因是盈利在顶部。六条理由里没有一条提到估值或盈利，也没有一条写了什么情况下该卖。最后一节给了下一笔用的四道闸门：盈利质量、估值、股票性质、退出条件，按顺序过，任何一道不达标就淘汰。",
      False),
+    ("trading-rules", "TRADING-RULES.md", "买点、卖点与通道终结",
+     "方法论", "2026-12-16",
+     "把五本书里的买卖点读成一张图：买点只做两类右侧（放量突破枢轴、缩量回踩支撑），卖点分三层（无条件止损、预警减仓、确认清仓），上升通道的终结用 123 法则看结构、用《量价分析》的努力与结果看真假。配 6 张示意图和一张速查卡，末尾写明搬到 A 股要修正的三处：7%–8% 止损偏紧、涨跌停会让缩量含义反转、成交量数据本身也可能失真。",
+     False),
 ]
 
 # 合并进同一篇文章的各部分：(源文件, 大节标题, 需要剔除的小节编号——与报告正文重复的)
@@ -284,6 +288,17 @@ a:hover{text-decoration:underline}
 .post-body .shot-wide img{width:100%;height:auto;display:block;
   border:1px solid var(--line);border-radius:8px}
 .post-body .shot-cap{font-size:13px;color:var(--sub);margin:10px 0 0;line-height:1.7}
+/* ── 示意图：纯线条，宽度跟随正文，不加边框与底色（保持全站无卡片风格） ── */
+.post-body figure.fig{margin:30px 0;padding:0}
+.post-body figure.fig svg{display:block;width:100%;max-width:680px;height:auto;
+  margin:0 auto;overflow:visible}
+.post-body figure.fig figcaption{margin:14px 0 0;padding-top:10px;
+  border-top:1px solid var(--line);font-size:13px;line-height:1.75;color:var(--sub)}
+.post-body figure.fig figcaption b{color:var(--ink2);font-weight:600}
+@media (max-width:760px){
+  .post-body figure.fig{margin:24px 0}
+  .post-body figure.fig figcaption{font-size:12.5px}
+}
 /* ── 注释：正文上标数字 ↔ 文末注释列表（学术论文式） ── */
 .post-body sup.fn-ref{font-size:12px;line-height:1;vertical-align:super;margin:0 1px;
   scroll-margin-top:120px}
@@ -946,6 +961,9 @@ def build_post(idx):
 def html_to_text(h):
     """把文章 HTML 压成纯文本，供 llms-full.txt 使用（保留标题层级与列表）。"""
     h = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", h, flags=re.S)
+    # 示意图的 SVG 源码对纯文本版没有价值，只保留图注
+    h = re.sub(r"<svg[^>]*>.*?</svg>", "", h, flags=re.S)
+    h = re.sub(r"<figcaption[^>]*>(.*?)</figcaption>", r"\n（\1）\n", h, flags=re.S)
     h = re.sub(r"<h([1-4])[^>]*>(.*?)</h\1>",
                lambda m: "\n\n%s %s\n" % ("#" * int(m.group(1)), m.group(2)), h, flags=re.S)
     h = re.sub(r"<li[^>]*>", "\n- ", h)
@@ -1101,9 +1119,10 @@ def build():
 
     srcdir = os.path.join(ROOT, "data")
     for fn in os.listdir(srcdir):
-        if fn.startswith(".bak_"):
+        src = os.path.join(srcdir, fn)
+        if fn.startswith(".bak_") or os.path.isdir(src):
             continue
-        shutil.copyfile(os.path.join(srcdir, fn), os.path.join(OUT, "data", fn))
+        shutil.copyfile(src, os.path.join(OUT, "data", fn))
 
     # 复盘文章用到的行情截图
     imgdir = os.path.join(ROOT, "img")

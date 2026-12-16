@@ -113,6 +113,17 @@ a:hover{text-decoration:underline}
 .post-body .shot-wide img{width:100%;height:auto;display:block;
   border:1px solid var(--line);border-radius:8px}
 .post-body .shot-cap{font-size:13px;color:var(--sub);margin:10px 0 0;line-height:1.7}
+/* ── 示意图：纯线条，宽度跟随正文，不加边框与底色（保持全站无卡片风格） ── */
+.post-body figure.fig{margin:30px 0;padding:0}
+.post-body figure.fig svg{display:block;width:100%;max-width:680px;height:auto;
+  margin:0 auto;overflow:visible}
+.post-body figure.fig figcaption{margin:14px 0 0;padding-top:10px;
+  border-top:1px solid var(--line);font-size:13px;line-height:1.75;color:var(--sub)}
+.post-body figure.fig figcaption b{color:var(--ink2);font-weight:600}
+@media (max-width:760px){
+  .post-body figure.fig{margin:24px 0}
+  .post-body figure.fig figcaption{font-size:12.5px}
+}
 /* ── 注释：正文上标数字 ↔ 文末注释列表（学术论文式） ── */
 .post-body sup.fn-ref{font-size:12px;line-height:1;vertical-align:super;margin:0 1px;
   scroll-margin-top:120px}
