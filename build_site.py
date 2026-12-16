@@ -21,32 +21,22 @@ SITE_NAME = "杨小乐投资笔记"
 SITE_DESC = "一个普通投资者的长期记录。数据只取官方一手源，决策写下来，事后复盘。"
 TODAY = date.today().isoformat()
 
-# 博文：(slug, 源文件, 标题, 分类, 日期, 摘要, 是否置顶)
+# 博文：(slug, 源, 标题, 分类, 日期, 摘要, 是否置顶)
+# 同一次分析的完整记录合并为一篇，不拆成多篇
 POSTS = [
-    ("allocation-plan", "REPORT", "40 万资产配置方案",
-     "配置方案", "2026-12-16",
-     "权益 69% / 稳健 22.5% / 应急 7.5% / 机动 0.8%。钱分两批到，所以执行分两段：先用完账户现金 16.3 万，20 万转入后权益剩余 19.7 万分 12 个月定投，每月 1.64 万。",
+    ("investment-record", "MERGED", "40 万投资配置全记录",
+     "投资记录", "2026-12-16",
+     "第一次正式记录。40 万怎么配、为什么这么配、现在持仓是什么情况、市场估值处于什么位置、每个决策的依据是什么，以及这套分析方法踩过哪些坑。",
      True),
-    ("holdings-analysis", "HOLDINGS-ANALYSIS.md", "持仓财报分析",
-     "持仓分析", "2026-12-16",
-     "7 只标的逐个过财务：营收、利润、ROE、毛利率、股息与估值。结论是组合加权 PE 16.90，比沪深300 贵 28%。",
-     False),
-    ("portfolio", "PORTFOLIO.md", "组合总览",
-     "组合记录", "2026-12-16",
-     "持仓明细、目标配置、当前执行进度与定投节奏。这是整个组合的底账。",
-     False),
-    ("market-valuation", "MARKET.md", "市场估值快照",
-     "市场观察", "2026-12-16",
-     "沪深300、A500、中证500 等指数的估值分位，10 年国债利率环境与股债利差。",
-     False),
-    ("decision-log", "DECISIONS.md", "决策日志",
-     "决策记录", "2026-12-16",
-     "每一次买入、卖出、换仓的依据与数据。写下来是为了半年后能回头看自己当初怎么想的。",
-     False),
-    ("methodology", "METHODOLOGY.md", "方法论与数据源",
-     "方法论", "2026-12-16",
-     "官方接口清单、口径陷阱与避坑记录。第一次报告因采信营销稿导致 6 处数据错误，这里记下教训。",
-     False),
+]
+
+# 合并进同一篇文章的各部分：(源文件, 大节标题, 需要剔除的小节编号——与报告正文重复的)
+MERGE_PARTS = [
+    ("PORTFOLIO.md", "持仓明细与存量处理", ["一", "二", "四"]),
+    ("HOLDINGS-ANALYSIS.md", "持仓财报分析", []),
+    ("MARKET.md", "市场估值快照", []),
+    ("DECISIONS.md", "决策日志", []),
+    ("METHODOLOGY.md", "方法论与数据源", []),
 ]
 
 REPORT_SRC = "40万资产配置方案_完整版_20261216.html"
@@ -129,6 +119,18 @@ a:hover{text-decoration:underline}
 .post-body thead th{border-bottom:2px solid var(--line);font-weight:600;color:var(--ink2);font-size:13px}
 .post-body td:first-child,.post-body th:first-child{white-space:normal;min-width:92px}
 .post-body tbody tr:hover{background:#fafbfc}
+/* 大节：合并进来的各部分 */
+.post-body h2.part{margin:72px 0 26px;padding:14px 0 0;border-top:2px solid var(--ink);
+  border-bottom:0;font-size:22px;font-weight:700;letter-spacing:.02em}
+.post-body h2.part:first-child{margin-top:0}
+.post-body h3{font-size:17.5px;font-weight:600;margin:34px 0 10px;padding-left:11px;
+  border-left:3px solid var(--accent)}
+/* 文章目录 */
+.toc{background:#fafbfc;border:1px solid var(--line);border-radius:6px;padding:16px 20px;margin:0 0 38px}
+.toc-title{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.08em;margin-bottom:10px}
+.toc ol{margin:0;padding-left:20px;font-size:14.5px;line-height:1.9}
+.toc a{color:var(--ink2)}
+.toc a:hover{color:var(--accent)}
 
 /* 上下篇 */
 .pager{display:flex;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px}
@@ -278,6 +280,52 @@ def report_body():
     )
 
 
+def part_body(fname, part_title, drop_nums):
+    """把一个 md 文件转成文章的一个大节。
+
+    - 去掉文件自带的一级标题（改为大节标题）
+    - 小节编号去掉（合并后各文件编号会冲突），标题降一级
+    - drop_nums 里的小节整节剔除（与报告正文重复）
+    """
+    with open(os.path.join(ROOT, fname), encoding="utf-8") as f:
+        text = f.read()
+
+    text = text.replace("](./data/)", "](../data/snapshot_20261216.json)")
+    for other, _, _ in MERGE_PARTS:
+        text = text.replace("](./%s)" % other, "#%s" % part_title)
+
+    # 剔除重复小节：从 "## 编号、" 到下一个 "## " 或文末
+    for num in drop_nums:
+        text = re.sub(
+            r"\n## %s、.*?(?=\n## |\Z)" % re.escape(num), "\n", text, flags=re.S
+        )
+
+    # 一级标题（文件标题）去掉
+    text = re.sub(r"^# .*?\n", "", text, count=1, flags=re.M)
+    # 整体降一级：二级→三级、三级→四级，去掉中文序号避免编号冲突
+    text = re.sub(r"^## [一二三四五六七八九十]+、", "@@H2@@ ", text, flags=re.M)
+    text = re.sub(r"^## ", "@@H2@@ ", text, flags=re.M)
+    text = re.sub(r"^### ", "@@H3@@ ", text, flags=re.M)
+    text = text.replace("@@H2@@ ", "### ").replace("@@H3@@ ", "#### ")
+    # 去掉孤立的分隔线
+    text = re.sub(r"\n---\n(?=\n)", "\n", text)
+
+    body = markdown.markdown(
+        text, extensions=["tables", "fenced_code", "attr_list", "sane_lists"],
+        output_format="html5",
+    )
+    body = body.replace("<table>", '<div class="tablewrap"><table>').replace("</table>", "</table></div>")
+    return '<h2 class="part" id="%s">%s</h2>\n%s' % (part_title, html.escape(part_title), body)
+
+
+def merged_body():
+    """一篇文章 = 报告正文 + 各笔记大节。"""
+    chunks = [report_body()]
+    for fname, part_title, drop_nums in MERGE_PARTS:
+        chunks.append(part_body(fname, part_title, drop_nums))
+    return "\n".join(chunks)
+
+
 def md_body(fname):
     with open(os.path.join(ROOT, fname), encoding="utf-8") as f:
         text = f.read()
@@ -402,7 +450,9 @@ def build_about():
 
 def build_post(idx):
     slug, src, title, cat, dt, summ, _ = POSTS[idx]
-    if src == "REPORT":
+    if src == "MERGED":
+        body_html = merged_body()
+    elif src == "REPORT":
         body_html = report_body()
     else:
         body_html = md_body(src)
@@ -421,6 +471,22 @@ def build_post(idx):
                      % (nxt[0], html.escape(nxt[2])))
     else:
         pager.append('<span style="flex:1"></span>')
+
+    # 文章目录（大节 + 报告六节）
+    toc_items = [
+        ("report", "配置方案"),
+        ("持仓明细与存量处理", "持仓明细与存量处理"),
+        ("持仓财报分析", "持仓财报分析"),
+        ("市场估值快照", "市场估值快照"),
+        ("决策日志", "决策日志"),
+        ("方法论与数据源", "方法论与数据源"),
+    ]
+    toc = (
+        '<nav class="toc"><div class="toc-title">目录</div><ol>%s</ol></nav>'
+        % "".join('<li><a href="#%s">%s</a></li>' % (u, html.escape(t)) for u, t in toc_items)
+    )
+    if src == "MERGED":
+        body_html = '<div id="report"></div>' + toc + body_html
 
     body = (
         '<nav class="crumb"><a href="../index.html">首页</a><span>/</span>'
