@@ -14,7 +14,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = "PRChannel/investment-notes"
-SKIP_DIRS = {".git", "__pycache__"}
+SKIP_DIRS = {".git", "__pycache__"}  # 注意：docs/ 必须上传，Pages 靠它
 
 
 def token():
