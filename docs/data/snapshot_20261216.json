@@ -1010,5 +1010,68 @@
  },
  "price_note": "价格为 2026-12-16 收盘价（腾讯行情），市值/盈亏为按收盘价重算值。券商截图（盘中）显示总盈亏 −45.36，按收盘价重算为 −44.40，差 0.96 元（占市值 0.003%）。笔记正文采用券商截图口径。",
  "broker_snapshot_pnl": -45.36,
- "recalc_pnl": -44.4
+ "recalc_pnl": -44.4,
+ "plan_version": "v2 (2026-12-16 修订)",
+ "target_allocation": {
+  "equity": {
+   "pct": 55.0,
+   "amount": 220000,
+   "items": {
+    "510310": 103238,
+    "159352": 60000,
+    "512100": 20000,
+    "existing_holdings": 36762
+   }
+  },
+  "stable": {
+   "pct": 30.0,
+   "amount": 120000,
+   "items": {
+    "511580": 120000
+   }
+  },
+  "emergency": {
+   "pct": 10.0,
+   "amount": 40000,
+   "items": {
+    "511880": 20000,
+    "000700": 20000
+   }
+  },
+  "reserve": {
+   "pct": 5.0,
+   "amount": 20000
+  },
+  "total": 400000
+ },
+ "drawdown_budget": {
+  "hs300_-15%": -33000,
+  "hs300_-25%": -55000,
+  "hs300_-30%": -66000
+ },
+ "valuation_triggers": {
+  "hs300_pe_lt_11.5": "月投×1.5 并从机动现金追加",
+  "hs300_pe_11.5_15": "正常定投",
+  "hs300_pe_gt_16": "暂停定投"
+ },
+ "fallback_if_200k_not_arrives": {
+  "equity": {
+   "pct": 45,
+   "amount": 90000
+  },
+  "stable": {
+   "pct": 35,
+   "amount": 70000
+  },
+  "emergency": {
+   "pct": 15,
+   "amount": 30000
+  },
+  "reserve": {
+   "pct": 5,
+   "amount": 10000
+  },
+  "base": 200000,
+  "trigger": "满 6 个月仍未到账"
+ }
 }

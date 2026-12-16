@@ -24,9 +24,9 @@ TODAY = date.today().isoformat()
 # 博文：(slug, 源, 标题, 分类, 日期, 摘要, 是否置顶)
 # 同一次分析的完整记录合并为一篇，不拆成多篇
 POSTS = [
-    ("investment-record", "MERGED", "40 万投资配置全记录",
+    ("investment-record", "MERGED", "40 万投资配置全记录（第二版）",
      "投资记录", "2026-12-16",
-     "第一次正式记录。40 万怎么配、为什么这么配、现在持仓是什么情况、市场估值处于什么位置、每个决策的依据是什么，以及这套分析方法踩过哪些坑。",
+     "第一次正式记录，第二版已修订。权益从 69% 降到 55%——上限由回撤预算反推，不是由债券收益率推；估值表从排除工具升级为入选标准；补上了第一版漏掉的「20 万不来」分支。原方案为何被推翻也留了档。",
      True),
 ]
 
@@ -68,7 +68,8 @@ RB_OVERRIDE = """
 .rb .bar>i{background:var(--ink2)!important}
 .rb th{background:none!important;border-bottom:1px solid var(--ink2)!important;
   color:var(--sub);font-weight:600}
-.rb td{border-bottom:1px solid var(--line2)}
+.rb td{border-bottom:1px solid var(--line2);white-space:normal}
+.rb td.num{white-space:nowrap}
 .rb h3{color:var(--ink)!important;padding-left:0!important;border-left:0!important}
 """
 
