@@ -212,16 +212,20 @@ a:hover{text-decoration:underline}
   border:1px solid var(--line);border-radius:8px}
 .post-body .shot-cap{font-size:13px;color:var(--sub);margin:10px 0 0;line-height:1.7}
 /* ── 注释：正文上标数字 ↔ 文末注释列表（学术论文式） ── */
-.post-body sup.fn-ref{font-size:12px;line-height:1;vertical-align:super;margin:0 1px}
+.post-body sup.fn-ref{font-size:12px;line-height:1;vertical-align:super;margin:0 1px;
+  scroll-margin-top:120px}
+/* 跳转到位后短暂高亮，避免看不出落点 */
+.post-body sup.fn-ref:target a{background:#fff3bf;border-radius:3px}
 .post-body sup.fn-ref a{color:var(--accent);text-decoration:none;padding:0 2px;font-weight:600}
 .post-body sup.fn-ref a:hover{text-decoration:underline}
 .post-body .fn-list{margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
 .post-body .fn-list p{margin:0;padding:14px 0 0;font-size:14px;line-height:1.85;
   color:var(--ink2);scroll-margin-top:88px}
+.post-body .fn-list p:target{background:#fffbea;box-shadow:-8px 0 0 #fffbea,8px 0 0 #fffbea}
 .post-body .fn-list p+p{border-top:1px dashed var(--line2);margin-top:14px}
-.post-body .fn-n{display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;
-  margin-right:8px;border-radius:50%;background:var(--accent-soft);border:1px solid #d8e4f2;
-  color:var(--accent);font-size:12px;font-weight:600;vertical-align:1px}
+.post-body .fn-n{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;
+  margin-right:10px;border-radius:50%;background:var(--accent-soft);border:1px solid #c9dcf0;
+  color:var(--accent);font-size:12.5px;font-weight:600;vertical-align:1px}
 .post-body .fn-list b{color:var(--ink);font-weight:600}
 .post-body .fn-back{color:var(--faint);text-decoration:none;margin-left:6px;font-size:13px}
 .post-body .fn-back:hover{color:var(--accent)}
@@ -233,7 +237,7 @@ a:hover{text-decoration:underline}
 .post-body h3{font-size:17.5px;font-weight:600;margin:36px 0 10px}
 /* 锚点跳转留白：吸顶导航 60px + 呼吸空间，标题不被遮挡 */
 .post-body h2,.post-body h3,.rb h2,.rb h3{scroll-margin-top:88px}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
 
 /* 文章目录：右侧悬浮固定 */
 .post-wrap{max-width:1080px}
@@ -380,6 +384,9 @@ html{scroll-behavior:smooth}
   .lb-x{top:10px;right:10px;width:34px;height:34px;font-size:20px}
   /* 窄屏锚点留白：吸顶导航 60px + 吸顶目录 ~44px */
   .post-body h2,.post-body h3,.rb h2,.rb h3{scroll-margin-top:124px}
+  html{scroll-padding-top:124px}
+  .post-body sup.fn-ref{scroll-margin-top:132px}
+  .post-body .fn-list p{scroll-margin-top:124px}
 }
 """
 
