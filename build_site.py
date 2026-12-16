@@ -211,6 +211,19 @@ a:hover{text-decoration:underline}
 .post-body .shot-wide img{width:100%;height:auto;display:block;
   border:1px solid var(--line);border-radius:8px}
 .post-body .shot-cap{font-size:13px;color:var(--sub);margin:10px 0 0;line-height:1.7}
+/* ── 口径角标：标明「账面」而非「到手」，避免把 1÷PE 读成年化收益率 ── */
+.post-body a.ey-badge{display:inline-block;font-size:12px;line-height:1.5;font-weight:600;
+  color:var(--accent);background:var(--accent-soft);border:1px solid #d8e4f2;border-radius:10px;
+  padding:0 7px;margin:0 2px;vertical-align:super;text-decoration:none;white-space:nowrap}
+.post-body a.ey-badge:hover{border-color:var(--accent);text-decoration:none}
+.post-body .ey-note{margin:18px 0 26px;padding:14px 18px 12px;border:1px solid var(--line);
+  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--accent-soft);
+  scroll-margin-top:88px}
+.post-body .ey-note-t{font-size:14px;font-weight:600;color:var(--ink);margin:0 0 8px}
+.post-body .ey-note ul{margin:0;padding-left:20px}
+.post-body .ey-note li{margin:6px 0;font-size:14.5px;line-height:1.8;color:var(--ink2)}
+.post-body .ey-note b{color:var(--ink);font-weight:600}
+.post-body .ey-note .ey-k{color:var(--accent);font-weight:600}
 .post-body tbody tr:hover{background:#fcfcfd}
 /* 大节：合并进来的各部分 */
 .post-body h2.part{margin:72px 0 26px;padding:14px 0 0;border-top:2px solid var(--ink);
