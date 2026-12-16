@@ -42,6 +42,9 @@ MERGE_PARTS = [
 
 REPORT_SRC = "40万资产配置方案_完整版_20261216.html"
 
+# 自定义域名（GitHub Pages 靠 docs/CNAME 识别，丢失后域名即失效）
+CUSTOM_DOMAIN = "touzi.net487.com"
+
 # 内嵌报告的样式覆盖：去掉卡片/色块/胶囊/进度条，改为纯排版。
 # 必须放在报告自带样式之后，等权重下后写的生效。
 RB_OVERRIDE = """
@@ -659,6 +662,10 @@ def build():
 
     with open(os.path.join(OUT, "assets", "style.css"), "w", encoding="utf-8") as f:
         f.write(CSS)
+
+    # 自定义域名：构建时必须重新写入，否则 push_api 的"删除远端残留"会把它删掉
+    with open(os.path.join(OUT, "CNAME"), "w", encoding="utf-8") as f:
+        f.write(CUSTOM_DOMAIN + "\n")
 
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(build_index())

@@ -80,6 +80,10 @@ def main():
     remote = api("GET", "/repos/%s/git/trees/%s?recursive=1" % (REPO, base_tree), tok)
     for item in remote.get("tree", []):
         if item["type"] == "blob" and item["path"] not in local_paths:
+            # 保护：自定义域名文件绝不能删
+            if item["path"] == "docs/CNAME":
+                print("  跳过受保护文件:", item["path"])
+                continue
             print("  删除远端残留:", item["path"])
             entries.append({
                 "path": item["path"], "mode": "100644",
