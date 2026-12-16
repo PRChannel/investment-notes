@@ -75,6 +75,17 @@ def main():
             })
     print("blobs:", len(entries))
 
+    # 远端存在但本地已删除的文件，标记删除（否则 GitHub Pages 会继续提供旧页面）
+    local_paths = {e["path"] for e in entries}
+    remote = api("GET", "/repos/%s/git/trees/%s?recursive=1" % (REPO, base_tree), tok)
+    for item in remote.get("tree", []):
+        if item["type"] == "blob" and item["path"] not in local_paths:
+            print("  删除远端残留:", item["path"])
+            entries.append({
+                "path": item["path"], "mode": "100644",
+                "type": "blob", "sha": None,
+            })
+
     tree = api("POST", "/repos/%s/git/trees" % REPO, tok, {
         "base_tree": base_tree, "tree": entries,
     })
