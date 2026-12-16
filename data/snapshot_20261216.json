@@ -11,10 +11,10 @@
    "name": "国电电力",
    "shares": 2600,
    "cost": 5.37,
-   "price": 5.38,
-   "market_value": 13962,
-   "pnl": 0.0,
-   "pnl_pct": 0.186,
+   "price": 5.34,
+   "market_value": 13884.0,
+   "pnl": -79.14,
+   "pnl_pct": -0.57,
    "pe": "22.08",
    "pb": "1.57",
    "mktcap_yi": 959.56,
@@ -130,10 +130,10 @@
    "name": "中信证券",
    "shares": 400,
    "cost": 25.733,
-   "price": 25.19,
-   "market_value": 10088,
-   "pnl": -205.2,
-   "pnl_pct": -2.11,
+   "price": 25.21,
+   "market_value": 10084.0,
+   "pnl": -209.1,
+   "pnl_pct": -2.03,
    "pe": "10.44",
    "pb": "1.24",
    "mktcap_yi": 3935.75,
@@ -249,10 +249,10 @@
    "name": "山东高速",
    "shares": 800,
    "cost": 10.369,
-   "price": 10.63,
-   "market_value": 8496,
-   "pnl": 200.8,
-   "pnl_pct": 2.517,
+   "price": 10.42,
+   "market_value": 8336.0,
+   "pnl": 40.92,
+   "pnl_pct": 0.494,
    "pe": "16.97",
    "pb": "1.72",
    "mktcap_yi": 512.42,
@@ -368,10 +368,10 @@
    "name": "国泰海通",
    "shares": 100,
    "cost": 15.4,
-   "price": 14.96,
-   "market_value": 1497,
-   "pnl": -43.0,
-   "pnl_pct": -2.857,
+   "price": 15.0,
+   "market_value": 1500.0,
+   "pnl": -40.02,
+   "pnl_pct": -2.595,
    "pe": "8.59",
    "pb": "0.80",
    "mktcap_yi": 2630.13,
@@ -487,10 +487,10 @@
    "name": "中国核电",
    "shares": 100,
    "cost": 9.86,
-   "price": 9.83,
-   "market_value": 981,
-   "pnl": -5.0,
-   "pnl_pct": -0.304,
+   "price": 9.77,
+   "market_value": 977.0,
+   "pnl": -9.01,
+   "pnl_pct": -0.911,
    "pe": "27.44",
    "pb": "1.68",
    "mktcap_yi": 2021.83,
@@ -606,10 +606,10 @@
    "name": "中国银行",
    "shares": 100,
    "cost": 6.96,
-   "price": 6.82,
-   "market_value": 682,
-   "pnl": -14.0,
-   "pnl_pct": -2.011,
+   "price": 6.83,
+   "market_value": 683.0,
+   "pnl": -13.01,
+   "pnl_pct": -1.867,
    "pe": "8.69",
    "pb": "0.80",
    "mktcap_yi": 21974.89,
@@ -725,10 +725,10 @@
    "name": "创业板50ETF华安",
    "shares": 1000,
    "cost": 1.034,
-   "price": 1.051,
-   "market_value": 1056,
-   "pnl": 22.0,
-   "pnl_pct": 1.644,
+   "price": 1.05,
+   "market_value": 1050.0,
+   "pnl": 16.0,
+   "pnl_pct": 1.55,
    "pe": "",
    "pb": "0.00",
    "mktcap_yi": 272.85,
@@ -1004,74 +1004,311 @@
   }
  },
  "cgb_latest": {
-  "date": "2026-12-15",
-  "y1": 1.0804,
-  "y10": 1.501
+  "date": "2026-12-16",
+  "y1": 1.0661,
+  "y10": 1.4878
  },
- "price_note": "价格为 2026-12-16 收盘价（腾讯行情），市值/盈亏为按收盘价重算值。券商截图（盘中）显示总盈亏 −45.36，按收盘价重算为 −44.40，差 0.96 元（占市值 0.003%）。笔记正文采用券商截图口径。",
- "broker_snapshot_pnl": -45.36,
- "recalc_pnl": -44.4,
- "plan_version": "v2 (2026-12-16 修订)",
+ "price_note": "持仓价格/市值/盈亏为 2026-12-16 14:30 券商 App 实时口径，11 笔逐笔校验，盈亏合计 −349.51 与 App 完全一致。指数 PE 为 2026-12-16 中证指数公司官方口径（沪深300 13.25 / 中证A500 15.54 / 中证1000 36.18）。",
+ "broker_snapshot_pnl": -349.51,
+ "recalc_pnl": -349.51,
+ "plan_version": "v3 (2026-12-16 用户决策后修订)",
  "target_allocation": {
   "equity": {
-   "pct": 55.0,
-   "amount": 220000,
+   "pct": 72.38,
+   "amount": 142230.46,
    "items": {
-    "510310": 103238,
-    "159352": 60000,
-    "512100": 20000,
-    "existing_holdings": 36762
+    "510310": 27372.3,
+    "159352": 15162.0,
+    "existing_holdings": 36514.0,
+    "new_stocks": 63182.16
    }
   },
   "stable": {
-   "pct": 30.0,
-   "amount": 120000,
+   "pct": 22.47,
+   "amount": 44161.6,
    "items": {
-    "511580": 120000
+    "511580": 44161.6
    }
   },
   "emergency": {
-   "pct": 10.0,
-   "amount": 40000,
-   "items": {
-    "511880": 20000,
-    "000700": 20000
-   }
+   "pct": 0.0,
+   "amount": 0,
+   "items": {},
+   "note": "用户说明支付宝有独立应急资金，本账户不再保留应急金。"
   },
   "reserve": {
-   "pct": 5.0,
-   "amount": 20000
+   "pct": 5.14,
+   "amount": 10105.8,
+   "items": {
+    "511880": 10105.8
+   },
+   "note": "原记为应急金的银华日利改记为机动现金，估值触发规则因此重新有弹药。"
   },
-  "total": 400000
+  "total": 196497.86
  },
  "drawdown_budget": {
-  "hs300_-15%": -33000,
-  "hs300_-25%": -55000,
-  "hs300_-30%": -66000
+  "equity_-15%": -21335,
+  "equity_-25%": -35558,
+  "equity_-30%": -42669,
+  "equity_-35%": -49781,
+  "stress_stocks_-35%_index_-25%": -45527,
+  "note": "权益 72.38% 口径。第二版 55% 权益对应 −13.75%（−¥55,000/40万基数），本版按 20 万实际基数重算。"
  },
  "valuation_triggers": {
-  "hs300_pe_lt_11.5": "月投×1.5 并从机动现金追加",
+  "hs300_pe_lt_11.5": "月投×1.5，并从机动现金（511880 ¥10,106）追加",
   "hs300_pe_11.5_15": "正常定投",
-  "hs300_pe_gt_16": "暂停定投"
+  "hs300_pe_gt_16": "暂停定投，机动现金和稳健层不动",
+  "current_hs300_pe": 13.25,
+  "status": "落在 11.5–15 正常区间，无需动作",
+  "index_level_mapping": {
+   "current_pe": 13.25,
+   "current_index": 3999.49,
+   "asof": "2026-12-16",
+   "pe_11.5_index": 3471,
+   "pe_11.5_change_pct": -13.2,
+   "pe_16_index": 4830,
+   "pe_16_change_pct": 20.8,
+   "note": "按 PE 与指数点位线性换算（盈利不变假设），仅供估算参考。"
+  },
+  "reserve_ammo_months": 13.5
  },
  "fallback_if_200k_not_arrives": {
+  "status": "已触发 —— 用户确认 20 万无法腾出，改为每月 1,000–2,000",
+  "base": 196497.86,
   "equity": {
-   "pct": 45,
-   "amount": 90000
+   "pct": 72.38,
+   "amount": 142230.46
   },
   "stable": {
-   "pct": 35,
-   "amount": 70000
+   "pct": 22.47,
+   "amount": 44161.6
   },
   "emergency": {
-   "pct": 15,
-   "amount": 30000
+   "pct": 0.0,
+   "amount": 0
   },
   "reserve": {
-   "pct": 5,
-   "amount": 10000
+   "pct": 5.14,
+   "amount": 10105.8
   },
-  "base": 200000,
-  "trigger": "满 6 个月仍未到账"
- }
+  "note": "第二版曾设定 20 万口径为权益 45%。用户实际决策为权益 72.38%，显著高于该目标，差异由用户主动承担。"
+ },
+ "broker_account": {
+  "asof": "2026-12-16 14:30",
+  "total_assets": 196497.86,
+  "market_value": 133315.7,
+  "cash": 63182.16,
+  "available": 63182.16,
+  "in_transit": 0.0,
+  "total_pnl": -349.51,
+  "position_pct": 67.8,
+  "note": "11 笔持仓，股数×现价逐笔校验通过，盈亏合计与券商 App 完全一致。"
+ },
+ "broker_positions": [
+  {
+   "name": "银华日利ETF",
+   "code": "511880",
+   "layer": "机动",
+   "shares": 100,
+   "cost": 101.057,
+   "price": 101.058,
+   "market_value": 10105.8,
+   "pnl": 0.1,
+   "available_shares": 100
+  },
+  {
+   "name": "国债ETF招商",
+   "code": "511580",
+   "layer": "稳健",
+   "shares": 400,
+   "cost": 110.394,
+   "price": 110.404,
+   "market_value": 44161.6,
+   "pnl": 3.9,
+   "available_shares": 400
+  },
+  {
+   "name": "沪深300ETF易方达",
+   "code": "510310",
+   "layer": "权益指数",
+   "shares": 6900,
+   "cost": 3.971,
+   "price": 3.967,
+   "market_value": 27372.3,
+   "pnl": -27.15,
+   "available_shares": 0
+  },
+  {
+   "name": "A500ETF南方",
+   "code": "159352",
+   "layer": "权益指数",
+   "shares": 14000,
+   "cost": 1.085,
+   "price": 1.083,
+   "market_value": 15162.0,
+   "pnl": -33.0,
+   "available_shares": 0
+  },
+  {
+   "name": "中国银行",
+   "code": "601988",
+   "layer": "个股",
+   "shares": 100,
+   "cost": 6.96,
+   "price": 6.83,
+   "market_value": 683.0,
+   "pnl": -13.01,
+   "available_shares": 100
+  },
+  {
+   "name": "国泰海通",
+   "code": "601211",
+   "layer": "个股",
+   "shares": 100,
+   "cost": 15.4,
+   "price": 15.0,
+   "market_value": 1500.0,
+   "pnl": -40.02,
+   "available_shares": 100
+  },
+  {
+   "name": "创业板50ETF华安",
+   "code": "159949",
+   "layer": "个股",
+   "shares": 1000,
+   "cost": 1.034,
+   "price": 1.05,
+   "market_value": 1050.0,
+   "pnl": 16.0,
+   "available_shares": 1000
+  },
+  {
+   "name": "山东高速",
+   "code": "600350",
+   "layer": "个股",
+   "shares": 800,
+   "cost": 10.369,
+   "price": 10.42,
+   "market_value": 8336.0,
+   "pnl": 40.92,
+   "available_shares": 800
+  },
+  {
+   "name": "中国核电",
+   "code": "601985",
+   "layer": "个股",
+   "shares": 100,
+   "cost": 9.86,
+   "price": 9.77,
+   "market_value": 977.0,
+   "pnl": -9.01,
+   "available_shares": 100
+  },
+  {
+   "name": "中信证券",
+   "code": "600030",
+   "layer": "个股",
+   "shares": 400,
+   "cost": 25.733,
+   "price": 25.21,
+   "market_value": 10084.0,
+   "pnl": -209.1,
+   "available_shares": 400
+  },
+  {
+   "name": "国电电力",
+   "code": "600795",
+   "layer": "个股",
+   "shares": 2600,
+   "cost": 5.37,
+   "price": 5.34,
+   "market_value": 13884.0,
+   "pnl": -79.14,
+   "available_shares": 2600
+  }
+ ],
+ "t1_note": "沪深300ETF 与 A500ETF 可用股数为 0，为 2026-12-16 当日买入，T+1 次日可卖；国债ETF 与银华日利为 T+0 回转，可用等于持仓。",
+ "monthly_contribution": {
+  "amount_range": [
+   1000,
+   2000
+  ],
+  "source": "原计划的 20 万一次性转入不再成立，改为每月 1,000–2,000 元",
+  "12m_range": [
+   12000,
+   24000
+  ],
+  "24m_range": [
+   24000,
+   48000
+  ],
+  "36m_range": [
+   36000,
+   72000
+  ],
+  "stable_gap_to_35pct": 37865.62,
+  "months_to_close_gap": {
+   "1000": 37.9,
+   "1500": 25.2,
+   "2000": 18.9
+  },
+  "recommendation": "权益已 72.38%，月投方向应为稳健层而非权益。若继续买权益，三年后权益漂移至 78–80%、机动现金被稀释至 3.8–4.3%。",
+  "stable_target_amount": 82027.22,
+  "total_when_reached": 234363.48,
+  "equity_pct_when_reached": 60.69,
+  "note_gap": "缺口 ¥37,866 而非 ¥24,613：月投买入债券时总资产同步变大，35% 的目标金额会随之上移。",
+  "lot_constraint": {
+   "511580_price": 110.404,
+   "lot_size": 100,
+   "lot_cost": 11040.4,
+   "problem": "月投 1,000–2,000 元买不起 1 手 511580（¥11,040）。需累积到 1 手金额再买入。",
+   "accumulate_months": {
+    "1000": 11.0,
+    "1500": 7.4,
+    "2000": 5.5
+   },
+   "solution": "月投先放 511880 银华日利（T+0，1 手 ¥10,106）累积，够 1 手后换 511580；或用场外债基（需确认同花顺可购）。"
+  },
+  "if_all_to_equity": {
+   "12m": {
+    "1000": 74.0,
+    "1500": 74.7,
+    "2000": 75.4
+   },
+   "24m": {
+    "1000": 75.4,
+    "1500": 76.7,
+    "2000": 77.8
+   },
+   "36m": {
+    "1000": 76.7,
+    "1500": 78.3,
+    "2000": 79.8
+   },
+   "note": "若月投继续买权益，权益占比从 72.38% 继续漂高，机动现金被稀释至 3.8–4.3%。"
+  }
+ },
+ "stock_sleeve_rules": {
+  "sleeve_total_after": 99696.16,
+  "rule_no_add_existing": "不追加现有 6 只个股。加仓后国电电力占个股比例由 39.1% 自然降至 13.9%，行业集中度被动稀释。",
+  "rule_single_cap": "单只不超过总资产 10%（¥19,650）",
+  "rule_pe_cap": "新标的 PE 不高于沪深300 当前 13.25。现有个股组合加权 PE 16.74，已贵 26.4%。",
+  "current_sector_concentration": {
+   "电力公用": 41.9,
+   "券商": 32.7,
+   "交通运输": 23.5,
+   "银行": 1.9,
+   "two_sectors": 74.6
+  },
+  "batching": {
+   "total": 63182.16,
+   "suggested_batches": 3,
+   "per_batch": 21060.72,
+   "reason": "一次性买入等于押注单日点位。分 3 批可摊平择时风险，且给你时间观察新标的。",
+   "single_cap": 19650.0,
+   "max_full_positions": 3.2
+  }
+ },
+ "index_valuation_note": "分位数基于中证指数公司官方'市盈率2(计算用股本)'PE序列自算，样本截至 2026-12-15。第三方平台盘中读数（如沪深300 13.25、中证1000 36.18）口径不同，不与本表混用。",
+ "pe_caliber_warning": "中证同时发布'市盈率1(总股本)'与'市盈率2(计算用股本)'两套口径，第三方平台混用是分位数字打架的根源。本笔记统一采用市盈率2。"
 }
