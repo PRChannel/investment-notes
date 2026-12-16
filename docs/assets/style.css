@@ -120,16 +120,14 @@ a:hover{text-decoration:underline}
 .post-body sup.fn-ref:target a{background:#fff3bf;border-radius:3px}
 .post-body sup.fn-ref a{color:var(--accent);text-decoration:none;padding:0 2px;font-weight:600}
 .post-body sup.fn-ref a:hover{text-decoration:underline}
-.post-body .fn-list{margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
-.post-body .fn-list p{margin:0;padding:14px 0 0;font-size:14px;line-height:1.85;
-  color:var(--ink2);scroll-margin-top:88px}
+.post-body .fn-list{margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
+/* 悬挂缩进：编号顶格，正文换行后对齐，首行与后续行同一左边界 */
+.post-body .fn-list p{margin:0;padding:10px 0 0 1.7em;text-indent:-1.7em;
+  font-size:13.5px;line-height:1.75;color:var(--ink2);scroll-margin-top:88px}
 .post-body .fn-list p:target{background:#fffbea;box-shadow:-8px 0 0 #fffbea,8px 0 0 #fffbea}
-.post-body .fn-list p+p{border-top:1px dashed var(--line2);margin-top:14px}
-.post-body .fn-n{display:inline-block;min-width:22px;height:22px;line-height:22px;text-align:center;
-  margin-right:10px;border-radius:50%;background:var(--accent-soft);border:1px solid #c9dcf0;
-  color:var(--accent);font-size:12.5px;font-weight:600;vertical-align:1px}
+.post-body .fn-n{color:var(--accent);font-weight:600;margin-right:1px}
 .post-body .fn-list b{color:var(--ink);font-weight:600}
-.post-body .fn-back{color:var(--faint);text-decoration:none;margin-left:6px;font-size:13px}
+.post-body .fn-back{color:var(--faint);text-decoration:none;margin-left:4px;font-size:12px}
 .post-body .fn-back:hover{color:var(--accent)}
 .post-body tbody tr:hover{background:#fcfcfd}
 /* 大节：合并进来的各部分 */
