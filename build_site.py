@@ -211,19 +211,20 @@ a:hover{text-decoration:underline}
 .post-body .shot-wide img{width:100%;height:auto;display:block;
   border:1px solid var(--line);border-radius:8px}
 .post-body .shot-cap{font-size:13px;color:var(--sub);margin:10px 0 0;line-height:1.7}
-/* ── 口径角标：标明「账面」而非「到手」，避免把 1÷PE 读成年化收益率 ── */
-.post-body a.ey-badge{display:inline-block;font-size:12px;line-height:1.5;font-weight:600;
-  color:var(--accent);background:var(--accent-soft);border:1px solid #d8e4f2;border-radius:10px;
-  padding:0 7px;margin:0 2px;vertical-align:super;text-decoration:none;white-space:nowrap}
-.post-body a.ey-badge:hover{border-color:var(--accent);text-decoration:none}
-.post-body .ey-note{margin:18px 0 26px;padding:14px 18px 12px;border:1px solid var(--line);
-  border-left:3px solid var(--accent);border-radius:0 8px 8px 0;background:var(--accent-soft);
-  scroll-margin-top:88px}
-.post-body .ey-note-t{font-size:14px;font-weight:600;color:var(--ink);margin:0 0 8px}
-.post-body .ey-note ul{margin:0;padding-left:20px}
-.post-body .ey-note li{margin:6px 0;font-size:14.5px;line-height:1.8;color:var(--ink2)}
-.post-body .ey-note b{color:var(--ink);font-weight:600}
-.post-body .ey-note .ey-k{color:var(--accent);font-weight:600}
+/* ── 注释：正文上标数字 ↔ 文末注释列表（学术论文式） ── */
+.post-body sup.fn-ref{font-size:12px;line-height:1;vertical-align:super;margin:0 1px}
+.post-body sup.fn-ref a{color:var(--accent);text-decoration:none;padding:0 2px;font-weight:600}
+.post-body sup.fn-ref a:hover{text-decoration:underline}
+.post-body .fn-list{margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.post-body .fn-list p{margin:0;padding:14px 0 0;font-size:14px;line-height:1.85;
+  color:var(--ink2);scroll-margin-top:88px}
+.post-body .fn-list p+p{border-top:1px dashed var(--line2);margin-top:14px}
+.post-body .fn-n{display:inline-block;min-width:20px;height:20px;line-height:20px;text-align:center;
+  margin-right:8px;border-radius:50%;background:var(--accent-soft);border:1px solid #d8e4f2;
+  color:var(--accent);font-size:12px;font-weight:600;vertical-align:1px}
+.post-body .fn-list b{color:var(--ink);font-weight:600}
+.post-body .fn-back{color:var(--faint);text-decoration:none;margin-left:6px;font-size:13px}
+.post-body .fn-back:hover{color:var(--accent)}
 .post-body tbody tr:hover{background:#fcfcfd}
 /* 大节：合并进来的各部分 */
 .post-body h2.part{margin:72px 0 26px;padding:14px 0 0;border-top:2px solid var(--ink);
