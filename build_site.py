@@ -248,15 +248,19 @@ a:hover{text-decoration:underline}
 .post-body pre code{background:none;padding:0}
 .post-body .tablewrap{overflow-x:auto;margin:20px 0;max-width:100%;
   -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-/* 可横向滚动的表格：右缘渐隐，提示还有内容；滚到头自动取消 */
+/* 换行优先、滚动兜底：单元格默认换行；只有单列内容确实窄到没法读时，
+   表格最小宽度才会超出容器，此时才出现横向滚动条 */
+.post-body .tablewrap>table{margin:0}
+/* 仅当换行后仍超宽（JS 判定溢出）才加右缘渐隐，提示还有内容；滚到头自动取消 */
 .post-body .tablewrap.is-scroll{
   -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);
   mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}
-.post-body .tablewrap>table{margin:0}
-.post-body table{border-collapse:collapse;width:100%;font-size:14px}
-/* 桌面端：单元格允许换行，表格不超宽、不出横向滚动条 */
+.post-body table{border-collapse:collapse;width:100%;font-size:14px;table-layout:auto}
+/* 桌面端：单元格允许换行，表格不超宽、不出横向滚动条。
+   overflow-wrap:anywhere 而非 break-word —— 后者不参与最小宽度计算，
+   超长 URL 仍会把表格撑宽；anywhere 会让最小宽度也按可断点算 */
 .post-body th,.post-body td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line2);
-  white-space:normal;overflow-wrap:break-word;vertical-align:top}
+  white-space:normal;overflow-wrap:anywhere;word-break:normal;vertical-align:top}
 .post-body table{font-size:13.5px}
 .post-body thead th{border-bottom:1px solid var(--ink2);font-weight:600;color:var(--sub);font-size:13px}
 .post-body td:first-child,.post-body th:first-child{min-width:92px}
@@ -454,10 +458,16 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
   .rb .kpi{grid-template-columns:repeat(2,1fr)}
   .rb .two,.rb .three{grid-template-columns:1fr}
   .rb .chart{height:260px}
-  /* 窄屏表格：靠容器横向滚动，不撑破页面 */
+  /* 窄屏表格：换行优先、滚动兜底。
+     首列是标签（「突破买点」「向上假突破」），给 4.8em 保证标签不拆行；
+     数据列给 3.2em（约 40px，够放 5–6 位数字）。
+     2–7 列的表正常换行不出滚动条；8 列以上的密集数值表，
+     强行换行会把「¥13,884」拆成两行，此时才横向滚动 */
   .post-body table{font-size:12.5px}
-  .post-body th,.post-body td{padding:7px 8px;white-space:nowrap}
-  .post-body td:first-child,.post-body th:first-child{white-space:normal;min-width:0}
+  .post-body th,.post-body td{padding:7px 5px;white-space:normal;
+    overflow-wrap:anywhere;min-width:3.2em}
+  .post-body td:first-child,.post-body th:first-child{min-width:4.8em}
+  .post-body thead th{font-size:12px}
   .rb table{font-size:12.5px}
   .rb th,.rb td{padding:7px 8px}
   .rb .tablewrap{margin:14px 0}
