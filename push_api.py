@@ -14,7 +14,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = "PRChannel/investment-notes"
-SKIP_DIRS = {".git", "__pycache__", "docs"}
+SKIP_DIRS = {".git", "__pycache__"}
 
 
 def token():

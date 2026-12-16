@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>方法论 · 投资笔记</title>
+<meta name="description" content="个人投资组合跟踪：持仓财报分析、指数估值分位、决策日志与数据方法论">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+<a class="logo" href="index.html">投资<i>·</i>笔记</a>
+<nav class="nav"><a href="index.html">概览</a><a href="portfolio.html">组合</a><a href="holdings.html">持仓分析</a><a href="market.html">市场估值</a><a href="decisions.html">决策日志</a><a href="methodology.html" class="active">方法论</a><a href="reports/all-in-one-20261216.html">40 万资产配置方案<span class="dot">终版</span></a></nav>
+<span class="topdate">更新于 2026-12-16</span>
+</div></header>
+
+<main class="main"><h1>方法论与数据源</h1>
+<p>本笔记只用一手数据源。这里记录可复用的官方接口、口径陷阱、避坑清单。</p>
+<hr>
+<h2>一、为什么只用一手源</h2>
+<p><strong>第一次报告因采信营销稿导致 6 处数据错误。</strong></p>
+<p>用过的来源：同花顺、齐鲁晚报、中证网、东方财富资讯 —— <strong>几乎全是基金公司投放的营销稿</strong>，而非第三方独立评测。特征很明显：反复强调"规模居首""费率最低一档""流动性优势显著"，结尾必带"不构成投资建议"。</p>
+<p><strong>用它们判断"哪只最好"，等于让厂商自己给自己打分。</strong></p>
+<p><strong>原则</strong>：
+- 规模大、费率低是<strong>可核验的硬数据</strong> → 可用
+- "流动性优势显著""唯一期权标的"这类<strong>话术</strong> → 不该进决策依据</p>
+<p><strong>凡遇理财建议先问三句</strong>：
+1. 谁说的？
+2. 数据截止哪天？
+3. 同费率的其他产品列出来了吗？</p>
+<hr>
+<h2>二、官方数据接口清单</h2>
+<h3>中证指数公司（估值、行情、PE 长序列）</h3>
+<pre><code>https://www.csindex.com.cn/csindex-home/
+</code></pre>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>接口</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PE 历史长序列</strong></td>
+<td><code>perf/indexCsiDsPe?indexCode=000300</code></td>
+<td><strong>2011 年至今 3,841 个交易日</strong>，分位数的权威来源</td>
+</tr>
+<tr>
+<td>全指数当日估值</td>
+<td><code>data-service/indexValuation</code></td>
+<td>PE1/PE2/PB/股息率，含 tradeDate</td>
+</tr>
+<tr>
+<td>全指数当日行情</td>
+<td><code>data-service/indexPerformance</code></td>
+<td>收盘/当日涨跌/年初至今</td>
+</tr>
+<tr>
+<td>每日估值指标文件</td>
+<td><code>oss-ch.csindex.com.cn/.../indicator/{code}indicator.xls</code></td>
+<td>真实 Excel，<strong>但只含 20 个交易日</strong></td>
+</tr>
+<tr>
+<td>成份股权重</td>
+<td><code>oss-ch.csindex.com.cn/.../closeweight/{code}closeweight.xls</code></td>
+<td>算行业分布</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>必需请求头</strong>：</p>
+<pre><code>-H 'User-Agent: Mozilla/5.0'
+-H 'Referer: https://www.csindex.com.cn/'
+</code></pre>
+<p><strong>前端 JS</strong>：<code>https://www.csindex.com.cn/static/js/app.d6c5c993.js</code> —— 接口路径从这里挖出来的。</p>
+<p><strong>⚠️ 陷阱</strong>：<code>perf/{code}perf.xls</code> 是<strong>旧缓存</strong>，日期是 Excel 序列号，不能用作当日行情。以 <code>data-service/indexPerformance</code> 接口为准（有明确 tradeDate）。</p>
+<h3>中国债券信息网（国债收益率曲线）</h3>
+<pre><code>https://yield.chinabond.com.cn/cbweb-cbrc-web/cbrc/historyQuery
+  ?startDate=2011-01-01&amp;endDate=2011-12-31&amp;gjqx=0&amp;qxId=ycqx&amp;locale=zh_CN
+</code></pre>
+<p><strong>分段拉取</strong>（每年一段），可拿到 2011 年至今 <strong>3,693 个交易日</strong>的 1 年/10 年国债收益率。</p>
+<p><strong>⚠️ 陷阱</strong>：
+- <code>queryGjqxInfo?workTime=YYYYMMDD</code> <strong>只能查当天</strong>，历史日期返回空页面
+- 返回的 HTML <strong>表头单元格含注释</strong>，会导致列错位 → 解析前必须 <code>re.sub(r'&lt;!--.*?--&gt;','',t,flags=re.S)</code></p>
+<h3>东方财富（转录交易所定期报告）</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th>接口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>个股财务主要指标</td>
+<td><code>emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/ZYZBAjaxNew?type=0&amp;code=SH600795</code></td>
+</tr>
+<tr>
+<td>分红方案</td>
+<td><code>datacenter-web.eastmoney.com/api/data/v1/get?reportName=RPT_SHAREBONUS_DET&amp;columns=ALL&amp;filter=(SECURITY_CODE="600795")</code></td>
+</tr>
+<tr>
+<td>基金概况（费率/规模）</td>
+<td><code>fundf10.eastmoney.com/jbgk_{code}.html</code></td>
+</tr>
+<tr>
+<td>基金净值序列</td>
+<td><code>api.fund.eastmoney.com/f10/lsjz?fundCode={code}&amp;pageIndex=1&amp;pageSize=200</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>⚠️ 陷阱</strong>：
+- <code>FundArchivesDatas.aspx?type=jbgk</code> <strong>批量接口会被拦</strong>，改用单页抓取
+- 净值接口<strong>历史回溯只有约 60 个交易日</strong>，<code>startDate/endDate</code> 参数无效，只能分页
+- 分红方案字段是 <strong><code>IMPL_PLAN_PROFILE</code></strong>（文本如"10派1.41元(含税,扣税后1.269元)"），不是 <code>BONUS_IT_RATIO</code>（那是送转比例）</p>
+<h3>深交所（ETF 官方列表）</h3>
+<pre><code>https://www.szse.cn/api/report/ShowReport/data
+  ?SHOWTYPE=JSON&amp;CATALOGID=1945&amp;TABKEY=tab1&amp;txtDate=2026-12-16&amp;PAGENO=1
+</code></pre>
+<p><strong>782 只 ETF 含实时规模</strong>，分页抓取（PAGENO 1→89）。</p>
+<p><strong>⚠️ 陷阱</strong>：返回的 JSON <strong>含裸换行符</strong>，解析前必须 <code>re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]','',raw)</code>。</p>
+<h3>行情（腾讯）</h3>
+<pre><code>https://qt.gtimg.cn/q=sh600795,sh600030
+</code></pre>
+<p><strong>GBK 编码</strong>，必须 <code>capture_output=True</code> 取字节后 <code>.decode('gbk','ignore')</code>。</p>
+<p>字段位置：<code>f[3]</code>现价 <code>f[4]</code>昨收 <code>f[32]</code>涨跌幅 <code>f[37]</code>成交额 <code>f[38]</code>换手率 <code>f[39]</code>PE <code>f[44]</code>流通市值 <code>f[45]</code>总市值 <code>f[46]</code>PB</p>
+<p><strong>⚠️ 东财 push2 接口（<code>push2.eastmoney.com/api/qt/stock/get</code>）会限流</strong>，返回空数据。腾讯接口更稳。</p>
+<hr>
+<h2>三、口径陷阱清单</h2>
+<h3>1. 中证 PE 有两套口径</h3>
+<p>中证同时发布：
+- <strong>市盈率1（总股本）</strong>：沪深300 = 14.07
+- <strong>市盈率2（计算用股本）</strong>：沪深300 = 13.16</p>
+<p><strong>第三方平台混用，导致 PE 分位数据打架（48%–66%）。</strong> 本笔记<strong>统一用官方计算用股本口径（PE2/peg 字段）</strong>。</p>
+<h3>2. 股息率口径</h3>
+<p>官方 <code>dp</code> 字段是<strong>总股本口径</strong>（沪深300 = 2.92%），部分第三方用流通股本口径（3.09%）。<strong>差 17bp。</strong></p>
+<h3>3. 货币基金"7 日年化"两种口径不能直接比</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>产品</th>
+<th>口径</th>
+<th>读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>银华日利 511880</td>
+<td><strong>百元面值</strong>（净值 101.0562）</td>
+<td>显示"134.32"</td>
+</tr>
+<tr>
+<td>华宝添益 511990</td>
+<td><strong>每万份收益</strong>（0.2646 元）</td>
+<td>显示"1.0070"</td>
+</tr>
+</tbody>
+</table></div>
+<p>混着比会得出"华宝远低于银华"的错误结论，<strong>实际几乎一样（0.97% vs 1.00%）</strong>。</p>
+<p><strong>必须用区间累计收益重算才可比。</strong></p>
+<h3>4. 股债利差高 ≠ 股票便宜</h3>
+<p><strong>必须拆开看股票端和债券端各自的分位。</strong></p>
+<p>2026-12-16 实例：利差近 10 年 84.8% 分位，但拆开是：
+- 沪深300 盈利收益率 7.60% → <strong>49.7%（正中位）</strong>
+- 10 年国债 1.501% → <strong>0.0%（历史最低）</strong></p>
+<p><strong>全部"便宜"来自债券端。</strong> 反事实：国债回到全样本中位 3.11%，利差分位掉到 37.4%。</p>
+<h3>5. 短样本分位是假象</h3>
+<p>中证A500 官方序列仅 <strong>595 日</strong>（2024-09-02 起），四个窗口分位全是 45.7% —— <strong>不是稳定，是样本太短</strong>。</p>
+<p><strong>验证方法</strong>：用相同窗口重算可比指数。沪深300 同窗口 46.5% vs A500 45.7%，差 0.8pp。</p>
+<h3>6. 分位数必须用官方长序列自算</h3>
+<p>第三方预计算的分位数口径不明、互相打架。<strong>用 <code>indexCsiDsPe</code> 的 3,841 日官方序列自己算。</strong></p>
+<h3>7. ROE/PB ≈ 盈利收益率</h3>
+<p><code>ROE ÷ PB</code> 近似 <code>1/PE</code>，越高说明单位账面价买到的回报越高。用于横向比较不同标的的估值贵贱：
+- &gt;7：便宜
+- 4–7：合理
+- &lt;4：偏贵</p>
+<hr>
+<h2>四、避坑清单</h2>
+<h3>分析流程</h3>
+<ol>
+<li><strong>图表数据必须来自接口返回，禁止手写填充</strong> —— 曾凭印象手填 40 个逐日净值，仅前 3 天碰巧对</li>
+<li><strong>建议涉及换仓/调仓时，必须先确认真实持仓规模和成本</strong> —— 费率差 0.40%/年在 3 万和 1,056 元两种规模下结论完全相反</li>
+<li><strong>同一指标在表格和图表里必须用同一口径</strong> —— 曾混用比值法（0.211pp）与差值法（0.18pp）导致自相矛盾</li>
+<li><strong>区分"相对便宜"和"绝对便宜"</strong> —— 股债利差高可能全来自债券端</li>
+<li><strong>短样本分位要用同窗口重算可比指数来验证</strong></li>
+</ol>
+<h3>常见判断陷阱</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>陷阱</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>追长债基金</td>
+<td>利率从 2.3% 降到 1.50% 的<strong>价格上涨</strong>，不是票息。国债已在历史最低位</td>
+</tr>
+<tr>
+<td>追红利</td>
+<td>中证红利 PE 8.91 看着低，但近 5 年分位 <strong>96.1%</strong>，较中位溢价 20.2%</td>
+</tr>
+<tr>
+<td>看"7 日年化"排名买货币基金</td>
+<td>收益每天变，追来追去手续费都赚不回来</td>
+</tr>
+<tr>
+<td>以为低 PE 就是便宜</td>
+<td>中证红利 PE 8.91 是全表最贵位置</td>
+</tr>
+<tr>
+<td>把指数区间跌幅当成持仓亏损</td>
+<td>创业板50 指数 −29.45% vs 实际持仓浮盈 +2.12%</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>五、可复用的分析框架</h2>
+<h3>财报式持仓分析</h3>
+<pre><code>1. 估值：PE / PB / 市值
+2. 盈利：ROE / 毛利率 / 净利率
+3. 成长：营收同比 / 净利同比（多期趋势，看方向不只是看数值）
+4. 质量：扣非净利 ÷ 归母净利（&gt;95% 干净）
+5. 杠杆：资产负债率（金融股除外）
+6. 回报：TTM 派息 ÷ 现价 = 真实股息率
+7. 匹配度：ROE ÷ PB ≈ 盈利收益率
+8. 集中度：行业分布 + 前十大重仓
+</code></pre>
+<h3>指数配置决策</h3>
+<pre><code>1. 利率环境：10 年国债历史分位（决定稳健层吸引力）
+2. 股债利差：拆开看股票端和债券端各自的分位
+3. 估值分位：官方长序列自算，多窗口（全样本/10年/5年/3年）
+4. 样本长度：不足一个牛熊周期的分位不可用
+5. 产品选择：同指数同费率，规模 300 亿以上任选
+6. 费率核查：横向对比全部同类产品
+</code></pre>
+<hr>
+<h2>六、数据更新流程</h2>
+<pre><code class="language-bash"># 1. 拉官方 PE 长序列
+for code in 000300 000510 000905 000016 000922 000688 000852; do
+  curl -s &quot;https://www.csindex.com.cn/csindex-home/perf/indexCsiDsPe?indexCode=${code}&quot; \
+    -H 'User-Agent: Mozilla/5.0' -H 'Referer: https://www.csindex.com.cn/' \
+    -o &quot;pe_${code}.json&quot;
+done
+
+# 2. 拉国债收益率历史（分段）
+python3 fetch_cgb.py  # 每年一段，2011-2026
+
+# 3. 算分位、生成快照
+python3 build_snapshot.py
+</code></pre>
+<hr>
+<blockquote>
+<p>本页记录的方法和数据源基于公开信息，仅供参考，不构成投资建议。接口可能变更，使用时请验证返回格式。</p>
+</blockquote></main>
+<footer class="foot">
+<b>数据来源</b>　中证指数公司 · 中国债券信息网 · 深交所 / 上交所 · 天天基金 · 腾讯行情<br>
+<b>说明</b>　本站为个人投资记录，基于公开数据与量化分析，仅供参考，不构成投资建议。市场有风险，投资需谨慎。
+</footer>
+</body>
+</html>
