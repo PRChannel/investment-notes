@@ -125,6 +125,20 @@
 .rb h3{color:var(--ink)!important;padding-left:0!important;border-left:0!important}
 /* 表格内容左对齐：RB_OVERRIDE 排在报告自带样式之后，同权重下靠后生效 */
 .rb th,.rb td,.rb td:first-child,.rb th:first-child{text-align:left!important}
+/* 表格交给 .tablewrap 横向滚动，自身不再加外边距 */
+.rb .tablewrap{margin:14px 0;max-width:100%}
+.rb .tablewrap>table{margin:0}
+/* 窄屏覆盖必须写在这里：报告内联 <style> 位于外链 style.css 之后，
+   等权重下外链的 @media 规则会被报告自带规则盖掉 */
+@media (max-width:760px){
+  .rb table{font-size:12.5px}
+  .rb th,.rb td{padding:7px 8px}
+  .rb .tablewrap{margin:12px 0}
+  .rb .ck-prog{flex-wrap:wrap;row-gap:8px}
+  .rb .ck-bar{flex:1 1 120px}
+  .rb .kpi .v{font-size:20px}
+  .rb .fig svg{max-width:100%}
+}
 </style><div class="rb">
 
 
@@ -251,14 +265,14 @@
 <div class="fig-c"><b>阶段 1 没有门槛问题。</b>510310 一手 ¥397、159352 一手 ¥108，月投 1,000 也能直接买。上一版卡在债那一手 ¥11,040 的问题，在阶段 1 不存在。</div>
 </div>
 
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>每月投入</th><th>阶段 1 结束</th><th>阶段 2 每月分配（权益 / 债 / 机动）</th></tr></thead>
 <tbody>
 <tr><td class="num">¥1,000</td><td class="num">38.9 个月</td><td class="num">¥600 / ¥350 / ¥50</td></tr>
 <tr><td class="num">¥1,500</td><td class="num">25.9 个月</td><td class="num">¥900 / ¥525 / ¥75</td></tr>
 <tr><td class="num">¥2,000</td><td class="num">19.4 个月</td><td class="num">¥1,200 / ¥700 / ¥100</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="info">
 <b>阶段 1 的权益缺口是 ¥38,867，不是 ¥25,632。</b>
@@ -315,14 +329,14 @@
 <b>正常区间本来就该买权益，阶段 1 更是全买。</b>
 </div>
 
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>沪深300 官方 PE</th><th>对应指数</th><th>阶段 1 · 修复期</th><th>阶段 2 · 维持期</th></tr></thead>
 <tbody>
 <tr><td><b>&lt; 11.5</b></td><td class="num">约 3,471 点<br>（−13.2%）</td><td>月投<b>加倍买权益指数</b>，并从机动现金追加</td><td>权益部分<b>加倍</b>，并从机动现金追加</td></tr>
 <tr><td>11.5 – 16</td><td class="num">约 3,471–4,830 点</td><td>正常执行：全买权益指数</td><td>正常执行：按 60/35/5 分配</td></tr>
 <tr><td><b>&gt; 16</b></td><td class="num">约 4,830 点<br>（+20.8%）</td><td><b>暂停月投</b>，机动现金和稳健层都不动</td><td><b>只停权益部分</b>，债和机动照常</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="info">
 <b>机动现金 ¥10,106 是触发规则的弹药。</b>
@@ -348,7 +362,7 @@
 
 <h2 id="sec-1">一、账户现状</h2>
 
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>项目</th><th>金额</th><th>占账户</th><th>归属</th></tr></thead>
 <tbody>
 <tr><td>计划仓（4 只 ETF）</td><td class="num">¥96,802</td><td class="num">49.3%</td><td>权益指数 2 只 + 国债 + 机动现金</td></tr>
@@ -356,11 +370,11 @@
 <tr><td>兴趣仓 · 准备投个股的现金</td><td class="num">¥63,182</td><td class="num">32.2%</td><td>可用 = 可取，无在途</td></tr>
 <tr style="font-weight:700"><td>账户总资产</td><td class="num">¥196,498</td><td class="num">100%</td><td>总盈亏 −¥349.51</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h3>11 笔持仓明细（2026-12-16 14:30 实时）</h3>
 
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>标的</th><th>代码</th><th>归属</th><th>股数</th><th>成本</th><th>现价</th><th>市值</th><th>盈亏</th><th>盈亏%</th></tr></thead>
 <tbody>
 <tr><td>银华日利ETF</td><td class="num">511880</td><td>计划 · 机动</td><td class="num">100</td><td class="num">101.057</td><td class="num">101.058</td><td class="num">¥10,106</td><td class="num up">+0.10</td><td class="num up">+0.00%</td></tr>
@@ -376,7 +390,7 @@
 <tr><td>中国银行</td><td class="num">601988</td><td>兴趣仓</td><td class="num">100</td><td class="num">6.960</td><td class="num">6.830</td><td class="num">¥683</td><td class="num down">−13.01</td><td class="num down">−1.87%</td></tr>
 <tr style="font-weight:700"><td>合计</td><td colspan="3">—</td><td colspan="2">—</td><td class="num">¥133,316</td><td class="num down">−¥349.51</td><td class="num down">−0.26%</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="info">
 <b>11 笔逐笔校验通过</b>（股数 × 现价 = 市值，误差 0），盈亏合计 −¥349.51 与券商 App 完全一致，无在途资金。
@@ -386,7 +400,7 @@
 
 <h3>第二版阶段 1 的执行情况</h3>
 
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>项目</th><th>计划</th><th>实际</th><th>完成度</th><th>说明</th></tr></thead>
 <tbody>
 <tr><td>应急 · 511880</td><td class="num">¥20,000</td><td class="num">¥10,106</td><td class="num">50.5%</td><td>已改记为机动现金</td></tr>
@@ -397,13 +411,13 @@
 <tr><td>权益 · 512100</td><td class="num">¥4,734</td><td class="num">¥0</td><td class="num">0%</td><td>中证1000 未买</td></tr>
 <tr><td>机动现金</td><td class="num">¥20,000</td><td class="num">¥0</td><td class="num">0%</td><td>未预留（现由 511880 承担）</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h2 id="sec-2">二、计划仓结构与回撤预算</h2>
 
 <h3>计划仓：权益 43.9% / 稳健 45.6% / 机动 10.4%</h3>
 
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>层级</th><th>金额</th><th>占计划仓</th><th>构成</th></tr></thead>
 <tbody>
 <tr><td>权益 · 指数</td><td class="num">¥42,534</td><td class="num"><b>43.9%</b></td><td>沪深300 ¥27,372 + A500 ¥15,162</td></tr>
@@ -412,7 +426,7 @@
 <tr><td>应急金</td><td class="num">¥0</td><td class="num">0%</td><td><b>支付宝有独立资金，本账户不设</b></td></tr>
 <tr style="font-weight:700"><td>计划仓合计</td><td class="num">¥96,802</td><td class="num">100%</td><td>占账户 49.3%</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="warn">
 <b>计划仓权益 43.9%，低于 60% 的目标 16.1pp。</b>这是第四版和第三版最大的区别：
@@ -422,7 +436,7 @@
 
 <h3>回撤预算（计划仓，权益端的唯一保护）</h3>
 
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>指数整体跌幅</th><th>现在 43.9% 权益</th><th>金额</th><th>达标后 60% 权益</th><th>金额</th></tr></thead>
 <tbody>
 <tr><td>−15%</td><td class="num">−6.59%</td><td class="num">−¥6,380</td><td class="num">−9.00%</td><td class="num">−¥12,210</td></tr>
@@ -430,7 +444,7 @@
 <tr><td>−30%</td><td class="num">−13.18%</td><td class="num">−¥12,760</td><td class="num">−18.00%</td><td class="num">−¥24,420</td></tr>
 <tr><td>−35%</td><td class="num">−15.38%</td><td class="num">−¥14,887</td><td class="num">−21.00%</td><td class="num">−¥28,490</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="info">
 <b>计划仓的回撤比第三版小得多。</b>第三版按 72.4% 权益算，指数跌 25% 时组合 −18.1%（−¥35,558）；
@@ -440,13 +454,13 @@
 
 <h3>账户整体（参考，计划仓 + 兴趣仓）</h3>
 
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>情景</th><th>账户整体回撤</th><th>金额</th><th>说明</th></tr></thead>
 <tbody>
 <tr><td>权益类资产全跌 25%</td><td class="num">−18.10%</td><td class="num">−¥35,558</td><td>指数 ¥42,534 + 兴趣仓 ¥99,696，合计占账户 72.4%</td></tr>
 <tr style=""><td><b>压力情景</b></td><td class="num"><b>−23.17%</b></td><td class="num"><b>−¥45,527</b></td><td>个股跌 35% + 指数跌 25%</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="warn">
 <b>这张表是给你自己看的，不是计划的一部分。</b>
@@ -463,7 +477,7 @@
 尤其是现金 ¥63,182 还没买之前，这些数据决定了新钱该不该继续往这两个行业里放。
 </div>
 
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>标的</th><th>市值</th><th>占个股</th><th>PE</th><th>PB</th><th>ROE%</th><th>股息率%</th><th>净利同比%</th></tr></thead>
 <tbody>
 <tr><td>国电电力</td><td class="num">¥13,884</td><td class="num down">39.1%</td><td class="num">21.92</td><td class="num">1.57</td><td class="num">6.52</td><td class="num">2.64</td><td class="num down">−41.55</td></tr>
@@ -474,7 +488,7 @@
 <tr><td>中国银行</td><td class="num">¥683</td><td class="num">1.9%</td><td class="num">8.70</td><td class="num">0.80</td><td class="num">6.53</td><td class="num">3.45</td><td class="num up">+5.53</td></tr>
 <tr style="font-weight:700"><td>加权合计</td><td class="num">¥35,464</td><td class="num">100%</td><td class="num"><b>16.74</b></td><td class="num">—</td><td class="num">—</td><td class="num"><b>3.08</b></td><td class="num">—</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="bad">
 <b>加权 PE 16.74 vs 沪深300 的 13.16——贵 27.2%；加权股息率 3.08%，只比沪深300 高 0.16pp。</b>
@@ -484,7 +498,7 @@
 
 <h3>行业集中度</h3>
 
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>行业</th><th>市值</th><th>占个股</th><th>标的</th></tr></thead>
 <tbody>
 <tr><td>电力公用</td><td class="num">¥14,861</td><td class="num down">41.9%</td><td>国电电力 + 中国核电</td></tr>
@@ -493,7 +507,7 @@
 <tr><td>银行</td><td class="num">¥683</td><td class="num">1.9%</td><td>中国银行</td></tr>
 <tr style="font-weight:700"><td>两个行业合计</td><td class="num">¥26,445</td><td class="num down">74.6%</td><td>电力公用 + 券商</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="warn">
 <b>这不是分散，是三个行业的主题押注。</b>
@@ -504,7 +518,7 @@
 
 <h2 id="sec-4">四、为什么结构变成这样（四次修订）</h2>
 
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>版本</th><th>结构</th><th>核心依据</th><th>为什么被改</th></tr></thead>
 <tbody>
 <tr><td>第一版</td><td class="num">权益 69.2%</td><td>「国债历史最低、稳健层一年只赚 972 元」</td><td><b>用相对理由论证绝对风险水平。</b>「债券没地方去」只能推出不该多配债，推不出该配 69% 权益</td></tr>
@@ -512,7 +526,7 @@
 <tr><td>第三版</td><td class="num">权益 72.4% / 稳健 22.5% / 机动 5.1% / 应急 0%</td><td>20 万确认无法腾出 + 应急金不需要 + 现金全投个股</td><td><b>把兴趣当成了计划的一部分。</b>个股是兴趣，不该进权益口径</td></tr>
 <tr style=""><td><b>第四版</b></td><td class="num"><b>计划仓 权益 43.9% / 稳健 45.6% / 机动 10.4%</b></td><td><b>个股划入兴趣仓，不算权益、不进计划</b></td><td>—</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="bad">
 <b>第三版的 72.4% 权益里，有 ¥99,696 是个股。</b>
@@ -542,7 +556,7 @@
 第三方平台混用是分位数字打架的根源。<b>本表统一采用市盈率2，分位数由官方序列自行计算，样本截至 2026-12-15。</b>
 </div>
 
-<table>
+<div class="tablewrap"><table>
 <thead><tr><th>指数</th><th>官方 PE</th><th>全样本</th><th>近十年</th><th>近五年</th><th>近三年</th><th>较近五年中位</th><th>样本数</th></tr></thead>
 <tbody>
 <tr><td>沪深300</td><td class="num">13.16</td><td class="num">57.1%</td><td class="num">53.5%</td><td class="num down">72.8%</td><td class="num">56.2%</td><td class="num">+5.5%</td><td class="num">3841</td></tr>
@@ -553,7 +567,7 @@
 <tr><td>科创50</td><td class="num">33.55</td><td class="num up">19.8%</td><td class="num up">19.8%</td><td class="num up">27.3%</td><td class="num up">21.1%</td><td class="num up">−17.0%</td><td class="num">1681</td></tr>
 <tr><td>中证1000</td><td class="num">25.02</td><td class="num">44.6%</td><td class="num">44.7%</td><td class="num">57.6%</td><td class="num up">29.4%</td><td class="num">+4.9%</td><td class="num">3653</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <div class="bad">
 <b>中证A500 的「分位更低」是假象，别当买入理由。</b>它的官方 PE 序列只有 595 个交易日（2024-09 起），
@@ -640,7 +654,7 @@
 
 <div class="card">
 <h3 style="margin-top:0">这版修正了前几版的什么</h3>
-<table style="margin:6px 0 0">
+<div class="tablewrap"><table style="margin:6px 0 0">
 <thead><tr><th>项目</th><th>前几版</th><th>这版</th></tr></thead>
 <tbody>
 <tr><td>权益口径</td><td>含个股（兴趣与计划混算）</td><td><b>只算计划仓的两只指数基金</b></td></tr>
@@ -654,7 +668,7 @@
 <tr><td>20 万转入</td><td>「时间未定」，含 6 个月兜底分支</td><td><b>确认无法腾出，改为月投 1,000–2,000</b></td></tr>
 <tr><td>指数 PE 口径</td><td>混用总股本与计算用股本</td><td><b>统一市盈率2，分位自算</b></td></tr>
 </tbody>
-</table>
+</table></div>
 </div>
 
 <div class="foot">
@@ -3265,6 +3279,22 @@ python3 build_snapshot.py
 </div></footer>
 <script>
 (function(){
+  /* 表格横向滚动提示：内容超出时才加右缘渐隐，滚到头自动取消 */
+  var wraps = Array.prototype.slice.call(document.querySelectorAll('.tablewrap'));
+  function sync(w){
+    var over = w.scrollWidth - w.clientWidth > 2;
+    var atEnd = w.scrollLeft + w.clientWidth >= w.scrollWidth - 2;
+    w.classList.toggle('is-scroll', over && !atEnd);
+  }
+  function syncAll(){ wraps.forEach(sync); }
+  wraps.forEach(function(w){
+    w.addEventListener('scroll', function(){ sync(w); }, {passive:true});
+  });
+  window.addEventListener('resize', syncAll, {passive:true});
+  syncAll();
+  if (window.ResizeObserver) new ResizeObserver(syncAll).observe(document.body);
+
+  /* 目录高亮 */
   var links = Array.prototype.slice.call(
     document.querySelectorAll('.side-toc a, .toc-m a'));
   if (!links.length) return;
@@ -3289,6 +3319,14 @@ python3 build_snapshot.py
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
+
+  /* 窄屏目录：点条目后自动收起，避免挡住正文 */
+  var tocM = document.querySelector('.toc-m');
+  if (tocM) {
+    tocM.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') tocM.removeAttribute('open');
+    });
+  }
 })();
 </script>
 </body>

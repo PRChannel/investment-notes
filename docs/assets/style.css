@@ -8,6 +8,8 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);
+  /* clip 不创建滚动容器，吸顶导航与右侧目录的 sticky 不受影响 */
+  overflow-x:clip;max-width:100%;
   font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
   -webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
@@ -69,7 +71,13 @@ a:hover{text-decoration:underline}
 .post-body pre{background:#fafbfc;border:0;border-radius:0;
   padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.7}
 .post-body pre code{background:none;padding:0}
-.post-body .tablewrap{overflow-x:auto;margin:20px 0}
+.post-body .tablewrap{overflow-x:auto;margin:20px 0;max-width:100%;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+/* 可横向滚动的表格：右缘渐隐，提示还有内容；滚到头自动取消 */
+.post-body .tablewrap.is-scroll{
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);
+  mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}
+.post-body .tablewrap>table{margin:0}
 .post-body table{border-collapse:collapse;width:100%;font-size:14px}
 .post-body th,.post-body td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
 .post-body table{font-size:13.5px}
@@ -89,6 +97,9 @@ html{scroll-behavior:smooth}
 .post-wrap{max-width:1080px}
 .post-grid{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:48px;align-items:start}
 .post-grid>*{min-width:0}
+/* 正文列自己消化溢出，避免宽表格把整页撑宽导致目录被横向划走。
+   用 clip 而非 hidden：不创建滚动容器，锚点跳转与 sticky 不受影响 */
+.post-main{min-width:0;max-width:100%;overflow-x:clip}
 .side-toc{position:sticky;top:92px;max-height:calc(100vh - 132px);overflow-y:auto;
   padding-left:18px;border-left:1px solid var(--line);
   scrollbar-width:thin;scrollbar-color:var(--line) transparent}
@@ -112,9 +123,17 @@ html{scroll-behavior:smooth}
 .toc-m summary::-webkit-details-marker{display:none}
 .toc-m summary::after{content:"+";float:right;color:var(--faint);font-weight:400}
 .toc-m[open] summary::after{content:"−"}
-.toc-m ul{list-style:none;margin:12px 0 0;padding:0}
+.toc-m ul{list-style:none;margin:12px 0 0;padding:0;max-height:52vh;overflow-y:auto}
 .toc-m a{display:block;padding:5px 0;font-size:14.5px;color:var(--ink2);border:0}
 .toc-m a:hover{color:var(--accent)}
+/* 窄屏下目录吸顶：滚动时不划走，随时可展开跳转 */
+@media (max-width:1080px){
+  .toc-m{position:sticky;top:60px;z-index:20;background:#fff;
+    margin:0 0 26px;padding:10px 0 12px;border-bottom:1px solid var(--line)}
+  .toc-m[open]{padding-bottom:14px;box-shadow:0 8px 16px -12px rgba(0,0,0,.18)}
+  /* 目录吸顶后，锚点留白要加上目录高度 */
+  .post-body h2,.post-body h3,.rb h2,.rb h3{scroll-margin-top:124px}
+}
 
 /* 上下篇 */
 .pager{display:flex;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px}
@@ -201,4 +220,15 @@ html{scroll-behavior:smooth}
   .rb .kpi{grid-template-columns:repeat(2,1fr)}
   .rb .two,.rb .three{grid-template-columns:1fr}
   .rb .chart{height:260px}
+  /* 窄屏表格：靠容器横向滚动，不撑破页面 */
+  .post-body table{font-size:12.5px}
+  .post-body th,.post-body td{padding:7px 8px}
+  .post-body td:first-child,.post-body th:first-child{min-width:0}
+  .rb table{font-size:12.5px}
+  .rb th,.rb td{padding:7px 8px}
+  .rb .tablewrap{margin:14px 0}
+  .rb .ck-prog{flex-wrap:wrap;row-gap:8px}
+  .rb .ck-bar{flex:1 1 120px}
+  /* 窄屏锚点留白：吸顶导航 60px + 吸顶目录 ~44px */
+  .post-body h2,.post-body h3,.rb h2,.rb h3{scroll-margin-top:124px}
 }

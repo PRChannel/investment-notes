@@ -77,6 +77,20 @@ RB_OVERRIDE = """
 .rb h3{color:var(--ink)!important;padding-left:0!important;border-left:0!important}
 /* 表格内容左对齐：RB_OVERRIDE 排在报告自带样式之后，同权重下靠后生效 */
 .rb th,.rb td,.rb td:first-child,.rb th:first-child{text-align:left!important}
+/* 表格交给 .tablewrap 横向滚动，自身不再加外边距 */
+.rb .tablewrap{margin:14px 0;max-width:100%}
+.rb .tablewrap>table{margin:0}
+/* 窄屏覆盖必须写在这里：报告内联 <style> 位于外链 style.css 之后，
+   等权重下外链的 @media 规则会被报告自带规则盖掉 */
+@media (max-width:760px){
+  .rb table{font-size:12.5px}
+  .rb th,.rb td{padding:7px 8px}
+  .rb .tablewrap{margin:12px 0}
+  .rb .ck-prog{flex-wrap:wrap;row-gap:8px}
+  .rb .ck-bar{flex:1 1 120px}
+  .rb .kpi .v{font-size:20px}
+  .rb .fig svg{max-width:100%}
+}
 """
 
 CSS = """
@@ -89,6 +103,8 @@ CSS = """
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);
+  /* clip 不创建滚动容器，吸顶导航与右侧目录的 sticky 不受影响 */
+  overflow-x:clip;max-width:100%;
   font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
   -webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
@@ -150,7 +166,13 @@ a:hover{text-decoration:underline}
 .post-body pre{background:#fafbfc;border:0;border-radius:0;
   padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.7}
 .post-body pre code{background:none;padding:0}
-.post-body .tablewrap{overflow-x:auto;margin:20px 0}
+.post-body .tablewrap{overflow-x:auto;margin:20px 0;max-width:100%;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+/* 可横向滚动的表格：右缘渐隐，提示还有内容；滚到头自动取消 */
+.post-body .tablewrap.is-scroll{
+  -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);
+  mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}
+.post-body .tablewrap>table{margin:0}
 .post-body table{border-collapse:collapse;width:100%;font-size:14px}
 .post-body th,.post-body td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
 .post-body table{font-size:13.5px}
@@ -170,6 +192,9 @@ html{scroll-behavior:smooth}
 .post-wrap{max-width:1080px}
 .post-grid{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:48px;align-items:start}
 .post-grid>*{min-width:0}
+/* 正文列自己消化溢出，避免宽表格把整页撑宽导致目录被横向划走。
+   用 clip 而非 hidden：不创建滚动容器，锚点跳转与 sticky 不受影响 */
+.post-main{min-width:0;max-width:100%;overflow-x:clip}
 .side-toc{position:sticky;top:92px;max-height:calc(100vh - 132px);overflow-y:auto;
   padding-left:18px;border-left:1px solid var(--line);
   scrollbar-width:thin;scrollbar-color:var(--line) transparent}
@@ -193,9 +218,17 @@ html{scroll-behavior:smooth}
 .toc-m summary::-webkit-details-marker{display:none}
 .toc-m summary::after{content:"+";float:right;color:var(--faint);font-weight:400}
 .toc-m[open] summary::after{content:"−"}
-.toc-m ul{list-style:none;margin:12px 0 0;padding:0}
+.toc-m ul{list-style:none;margin:12px 0 0;padding:0;max-height:52vh;overflow-y:auto}
 .toc-m a{display:block;padding:5px 0;font-size:14.5px;color:var(--ink2);border:0}
 .toc-m a:hover{color:var(--accent)}
+/* 窄屏下目录吸顶：滚动时不划走，随时可展开跳转 */
+@media (max-width:1080px){
+  .toc-m{position:sticky;top:60px;z-index:20;background:#fff;
+    margin:0 0 26px;padding:10px 0 12px;border-bottom:1px solid var(--line)}
+  .toc-m[open]{padding-bottom:14px;box-shadow:0 8px 16px -12px rgba(0,0,0,.18)}
+  /* 目录吸顶后，锚点留白要加上目录高度 */
+  .post-body h2,.post-body h3,.rb h2,.rb h3{scroll-margin-top:124px}
+}
 
 /* 上下篇 */
 .pager{display:flex;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px}
@@ -282,6 +315,17 @@ html{scroll-behavior:smooth}
   .rb .kpi{grid-template-columns:repeat(2,1fr)}
   .rb .two,.rb .three{grid-template-columns:1fr}
   .rb .chart{height:260px}
+  /* 窄屏表格：靠容器横向滚动，不撑破页面 */
+  .post-body table{font-size:12.5px}
+  .post-body th,.post-body td{padding:7px 8px}
+  .post-body td:first-child,.post-body th:first-child{min-width:0}
+  .rb table{font-size:12.5px}
+  .rb th,.rb td{padding:7px 8px}
+  .rb .tablewrap{margin:14px 0}
+  .rb .ck-prog{flex-wrap:wrap;row-gap:8px}
+  .rb .ck-bar{flex:1 1 120px}
+  /* 窄屏锚点留白：吸顶导航 60px + 吸顶目录 ~44px */
+  .post-body h2,.post-body h3,.rb h2,.rb h3{scroll-margin-top:124px}
 }
 """
 
@@ -345,6 +389,9 @@ def report_body():
     body = re.sub(r"<script>.*?</script>", "", body, flags=re.S)
     body = re.sub(r'<div class="wrap">', "", body, count=1)
     body = re.sub(r"</div>\s*$", "", body.rstrip(), count=1)
+    # 表格统一包横向滚动容器：窄屏靠容器内滑动，不撑破整页
+    body = re.sub(r"<table(\s[^>]*)?>", lambda m: '<div class="tablewrap"><table%s>' % (m.group(1) or ""), body)
+    body = body.replace("</table>", "</table></div>")
     # 去掉 emoji，正文用文字表达
     body = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]\uFE0F?", "", body)
     # 去掉表格行的内联底色（保留字重，靠粗体区分重点行）
@@ -566,6 +613,22 @@ def add_heading_ids(body_html):
 
 TOC_SPY_JS = """<script>
 (function(){
+  /* 表格横向滚动提示：内容超出时才加右缘渐隐，滚到头自动取消 */
+  var wraps = Array.prototype.slice.call(document.querySelectorAll('.tablewrap'));
+  function sync(w){
+    var over = w.scrollWidth - w.clientWidth > 2;
+    var atEnd = w.scrollLeft + w.clientWidth >= w.scrollWidth - 2;
+    w.classList.toggle('is-scroll', over && !atEnd);
+  }
+  function syncAll(){ wraps.forEach(sync); }
+  wraps.forEach(function(w){
+    w.addEventListener('scroll', function(){ sync(w); }, {passive:true});
+  });
+  window.addEventListener('resize', syncAll, {passive:true});
+  syncAll();
+  if (window.ResizeObserver) new ResizeObserver(syncAll).observe(document.body);
+
+  /* 目录高亮 */
   var links = Array.prototype.slice.call(
     document.querySelectorAll('.side-toc a, .toc-m a'));
   if (!links.length) return;
@@ -590,6 +653,14 @@ TOC_SPY_JS = """<script>
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
+
+  /* 窄屏目录：点条目后自动收起，避免挡住正文 */
+  var tocM = document.querySelector('.toc-m');
+  if (tocM) {
+    tocM.addEventListener('click', function(e){
+      if (e.target.tagName === 'A') tocM.removeAttribute('open');
+    });
+  }
 })();
 </script>
 """
