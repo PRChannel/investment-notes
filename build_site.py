@@ -157,6 +157,10 @@ a:hover{text-decoration:underline}
   border-bottom:0;font-size:22px;font-weight:700;letter-spacing:.02em}
 .post-body h2.part:first-child{margin-top:0}
 .post-body h3{font-size:17.5px;font-weight:600;margin:36px 0 10px}
+/* 锚点跳转留白：吸顶导航 60px + 呼吸空间，标题不被遮挡 */
+.post-body h2,.post-body h3,.rb h2,.rb h3{scroll-margin-top:88px}
+html{scroll-behavior:smooth}
+
 /* 文章目录：右侧悬浮固定 */
 .post-wrap{max-width:1080px}
 .post-grid{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:48px;align-items:start}
@@ -572,7 +576,7 @@ TOC_SPY_JS = """<script>
     (map[id] || []).forEach(function(a){ a.classList.add('on'); });
   }
   function onScroll(){
-    var y = window.scrollY + 140, cur = ids[0];
+    var y = window.scrollY + 150, cur = ids[0];
     for (var i = 0; i < ids.length; i++){
       var el = document.getElementById(ids[i]);
       if (el && el.getBoundingClientRect().top + window.scrollY <= y) cur = ids[i];
