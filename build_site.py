@@ -254,10 +254,12 @@ a:hover{text-decoration:underline}
   mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent)}
 .post-body .tablewrap>table{margin:0}
 .post-body table{border-collapse:collapse;width:100%;font-size:14px}
-.post-body th,.post-body td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
+/* 桌面端：单元格允许换行，表格不超宽、不出横向滚动条 */
+.post-body th,.post-body td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line2);
+  white-space:normal;overflow-wrap:break-word;vertical-align:top}
 .post-body table{font-size:13.5px}
 .post-body thead th{border-bottom:1px solid var(--ink2);font-weight:600;color:var(--sub);font-size:13px}
-.post-body td:first-child,.post-body th:first-child{white-space:normal;min-width:92px}
+.post-body td:first-child,.post-body th:first-child{min-width:92px}
 /* ── 个股复盘：截图与读数并排 ── */
 .post-body .shot{display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;
   align-items:start;margin:24px 0 28px}
@@ -454,8 +456,8 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
   .rb .chart{height:260px}
   /* 窄屏表格：靠容器横向滚动，不撑破页面 */
   .post-body table{font-size:12.5px}
-  .post-body th,.post-body td{padding:7px 8px}
-  .post-body td:first-child,.post-body th:first-child{min-width:0}
+  .post-body th,.post-body td{padding:7px 8px;white-space:nowrap}
+  .post-body td:first-child,.post-body th:first-child{white-space:normal;min-width:0}
   .rb table{font-size:12.5px}
   .rb th,.rb td{padding:7px 8px}
   .rb .tablewrap{margin:14px 0}
