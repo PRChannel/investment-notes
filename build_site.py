@@ -7,6 +7,7 @@
 """
 import os
 import re
+import json
 import shutil
 import html
 from datetime import date
@@ -19,7 +20,79 @@ OUT = os.path.join(ROOT, "docs")
 
 SITE_NAME = "杨小乐投资笔记"
 SITE_DESC = "一个普通投资者的长期记录。数据只取官方一手源，决策写下来，事后复盘。"
+SITE_URL = "https://touzi.net487.com"
+AUTHOR = "杨小乐"
 TODAY = date.today().isoformat()
+
+
+def seo_desc(summ, limit=140):
+    """meta description 控制在搜索结果可显示的长度内。"""
+    s = summ.strip()
+    if len(s) <= limit:
+        return s
+    cut = s[:limit]
+    for sep in ("。", "；", "，"):
+        i = cut.rfind(sep)
+        if i >= limit * 0.6:
+            return cut[:i + 1]
+    return cut + "…"
+
+
+def jsonld_website():
+    return json.dumps({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": SITE_NAME,
+        "url": SITE_URL + "/",
+        "description": SITE_DESC,
+        "inLanguage": "zh-CN",
+        "publisher": {"@type": "Person", "name": AUTHOR},
+    }, ensure_ascii=False)
+
+
+def jsonld_article(title, desc, dt, cat, path):
+    return json.dumps({
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": title,
+                "description": desc,
+                "datePublished": dt,
+                "dateModified": dt,
+                "inLanguage": "zh-CN",
+                "articleSection": cat,
+                "author": {"@type": "Person", "name": AUTHOR},
+                "publisher": {"@type": "Person", "name": AUTHOR},
+                "mainEntityOfPage": {"@type": "WebPage", "@id": SITE_URL + "/" + path},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "首页",
+                     "item": SITE_URL + "/"},
+                    {"@type": "ListItem", "position": 2, "name": cat,
+                     "item": SITE_URL + "/archive.html"},
+                    {"@type": "ListItem", "position": 3, "name": title,
+                     "item": SITE_URL + "/" + path},
+                ],
+            },
+        ],
+    }, ensure_ascii=False)
+
+
+def jsonld_about():
+    return json.dumps({
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": SITE_URL + "/about.html",
+        "mainEntity": {
+            "@type": "Person",
+            "name": AUTHOR,
+            "description": SITE_DESC,
+            "knowsAbout": ["资产配置", "指数基金定投", "估值分析", "投资复盘"],
+        },
+    }, ensure_ascii=False)
 
 # 博文：(slug, 源, 标题, 分类, 日期, 摘要, 是否置顶)
 # 同一次分析的完整记录合并为一篇，不拆成多篇
@@ -557,16 +630,50 @@ def head_html(active):
     )
 
 
-def shell(title, active, body, wide=False):
+def shell(title, active, body, wide=False, desc=None, path="", og_type="website",
+          published=None, section=None, jsonld="", echarts=False):
+    """整页外壳。每页独立的 title / description / canonical / OG / 结构化数据。"""
+    page_desc = desc or SITE_DESC
+    url = SITE_URL + ("/" + path.lstrip("/") if path else "/")
+    full_title = "%s · %s" % (title, SITE_NAME) if title != SITE_NAME else SITE_NAME
+    art_meta = ""
+    if published:
+        art_meta = (
+            '<meta property="article:published_time" content="%s">'
+            '<meta property="article:modified_time" content="%s">'
+            '<meta property="article:author" content="%s">'
+            % (published, TODAY, AUTHOR)
+        )
+        if section:
+            art_meta += '<meta property="article:section" content="%s">' % html.escape(section)
+    ld = '<script type="application/ld+json">%s</script>' % jsonld if jsonld else ""
+    ech = '<script src="assets/echarts.min.js"></script>' if echarts else ""
     return """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · {site}</title>
+<title>{full_title}</title>
 <meta name="description" content="{desc}">
+<meta name="author" content="{author}">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="{site}" href="{root}feed.xml">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="{site}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:title" content="{full_title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+{art_meta}
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{full_title}">
+<meta name="twitter:description" content="{desc}">
 <link rel="stylesheet" href="assets/style.css">
-<script src="assets/echarts.min.js"></script>
+{ech}
+{ld}
 </head>
 <body>
 {head}
@@ -579,7 +686,9 @@ def shell(title, active, body, wide=False):
 </div></footer>
 </body>
 </html>
-""".format(title=html.escape(title), site=SITE_NAME, desc=html.escape(SITE_DESC),
+""".format(full_title=html.escape(full_title), site=SITE_NAME,
+           desc=html.escape(page_desc), author=AUTHOR, url=url, root=SITE_URL + "/",
+           og_type=og_type, art_meta=art_meta, ech=ech, ld=ld,
            head=head_html(active), body=body, wide=" wide" if wide else "",
            today=TODAY)
 
@@ -590,12 +699,16 @@ def build_index():
         pins = '<span class="post-pin">置顶</span>' if pin else ""
         items.append(
             '<li class="post-item">'
-            '<div class="post-top"><span>%s</span><span class="post-cat">%s</span>%s</div>'
+            '<div class="post-top"><time datetime="%s">%s</time>'
+            '<span class="post-cat">%s</span>%s</div>'
             '<h2><a href="posts/%s.html">%s</a></h2>'
-            '<p>%s</p></li>' % (dt, html.escape(cat), pins, slug, html.escape(title), html.escape(summ))
+            '<p>%s</p></li>' % (dt, dt, html.escape(cat), pins, slug, html.escape(title),
+                                html.escape(summ))
         )
-    body = '<ul class="post-list">%s</ul>' % "".join(items)
-    return shell("首页", "index.html", body)
+    intro = ('<div class="intro"><h1>%s</h1><p>%s</p></div>'
+             % (SITE_NAME, html.escape(SITE_DESC)))
+    body = intro + '<ul class="post-list">%s</ul>' % "".join(items)
+    return shell(SITE_NAME, "index.html", body, path="", jsonld=jsonld_website())
 
 
 def build_archive():
@@ -610,13 +723,15 @@ def build_archive():
             for dt, slug, title, cat in sorted(by_year[year], reverse=True)
         )
         blocks.append('<h2 class="year">%s</h2><ul class="arc-list">%s</ul>' % (year, rows))
-    body = '<div class="sec-title">归档</div>' + "".join(blocks)
-    return shell("归档", "archive.html", body)
+    body = '<h1 class="sec-title">归档</h1>' + "".join(blocks)
+    return shell("归档", "archive.html", body, path="archive.html",
+                 desc="按年份归档的全部文章：投资计划、持仓财报分析、市场估值快照与个股复盘。",
+                 jsonld=jsonld_website())
 
 
 def build_about():
     body = """<div class="about">
-<div class="sec-title">关于</div>
+<h1 class="sec-title">关于</h1>
 <p>这是<strong>杨小乐</strong>的个人投资记录站。第一次正式把投资这件事写下来，是 2026 年 12 月 16 日。</p>
 <p>以前买什么、为什么买，全凭当时的感觉，过几个月就记不清了。所以决定换个做法：每一次决策都写下来，数据只取官方一手源，事后回头复盘。</p>
 
@@ -645,7 +760,9 @@ def build_about():
 <li><a href="data/etf_facts_20261216.csv">ETF 要素 CSV</a></li>
 </ul>
 </div>"""
-    return shell("关于", "about.html", body)
+    return shell("关于", "about.html", body, path="about.html",
+                 desc="杨小乐的个人投资记录站：只用官方一手数据源，每一次决策都写下来，事后复盘。",
+                 jsonld=jsonld_about())
 
 
 def add_heading_ids(body_html):
@@ -796,19 +913,24 @@ def build_post(idx):
     toc_m = '<details class="toc-m"><summary>目录</summary><ul>%s</ul></details>' % toc_links
 
     body = (
-        '<nav class="crumb"><a href="../index.html">首页</a><span>/</span>'
+        '<nav class="crumb" aria-label="面包屑"><a href="../index.html">首页</a><span>/</span>'
         '<a href="../archive.html">%s</a></nav>'
         '<header class="post-head"><h1>%s</h1>'
-        '<div class="post-meta"><span>%s</span><span>·</span><span>%s</span></div></header>'
+        '<div class="post-meta"><time datetime="%s">%s</time><span>·</span>'
+        '<span>%s</span></div></header>'
         '<div class="post-grid">'
         '<div class="post-main">%s'
         '<article class="post-body">%s</article>'
-        '<nav class="pager">%s</nav>'
+        '<nav class="pager" aria-label="文章导航">%s</nav>'
         '</div>%s</div>'
-        % (html.escape(cat), html.escape(title), dt, html.escape(cat),
+        % (html.escape(cat), html.escape(title), dt, dt, html.escape(cat),
            toc_m, body_html, "".join(pager), side_toc)
     )
-    page = shell(title, "", body)
+    page = shell(title, "", body, path="posts/%s.html" % slug, og_type="article",
+                 desc=seo_desc(summ), published=dt, section=cat,
+                 jsonld=jsonld_article(title, seo_desc(summ), dt, cat,
+                                       "posts/%s.html" % slug),
+                 echarts=src in ("MERGED", "REPORT"))
     page = page.replace('<main class="wrap">', '<main class="wrap post-wrap">')
     page = page.replace("</body>", TOC_SPY_JS + "</body>")
     page = page.replace('href="assets/', 'href="../assets/')
@@ -819,6 +941,138 @@ def build_post(idx):
     page = page.replace('href="data/', 'href="../data/')
     page = page.replace('href="posts/', 'href="')
     return page
+
+
+def html_to_text(h):
+    """把文章 HTML 压成纯文本，供 llms-full.txt 使用（保留标题层级与列表）。"""
+    h = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", h, flags=re.S)
+    h = re.sub(r"<h([1-4])[^>]*>(.*?)</h\1>",
+               lambda m: "\n\n%s %s\n" % ("#" * int(m.group(1)), m.group(2)), h, flags=re.S)
+    h = re.sub(r"<li[^>]*>", "\n- ", h)
+    h = re.sub(r"<t[dh][^>]*>", " | ", h)
+    h = re.sub(r"<br\s*/?>", "\n", h)
+    h = re.sub(r"</(p|tr|div|section|table|ul|ol)>", "\n", h)
+    h = re.sub(r"<[^>]+>", "", h)
+    h = html.unescape(h)
+    h = re.sub(r"[ \t]+", " ", h)
+    h = re.sub(r"\n\s*\n\s*\n+", "\n\n", h)
+    return h.strip()
+
+
+def build_sitemap():
+    urls = [("", TODAY, "weekly", "1.0"),
+            ("archive.html", TODAY, "weekly", "0.6"),
+            ("about.html", TODAY, "monthly", "0.5")]
+    for slug, _, _, _, dt, _, _ in POSTS:
+        urls.append(("posts/%s.html" % slug, dt, "monthly", "0.9"))
+    rows = "".join(
+        "<url><loc>%s/%s</loc><lastmod>%s</lastmod>"
+        "<changefreq>%s</changefreq><priority>%s</priority></url>"
+        % (SITE_URL, p, lm, cf, pr) for p, lm, cf, pr in urls
+    )
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>\n' % rows)
+
+
+def build_robots():
+    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-Web",
+            "anthropic-ai", "PerplexityBot", "Google-Extended", "Googlebot",
+            "Bingbot", "Applebot", "CCBot", "Amazonbot", "DuckDuckBot",
+            "facebookexternalhit", "Twitterbot", "LinkedInBot", "Bytespider",
+            "Sogou web spider", "Baiduspider", "YandexBot", "YouBot"]
+    groups = ["User-agent: *\nAllow: /\n"]
+    for b in bots:
+        groups.append("User-agent: %s\nAllow: /\n" % b)
+    return "\n".join(groups) + "\nSitemap: %s/sitemap.xml\n" % SITE_URL
+
+
+def build_llms_txt():
+    lines = ["# %s" % SITE_NAME, "",
+             "> %s" % SITE_DESC, "",
+             "数据只取官方一手源（中证指数公司、中国债券信息网、交易所定期报告），"
+             "每一次决策都写下来，事后复盘。站内全部内容为个人投资记录，不构成投资建议。",
+             "", "## 文章", ""]
+    for slug, _, title, cat, dt, summ, _ in POSTS:
+        lines.append("- [%s](%s/posts/%s.html)：%s" % (title, SITE_URL, slug, seo_desc(summ, 200)))
+    lines += ["", "## 数据", "",
+              "- [组合快照 JSON](%s/data/snapshot_20261216.json)：账户结构、持仓、估值与选股闸门"
+              % SITE_URL,
+              "- [持仓明细 CSV](%s/data/holdings_20261216.csv)" % SITE_URL,
+              "- [指数估值 CSV](%s/data/index_valuation_20261216.csv)" % SITE_URL,
+              "- [ETF 要素 CSV](%s/data/etf_facts_20261216.csv)" % SITE_URL,
+              "", "## 全文", "",
+              "- [全部文章纯文本](%s/llms-full.txt)" % SITE_URL, ""]
+    return "\n".join(lines)
+
+
+def build_llms_full():
+    out = ["# %s · 全部文章纯文本" % SITE_NAME, "", "> %s" % SITE_DESC, ""]
+    for slug, _, title, cat, dt, summ, _ in POSTS:
+        with open(os.path.join(OUT, "posts", slug + ".html"), encoding="utf-8") as f:
+            page = f.read()
+        m = re.search(r'<article class="post-body">(.*?)</article>', page, re.S)
+        text = html_to_text(m.group(1) if m else page)
+        out += ["", "---", "", "## %s" % title, "",
+                "分类：%s ｜ 发布：%s ｜ 链接：%s/posts/%s.html" % (cat, dt, SITE_URL, slug),
+                "", text, ""]
+    return "\n".join(out)
+
+
+def build_feed():
+    entries = []
+    for slug, _, title, cat, dt, summ, _ in POSTS:
+        link = "%s/posts/%s.html" % (SITE_URL, slug)
+        entries.append(
+            "<entry>"
+            "<title>%s</title>"
+            '<link href="%s" rel="alternate" type="text/html"/>'
+            "<id>%s</id>"
+            "<published>%sT00:00:00+08:00</published>"
+            "<updated>%sT00:00:00+08:00</updated>"
+            '<category term="%s"/>'
+            "<summary>%s</summary>"
+            "</entry>"
+            % (html.escape(title), link, link, dt, dt, html.escape(cat),
+               html.escape(seo_desc(summ, 300)))
+        )
+    return ('<?xml version="1.0" encoding="utf-8"?>\n'
+            '<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh-CN">'
+            "<title>%s</title><subtitle>%s</subtitle>"
+            '<link href="%s/" rel="alternate" type="text/html"/>'
+            '<link href="%s/feed.xml" rel="self" type="application/atom+xml"/>'
+            "<id>%s/</id><updated>%sT00:00:00+08:00</updated>"
+            "<author><name>%s</name></author>%s</feed>\n"
+            % (SITE_NAME, html.escape(SITE_DESC), SITE_URL, SITE_URL, SITE_URL,
+               TODAY, AUTHOR, "".join(entries)))
+
+
+FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="14" fill="#1f4e79"/>
+<path d="M14 44 L26 32 L36 38 L50 20" fill="none" stroke="#fff" stroke-width="5"
+  stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="50" cy="20" r="4.5" fill="#fff"/>
+</svg>
+"""
+
+PAGE_404 = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>页面不存在 · {site}</title>
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<main class="wrap">
+<h1>页面不存在</h1>
+<p>这个地址没有内容，可能是链接过期或拼写有误。</p>
+<p><a href="/">回到首页</a> · <a href="/archive.html">看归档</a></p>
+</main>
+</body>
+</html>
+"""
 
 
 def build():
@@ -869,6 +1123,23 @@ def build():
 
     with open(os.path.join(OUT, ".nojekyll"), "w") as f:
         f.write("")
+
+    # ── 抓取与订阅：搜索引擎 + 大模型 ──
+    files = {
+        "sitemap.xml": build_sitemap(),
+        "robots.txt": build_robots(),
+        "llms.txt": build_llms_txt(),
+        "feed.xml": build_feed(),
+        "404.html": PAGE_404.format(site=SITE_NAME),
+    }
+    for fn, content in files.items():
+        with open(os.path.join(OUT, fn), "w", encoding="utf-8") as f:
+            f.write(content)
+    # llms-full.txt 需要先有文章页，所以放在最后生成
+    with open(os.path.join(OUT, "llms-full.txt"), "w", encoding="utf-8") as f:
+        f.write(build_llms_full())
+    with open(os.path.join(OUT, "assets", "favicon.svg"), "w", encoding="utf-8") as f:
+        f.write(FAVICON)
 
     print("构建完成 ->", OUT)
     for root, _, files in os.walk(OUT):
