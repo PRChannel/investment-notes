@@ -147,10 +147,10 @@ a:hover{text-decoration:underline}
 .post-body pre code{background:none;padding:0}
 .post-body .tablewrap{overflow-x:auto;margin:20px 0}
 .post-body table{border-collapse:collapse;width:100%;font-size:14px}
-.post-body th,.post-body td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
+.post-body th,.post-body td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line2);white-space:nowrap}
 .post-body table{font-size:13.5px}
 .post-body thead th{border-bottom:1px solid var(--ink2);font-weight:600;color:var(--sub);font-size:13px}
-.post-body td:first-child,.post-body th:first-child{white-space:normal;min-width:92px}
+.post-body td:first-child,.post-body th:first-child{white-space:normal;min-width:92px;text-align:right}
 .post-body tbody tr:hover{background:#fcfcfd}
 /* 大节：合并进来的各部分 */
 .post-body h2.part{margin:72px 0 26px;padding:14px 0 0;border-top:2px solid var(--ink);
@@ -224,7 +224,7 @@ a:hover{text-decoration:underline}
 .rb table{margin:14px 0;font-size:14px}
 .rb th,.rb td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
 .rb th{background:#f5f7fa;font-weight:600;color:var(--sub);font-size:13px}
-.rb td:first-child,.rb th:first-child{text-align:left}
+.rb td:first-child,.rb th:first-child{text-align:right}
 .rb .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:16px 0}
 .rb .tldr{background:#f2f6fb;border-left:4px solid #1f4e79}
 .rb .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
