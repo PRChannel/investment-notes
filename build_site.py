@@ -30,7 +30,7 @@ POSTS = [
      True),
     ("stock-decisions", "STOCK-DECISIONS.md", "六只个股的买入理由，和我犯的错",
      "复盘", "2026-12-16",
-     "把每笔买入当时的理由原话记下来，再拿数据核对一遍。山东高速的 RSI 37 其实不算低，中国核电买的是「我上次卖错了」，中信证券的分位确实低但低的原因是盈利在顶部。五条理由里没有一条提到估值或盈利，也没有一条写了什么情况下该卖。",
+     "把每笔买入当时的理由原话记下来，再拿数据核对一遍，每只都配了当时的行情截图。国电电力的月K趋势判断是六笔里唯一站得住的，但它占个股 39.1%，同期净利掉了 41.5%——理由成立不等于仓位正确。山东高速的 RSI 37 其实不算低，中国核电买的是「我上次卖错了」，中信证券的分位确实低但低的原因是盈利在顶部。六条理由里没有一条提到估值或盈利，也没有一条写了什么情况下该卖。",
      False),
 ]
 
@@ -181,6 +181,23 @@ a:hover{text-decoration:underline}
 .post-body table{font-size:13.5px}
 .post-body thead th{border-bottom:1px solid var(--ink2);font-weight:600;color:var(--sub);font-size:13px}
 .post-body td:first-child,.post-body th:first-child{white-space:normal;min-width:92px}
+/* ── 个股复盘：截图与读数并排 ── */
+.post-body .shot{display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;
+  align-items:start;margin:24px 0 28px}
+.post-body .shot-pic{display:block;border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;background:#fff;line-height:0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.post-body .shot-pic:hover{border-color:var(--faint)}
+.post-body .shot-pic img{width:100%;height:auto;display:block}
+.post-body .shot-t{font-size:14.5px;font-weight:600;color:var(--ink);margin:2px 0 12px}
+.post-body .shot-note{font-size:14.5px;line-height:1.85;color:var(--ink2);min-width:0}
+.post-body .shot-note ul{margin:0;padding-left:20px}
+.post-body .shot-note li{margin:6px 0}
+.post-body .shot-note b{color:var(--ink);font-weight:600}
+.post-body .shot-hint{font-size:12.5px;color:var(--faint);margin:12px 0 0}
+.post-body .shot-wide{margin:28px 0}
+.post-body .shot-wide img{width:100%;height:auto;display:block;
+  border:1px solid var(--line);border-radius:8px}
+.post-body .shot-cap{font-size:13px;color:var(--sub);margin:10px 0 0;line-height:1.7}
 .post-body tbody tr:hover{background:#fcfcfd}
 /* 大节：合并进来的各部分 */
 .post-body h2.part{margin:72px 0 26px;padding:14px 0 0;border-top:2px solid var(--ink);
@@ -327,6 +344,10 @@ html{scroll-behavior:smooth}
   .rb .tablewrap{margin:14px 0}
   .rb .ck-prog{flex-wrap:wrap;row-gap:8px}
   .rb .ck-bar{flex:1 1 120px}
+  /* 窄屏截图：改为上下堆叠，图片限宽居中 */
+  .post-body .shot{grid-template-columns:1fr;gap:16px;margin:20px 0 24px}
+  .post-body .shot-pic{max-width:250px;margin:0 auto}
+  .post-body .shot-wide img{border-radius:6px}
   /* 窄屏锚点留白：吸顶导航 60px + 吸顶目录 ~44px */
   .post-body h2,.post-body h3,.rb h2,.rb h3{scroll-margin-top:124px}
 }
@@ -756,6 +777,15 @@ def build():
         if fn.startswith(".bak_"):
             continue
         shutil.copyfile(os.path.join(srcdir, fn), os.path.join(OUT, "data", fn))
+
+    # 复盘文章用到的行情截图
+    imgdir = os.path.join(ROOT, "img")
+    if os.path.isdir(imgdir):
+        os.makedirs(os.path.join(OUT, "img"), exist_ok=True)
+        for fn in sorted(os.listdir(imgdir)):
+            if fn.startswith("."):
+                continue
+            shutil.copyfile(os.path.join(imgdir, fn), os.path.join(OUT, "img", fn))
 
     # ECharts 自托管，避免 CDN 被墙导致图表空白
     vendor = os.path.join(ROOT, "vendor", "echarts.min.js")
