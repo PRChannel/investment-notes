@@ -113,6 +113,10 @@ POSTS = [
      "方法论", "2026-12-16",
      "把五本书里的买卖点读成一张图：买点只做两类右侧（放量突破枢轴、缩量回踩支撑），卖点分三层（无条件止损、预警减仓、确认清仓），上升通道的终结用 123 法则看结构、用《量价分析》的努力与结果看真假。配 6 张示意图和一张速查卡，末尾写明搬到 A 股要修正的三处：7%–8% 止损偏紧、涨跌停会让缩量含义反转、成交量数据本身也可能失真。",
      False),
+    ("signal-scan", "SIGNAL-SCAN.md", "101 只低 PE 标的里，有买点信号的有 20 只",
+     "方法论", "2026-12-16",
+     "拿四道闸门扫描出的 101 只低 PE 标的，用上一篇的方法论逐只找买点信号。93 只有数据，20 只近 5 日出现信号（回踩 15、突破 9、弹簧 1），30 只带终结预警。最刺眼的是无量突破 23 次、有效突破只有 9 次。但沪深300 距 60 日高点 −12.8%、均线空头排列，第一道闸门就没过，所以一个都不该现在买。待观察标的：物产环能 603071——两次放量突破、零预警、突破后三日站稳。文末附 101 只完整名单。",
+     False),
 ]
 
 # 合并进同一篇文章的各部分：(源文件, 大节标题, 需要剔除的小节编号——与报告正文重复的)
@@ -268,6 +272,18 @@ a:hover{text-decoration:underline}
 .post-body table{font-size:13.5px}
 .post-body thead th{border-bottom:1px solid var(--ink2);font-weight:600;color:var(--sub);font-size:13px}
 .post-body td:first-child,.post-body th:first-child{min-width:92px}
+/* ── 待观察标记：表格里高亮整行，靠左侧竖线与加粗区分，不用红绿 ── */
+.post-body tr.is-watch>td{background:#f4f7fb}
+.post-body tr.is-watch>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.post-body .watch-tag{display:inline-block;font-size:12px;font-weight:600;
+  color:var(--accent);border:1px solid var(--accent);border-radius:3px;
+  padding:0 5px;line-height:1.6;margin-left:4px;white-space:nowrap}
+/* ── 宽表：列数多到换行会把数字拆断（如「11.71」拆成两行），此时不换行、走横向滚动 ── */
+.post-body .tablewrap.wide{overflow-x:auto}
+.post-body .tablewrap.wide table{font-size:12.5px;width:auto;min-width:100%}
+.post-body .tablewrap.wide th,.post-body .tablewrap.wide td{
+  white-space:nowrap;padding:7px 9px}
+.post-body .tablewrap.wide td:first-child,.post-body .tablewrap.wide th:first-child{min-width:0}
 /* ── 个股复盘：截图与读数并排 ── */
 .post-body .shot{display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;
   align-items:start;margin:24px 0 28px}
@@ -482,6 +498,8 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
   .post-body th,.post-body td{padding:7px 5px;white-space:normal;
     overflow-wrap:anywhere;min-width:3.2em}
   .post-body td:first-child,.post-body th:first-child{min-width:4.8em}
+  .post-body .tablewrap.wide table{font-size:12px}
+  .post-body .tablewrap.wide th,.post-body .tablewrap.wide td{padding:6px 7px}
   .post-body thead th{font-size:12px}
   .rb table{font-size:12.5px}
   .rb th,.rb td{padding:7px 8px}
@@ -656,6 +674,17 @@ def md_body(fname):
         output_format="html5",
     )
     body = body.replace("<table>", '<div class="tablewrap"><table>').replace("</table>", "</table></div>")
+    # 列数 ≥ 12 的宽表：换行会把数字拆断，改走横向滚动
+    def _mark_wide(m):
+        blk = m.group(0)
+        first = re.search(r"<tr>(.*?)</tr>", blk, re.S)
+        if first and len(re.findall(r"<t[hd]", first.group(1))) >= 12:
+            return blk.replace('<div class="tablewrap">', '<div class="tablewrap wide">', 1)
+        return blk
+    body = re.sub(r'<div class="tablewrap">.*?</div>', _mark_wide, body, flags=re.S)
+    # 含「待观察」标记的整行高亮
+    body = re.sub(r"<tr>((?:(?!</tr>).)*?watch-tag.*?)</tr>",
+                  r'<tr class="is-watch">\1</tr>', body, flags=re.S)
     return body
 
 
