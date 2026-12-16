@@ -157,13 +157,36 @@ a:hover{text-decoration:underline}
   border-bottom:0;font-size:22px;font-weight:700;letter-spacing:.02em}
 .post-body h2.part:first-child{margin-top:0}
 .post-body h3{font-size:17.5px;font-weight:600;margin:36px 0 10px}
-/* 文章目录 */
-.toc{margin:0 0 44px;padding:0}
-.toc-title{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.08em;
-  margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.toc ol{margin:0;padding-left:22px;font-size:15px;line-height:2}
-.toc a{color:var(--ink2);border:0}
-.toc a:hover{color:var(--accent)}
+/* 文章目录：右侧悬浮固定 */
+.post-wrap{max-width:1080px}
+.post-grid{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:48px;align-items:start}
+.post-grid>*{min-width:0}
+.side-toc{position:sticky;top:92px;max-height:calc(100vh - 132px);overflow-y:auto;
+  padding-left:18px;border-left:1px solid var(--line);
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.side-toc::-webkit-scrollbar{width:4px}
+.side-toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.side-toc .toc-title{font-size:12.5px;font-weight:600;color:var(--faint);letter-spacing:.1em;
+  margin-bottom:12px}
+.side-toc ul{list-style:none;margin:0;padding:0}
+.side-toc li{margin:0}
+.side-toc a{display:block;padding:6px 0;font-size:13.5px;line-height:1.55;color:var(--sub);
+  border:0;transition:color .15s}
+.side-toc a:hover{color:var(--ink);text-decoration:none}
+.side-toc a.on{color:var(--ink);font-weight:600}
+.side-toc a.on::before{content:"";position:absolute;left:-18px;width:2px;height:17px;
+  margin-top:2px;background:var(--ink)}
+.side-toc li{position:relative}
+/* 窄屏：目录回到正文顶部，可折叠 */
+.toc-m{display:none;margin:0 0 34px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.toc-m summary{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.1em;
+  cursor:pointer;list-style:none;padding:2px 0}
+.toc-m summary::-webkit-details-marker{display:none}
+.toc-m summary::after{content:"+";float:right;color:var(--faint);font-weight:400}
+.toc-m[open] summary::after{content:"−"}
+.toc-m ul{list-style:none;margin:12px 0 0;padding:0}
+.toc-m a{display:block;padding:5px 0;font-size:14.5px;color:var(--ink2);border:0}
+.toc-m a:hover{color:var(--accent)}
 
 /* 上下篇 */
 .pager{display:flex;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px}
@@ -231,6 +254,11 @@ a:hover{text-decoration:underline}
 .rb .bar{height:8px;background:#eef1f4;border-radius:4px;overflow:hidden;margin-top:6px}
 .rb .bar>i{display:block;height:100%;background:#1f4e79}
 
+@media (max-width:1080px){
+  .post-grid{grid-template-columns:1fr;gap:0}
+  .side-toc{display:none}
+  .toc-m{display:block}
+}
 @media (max-width:760px){
   .site-head-in{padding:0 16px;gap:16px}
   .site-name{font-size:16px}
@@ -505,6 +533,59 @@ def build_about():
     return shell("关于", "about.html", body)
 
 
+def add_heading_ids(body_html):
+    """给所有 h2 补 id，并按文档顺序返回 (id, 文本) 列表用于目录。"""
+    items = []
+    seq = [0]
+
+    def repl(m):
+        attrs, inner = m.group(1), m.group(2)
+        found = re.search(r'id="([^"]+)"', attrs)
+        if found:
+            hid = found.group(1)
+        else:
+            hid = "sec-%d" % seq[0]
+            attrs = attrs + ' id="%s"' % hid
+        seq[0] += 1
+        text = re.sub(r"<[^>]+>", "", inner).strip()
+        items.append((hid, text))
+        return "<h2%s>%s</h2>" % (attrs, inner)
+
+    out = re.sub(r"<h2([^>]*)>(.*?)</h2>", repl, body_html, flags=re.S)
+    return out, items
+
+
+TOC_SPY_JS = """<script>
+(function(){
+  var links = Array.prototype.slice.call(
+    document.querySelectorAll('.side-toc a, .toc-m a'));
+  if (!links.length) return;
+  var map = {};
+  links.forEach(function(a){
+    var id = decodeURIComponent(a.getAttribute('href').slice(1));
+    var el = document.getElementById(id);
+    if (el) (map[id] = map[id] || []).push(a);
+  });
+  var ids = Object.keys(map);
+  function mark(id){
+    links.forEach(function(a){ a.classList.remove('on'); });
+    (map[id] || []).forEach(function(a){ a.classList.add('on'); });
+  }
+  function onScroll(){
+    var y = window.scrollY + 140, cur = ids[0];
+    for (var i = 0; i < ids.length; i++){
+      var el = document.getElementById(ids[i]);
+      if (el && el.getBoundingClientRect().top + window.scrollY <= y) cur = ids[i];
+    }
+    mark(cur);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+"""
+
+
 def build_post(idx):
     slug, src, title, cat, dt, summ, _ = POSTS[idx]
     if src == "MERGED":
@@ -529,32 +610,30 @@ def build_post(idx):
     else:
         pager.append('<span style="flex:1"></span>')
 
-    # 文章目录（大节 + 报告六节）
-    toc_items = [
-        ("report", "配置方案"),
-        ("持仓财报分析", "持仓财报分析"),
-        ("市场估值快照", "市场估值快照"),
-        ("决策日志", "决策日志"),
-        ("方法论与数据源", "方法论与数据源"),
-    ]
-    toc = (
-        '<nav class="toc"><div class="toc-title">目录</div><ol>%s</ol></nav>'
-        % "".join('<li><a href="#%s">%s</a></li>' % (u, html.escape(t)) for u, t in toc_items)
+    # 给正文所有 h2 补锚点（报告的 8 个小节原先没有 id，无法跳转）
+    body_html, toc_items = add_heading_ids(body_html)
+    toc_links = "".join(
+        '<li><a href="#%s">%s</a></li>' % (u, html.escape(tx)) for u, tx in toc_items
     )
-    if src == "MERGED":
-        body_html = '<div id="report"></div>' + toc + body_html
+    side_toc = '<aside class="side-toc"><div class="toc-title">目录</div><ul>%s</ul></aside>' % toc_links
+    toc_m = '<details class="toc-m"><summary>目录</summary><ul>%s</ul></details>' % toc_links
 
     body = (
         '<nav class="crumb"><a href="../index.html">首页</a><span>/</span>'
         '<a href="../archive.html">%s</a></nav>'
         '<header class="post-head"><h1>%s</h1>'
         '<div class="post-meta"><span>%s</span><span>·</span><span>%s</span></div></header>'
+        '<div class="post-grid">'
+        '<div class="post-main">%s'
         '<article class="post-body">%s</article>'
         '<nav class="pager">%s</nav>'
+        '</div>%s</div>'
         % (html.escape(cat), html.escape(title), dt, html.escape(cat),
-           body_html, "".join(pager))
+           toc_m, body_html, "".join(pager), side_toc)
     )
     page = shell(title, "", body)
+    page = page.replace('<main class="wrap">', '<main class="wrap post-wrap">')
+    page = page.replace("</body>", TOC_SPY_JS + "</body>")
     page = page.replace('href="assets/', 'href="../assets/')
     page = page.replace('src="assets/', 'src="../assets/')
     page = page.replace('href="index.html"', 'href="../index.html"')

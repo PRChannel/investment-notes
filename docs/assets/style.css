@@ -81,13 +81,36 @@ a:hover{text-decoration:underline}
   border-bottom:0;font-size:22px;font-weight:700;letter-spacing:.02em}
 .post-body h2.part:first-child{margin-top:0}
 .post-body h3{font-size:17.5px;font-weight:600;margin:36px 0 10px}
-/* 文章目录 */
-.toc{margin:0 0 44px;padding:0}
-.toc-title{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.08em;
-  margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.toc ol{margin:0;padding-left:22px;font-size:15px;line-height:2}
-.toc a{color:var(--ink2);border:0}
-.toc a:hover{color:var(--accent)}
+/* 文章目录：右侧悬浮固定 */
+.post-wrap{max-width:1080px}
+.post-grid{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:48px;align-items:start}
+.post-grid>*{min-width:0}
+.side-toc{position:sticky;top:92px;max-height:calc(100vh - 132px);overflow-y:auto;
+  padding-left:18px;border-left:1px solid var(--line);
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.side-toc::-webkit-scrollbar{width:4px}
+.side-toc::-webkit-scrollbar-thumb{background:var(--line);border-radius:2px}
+.side-toc .toc-title{font-size:12.5px;font-weight:600;color:var(--faint);letter-spacing:.1em;
+  margin-bottom:12px}
+.side-toc ul{list-style:none;margin:0;padding:0}
+.side-toc li{margin:0}
+.side-toc a{display:block;padding:6px 0;font-size:13.5px;line-height:1.55;color:var(--sub);
+  border:0;transition:color .15s}
+.side-toc a:hover{color:var(--ink);text-decoration:none}
+.side-toc a.on{color:var(--ink);font-weight:600}
+.side-toc a.on::before{content:"";position:absolute;left:-18px;width:2px;height:17px;
+  margin-top:2px;background:var(--ink)}
+.side-toc li{position:relative}
+/* 窄屏：目录回到正文顶部，可折叠 */
+.toc-m{display:none;margin:0 0 34px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.toc-m summary{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.1em;
+  cursor:pointer;list-style:none;padding:2px 0}
+.toc-m summary::-webkit-details-marker{display:none}
+.toc-m summary::after{content:"+";float:right;color:var(--faint);font-weight:400}
+.toc-m[open] summary::after{content:"−"}
+.toc-m ul{list-style:none;margin:12px 0 0;padding:0}
+.toc-m a{display:block;padding:5px 0;font-size:14.5px;color:var(--ink2);border:0}
+.toc-m a:hover{color:var(--accent)}
 
 /* 上下篇 */
 .pager{display:flex;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px}
@@ -155,6 +178,11 @@ a:hover{text-decoration:underline}
 .rb .bar{height:8px;background:#eef1f4;border-radius:4px;overflow:hidden;margin-top:6px}
 .rb .bar>i{display:block;height:100%;background:#1f4e79}
 
+@media (max-width:1080px){
+  .post-grid{grid-template-columns:1fr;gap:0}
+  .side-toc{display:none}
+  .toc-m{display:block}
+}
 @media (max-width:760px){
   .site-head-in{padding:0 16px;gap:16px}
   .site-name{font-size:16px}
