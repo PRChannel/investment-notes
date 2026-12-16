@@ -186,8 +186,21 @@ a:hover{text-decoration:underline}
   align-items:start;margin:24px 0 28px}
 .post-body .shot-pic{display:block;border:1px solid var(--line);border-radius:12px;
   overflow:hidden;background:#fff;line-height:0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.post-body .shot-pic{cursor:zoom-in}
 .post-body .shot-pic:hover{border-color:var(--faint)}
 .post-body .shot-pic img{width:100%;height:auto;display:block}
+.post-body .shot-wide img{cursor:zoom-in}
+/* ── 图片灯箱：当前页放大 + 遮罩，不新开页面 ── */
+.lb{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;
+  background:rgba(15,18,22,.86);padding:28px;cursor:zoom-out;
+  -webkit-tap-highlight-color:transparent}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;
+  border-radius:6px;background:#fff;box-shadow:0 14px 56px rgba(0,0,0,.45)}
+.lb-x{position:absolute;top:14px;right:16px;width:38px;height:38px;padding:0;
+  border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(255,255,255,.1);
+  color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.lb-x:hover{background:rgba(255,255,255,.2)}
 .post-body .shot-t{font-size:14.5px;font-weight:600;color:var(--ink);margin:2px 0 12px}
 .post-body .shot-note{font-size:14.5px;line-height:1.85;color:var(--ink2);min-width:0}
 .post-body .shot-note ul{margin:0;padding-left:20px}
@@ -348,6 +361,9 @@ html{scroll-behavior:smooth}
   .post-body .shot{grid-template-columns:1fr;gap:16px;margin:20px 0 24px}
   .post-body .shot-pic{max-width:250px;margin:0 auto}
   .post-body .shot-wide img{border-radius:6px}
+  .lb{padding:14px}
+  .lb img{border-radius:4px}
+  .lb-x{top:10px;right:10px;width:34px;height:34px;font-size:20px}
   /* 窄屏锚点留白：吸顶导航 60px + 吸顶目录 ~44px */
   .post-body h2,.post-body h3,.rb h2,.rb h3{scroll-margin-top:124px}
 }
@@ -651,6 +667,44 @@ TOC_SPY_JS = """<script>
   window.addEventListener('resize', syncAll, {passive:true});
   syncAll();
   if (window.ResizeObserver) new ResizeObserver(syncAll).observe(document.body);
+
+  /* 图片灯箱：当前页放大，背后遮罩，不新开页面 */
+  var pics = Array.prototype.slice.call(
+    document.querySelectorAll('.shot-pic, .shot-wide img'));
+  if (pics.length) {
+    var lb = document.createElement('div');
+    lb.className = 'lb';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.innerHTML = '<button type="button" class="lb-x" aria-label="关闭">\u00d7</button><img alt="">';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector('img');
+    function openLb(src, alt){
+      lbImg.setAttribute('src', src);
+      lbImg.setAttribute('alt', alt || '');
+      lb.classList.add('on');
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLb(){
+      lb.classList.remove('on');
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    }
+    pics.forEach(function(el){
+      el.addEventListener('click', function(e){
+        e.preventDefault();
+        var img = el.tagName === 'IMG' ? el : el.querySelector('img');
+        if (!img) return;
+        openLb(el.getAttribute('href') || img.getAttribute('src'),
+               img.getAttribute('alt'));
+      });
+    });
+    lb.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function(e){
+      if ((e.key === 'Escape' || e.key === 'Esc') && lb.classList.contains('on')) closeLb();
+    });
+  }
 
   /* 目录高亮 */
   var links = Array.prototype.slice.call(

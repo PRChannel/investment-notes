@@ -125,7 +125,7 @@
 <h2 id="sec-1">二、逐条核对</h2>
 <h3>国电电力：趋势判断成立，但"适合长期拿住"是最危险的一句</h3>
 <div class="shot">
-<a class="shot-pic" href="../img/600795_guodian.jpg" target="_blank" rel="noopener"><img src="../img/600795_guodian.jpg" alt="国电电力 600795 月K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
+<a class="shot-pic" href="../img/600795_guodian.jpg"><img src="../img/600795_guodian.jpg" alt="国电电力 600795 月K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
 <div class="shot-note">
 <div class="shot-t">国电电力 600795 · 12-16 收盘 · <b>月 K</b></div>
 <ul>
@@ -211,7 +211,7 @@ PE 现在 21.83，比你组合里最贵的那只中国核电（27.22）低不了
 <hr>
 <h3>山东高速：RSI 37 不算低，而且你买在上涨之后的回调里</h3>
 <div class="shot">
-<a class="shot-pic" href="../img/600350_shandong.jpg" target="_blank" rel="noopener"><img src="../img/600350_shandong.jpg" alt="山东高速 600350 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
+<a class="shot-pic" href="../img/600350_shandong.jpg"><img src="../img/600350_shandong.jpg" alt="山东高速 600350 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
 <div class="shot-note">
 <div class="shot-t">山东高速 600350 · 12-16 收盘</div>
 <ul>
@@ -260,7 +260,7 @@ PE 现在 21.83，比你组合里最贵的那只中国核电（27.22）低不了
 在 10 年国债 1.4878% 的环境里，这是它唯一实在的价值。买它可以是"收息"，但这条你当时没提。</p>
 <h3>中国核电：你买的是"我卖错了"，不是"它值得买"</h3>
 <div class="shot">
-<a class="shot-pic" href="../img/601985_hedian.jpg" target="_blank" rel="noopener"><img src="../img/601985_hedian.jpg" alt="中国核电 601985 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
+<a class="shot-pic" href="../img/601985_hedian.jpg"><img src="../img/601985_hedian.jpg" alt="中国核电 601985 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
 <div class="shot-note">
 <div class="shot-t">中国核电 601985 · 12-16 收盘</div>
 <ul>
@@ -339,7 +339,7 @@ PE 现在 21.83，比你组合里最贵的那只中国核电（27.22）低不了
 用日 K 的波动去判断长期趋势，是把噪音当信号。</p>
 <h3>中信证券：分位确实低，但低的原因不是便宜</h3>
 <div class="shot">
-<a class="shot-pic" href="../img/600030_zhongxin.jpg" target="_blank" rel="noopener"><img src="../img/600030_zhongxin.jpg" alt="中信证券 600030 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
+<a class="shot-pic" href="../img/600030_zhongxin.jpg"><img src="../img/600030_zhongxin.jpg" alt="中信证券 600030 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
 <div class="shot-note">
 <div class="shot-t">中信证券 600030 · 12-16 收盘</div>
 <ul>
@@ -402,7 +402,7 @@ PE 现在 21.83，比你组合里最贵的那只中国核电（27.22）低不了
 是六只里唯一"便宜且质量好"的组合。这条理由你当时没写。</p>
 <h3>中国银行：这条最诚实，也最危险</h3>
 <div class="shot">
-<a class="shot-pic" href="../img/601988_yinhang.jpg" target="_blank" rel="noopener"><img src="../img/601988_yinhang.jpg" alt="中国银行 601988 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
+<a class="shot-pic" href="../img/601988_yinhang.jpg"><img src="../img/601988_yinhang.jpg" alt="中国银行 601988 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
 <div class="shot-note">
 <div class="shot-t">中国银行 601988 · 12-16 收盘</div>
 <ul>
@@ -459,7 +459,7 @@ PE 现在 21.83，比你组合里最贵的那只中国核电（27.22）低不了
 如果理由成立，683 元配不上它；如果不成立，就不该买。</p>
 <h3>国泰海通：唯一真的按 RSI 超卖买的，亏得最多</h3>
 <div class="shot">
-<a class="shot-pic" href="../img/601211_guotaihaitong.jpg" target="_blank" rel="noopener"><img src="../img/601211_guotaihaitong.jpg" alt="国泰海通 601211 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
+<a class="shot-pic" href="../img/601211_guotaihaitong.jpg"><img src="../img/601211_guotaihaitong.jpg" alt="国泰海通 601211 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
 <div class="shot-note">
 <div class="shot-t">国泰海通 601211 · 12-16 收盘</div>
 <ul>
@@ -749,6 +749,44 @@ PE 现在 21.83，比你组合里最贵的那只中国核电（27.22）低不了
   window.addEventListener('resize', syncAll, {passive:true});
   syncAll();
   if (window.ResizeObserver) new ResizeObserver(syncAll).observe(document.body);
+
+  /* 图片灯箱：当前页放大，背后遮罩，不新开页面 */
+  var pics = Array.prototype.slice.call(
+    document.querySelectorAll('.shot-pic, .shot-wide img'));
+  if (pics.length) {
+    var lb = document.createElement('div');
+    lb.className = 'lb';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.innerHTML = '<button type="button" class="lb-x" aria-label="关闭">×</button><img alt="">';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector('img');
+    function openLb(src, alt){
+      lbImg.setAttribute('src', src);
+      lbImg.setAttribute('alt', alt || '');
+      lb.classList.add('on');
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLb(){
+      lb.classList.remove('on');
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    }
+    pics.forEach(function(el){
+      el.addEventListener('click', function(e){
+        e.preventDefault();
+        var img = el.tagName === 'IMG' ? el : el.querySelector('img');
+        if (!img) return;
+        openLb(el.getAttribute('href') || img.getAttribute('src'),
+               img.getAttribute('alt'));
+      });
+    });
+    lb.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function(e){
+      if ((e.key === 'Escape' || e.key === 'Esc') && lb.classList.contains('on')) closeLb();
+    });
+  }
 
   /* 目录高亮 */
   var links = Array.prototype.slice.call(

@@ -2354,6 +2354,44 @@ python3 build_snapshot.py
   syncAll();
   if (window.ResizeObserver) new ResizeObserver(syncAll).observe(document.body);
 
+  /* 图片灯箱：当前页放大，背后遮罩，不新开页面 */
+  var pics = Array.prototype.slice.call(
+    document.querySelectorAll('.shot-pic, .shot-wide img'));
+  if (pics.length) {
+    var lb = document.createElement('div');
+    lb.className = 'lb';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.innerHTML = '<button type="button" class="lb-x" aria-label="关闭">×</button><img alt="">';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector('img');
+    function openLb(src, alt){
+      lbImg.setAttribute('src', src);
+      lbImg.setAttribute('alt', alt || '');
+      lb.classList.add('on');
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLb(){
+      lb.classList.remove('on');
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    }
+    pics.forEach(function(el){
+      el.addEventListener('click', function(e){
+        e.preventDefault();
+        var img = el.tagName === 'IMG' ? el : el.querySelector('img');
+        if (!img) return;
+        openLb(el.getAttribute('href') || img.getAttribute('src'),
+               img.getAttribute('alt'));
+      });
+    });
+    lb.addEventListener('click', closeLb);
+    document.addEventListener('keydown', function(e){
+      if ((e.key === 'Escape' || e.key === 'Esc') && lb.classList.contains('on')) closeLb();
+    });
+  }
+
   /* 目录高亮 */
   var links = Array.prototype.slice.call(
     document.querySelectorAll('.side-toc a, .toc-m a'));

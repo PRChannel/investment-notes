@@ -40,7 +40,7 @@
 ### 国电电力：趋势判断成立，但"适合长期拿住"是最危险的一句
 
 <div class="shot">
-<a class="shot-pic" href="../img/600795_guodian.jpg" target="_blank" rel="noopener"><img src="../img/600795_guodian.jpg" alt="国电电力 600795 月K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
+<a class="shot-pic" href="../img/600795_guodian.jpg"><img src="../img/600795_guodian.jpg" alt="国电电力 600795 月K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
 <div class="shot-note">
 <div class="shot-t">国电电力 600795 · 12-16 收盘 · <b>月 K</b></div>
 <ul>
@@ -95,7 +95,7 @@ PE 现在 21.83，比你组合里最贵的那只中国核电（27.22）低不了
 ### 山东高速：RSI 37 不算低，而且你买在上涨之后的回调里
 
 <div class="shot">
-<a class="shot-pic" href="../img/600350_shandong.jpg" target="_blank" rel="noopener"><img src="../img/600350_shandong.jpg" alt="山东高速 600350 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
+<a class="shot-pic" href="../img/600350_shandong.jpg"><img src="../img/600350_shandong.jpg" alt="山东高速 600350 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
 <div class="shot-note">
 <div class="shot-t">山东高速 600350 · 12-16 收盘</div>
 <ul>
@@ -129,7 +129,7 @@ PE 现在 21.83，比你组合里最贵的那只中国核电（27.22）低不了
 ### 中国核电：你买的是"我卖错了"，不是"它值得买"
 
 <div class="shot">
-<a class="shot-pic" href="../img/601985_hedian.jpg" target="_blank" rel="noopener"><img src="../img/601985_hedian.jpg" alt="中国核电 601985 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
+<a class="shot-pic" href="../img/601985_hedian.jpg"><img src="../img/601985_hedian.jpg" alt="中国核电 601985 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
 <div class="shot-note">
 <div class="shot-t">中国核电 601985 · 12-16 收盘</div>
 <ul>
@@ -170,7 +170,7 @@ PE 现在 21.83，比你组合里最贵的那只中国核电（27.22）低不了
 ### 中信证券：分位确实低，但低的原因不是便宜
 
 <div class="shot">
-<a class="shot-pic" href="../img/600030_zhongxin.jpg" target="_blank" rel="noopener"><img src="../img/600030_zhongxin.jpg" alt="中信证券 600030 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
+<a class="shot-pic" href="../img/600030_zhongxin.jpg"><img src="../img/600030_zhongxin.jpg" alt="中信证券 600030 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
 <div class="shot-note">
 <div class="shot-t">中信证券 600030 · 12-16 收盘</div>
 <ul>
@@ -215,7 +215,7 @@ PE 现在 21.83，比你组合里最贵的那只中国核电（27.22）低不了
 ### 中国银行：这条最诚实，也最危险
 
 <div class="shot">
-<a class="shot-pic" href="../img/601988_yinhang.jpg" target="_blank" rel="noopener"><img src="../img/601988_yinhang.jpg" alt="中国银行 601988 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
+<a class="shot-pic" href="../img/601988_yinhang.jpg"><img src="../img/601988_yinhang.jpg" alt="中国银行 601988 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
 <div class="shot-note">
 <div class="shot-t">中国银行 601988 · 12-16 收盘</div>
 <ul>
@@ -251,7 +251,7 @@ PE 现在 21.83，比你组合里最贵的那只中国核电（27.22）低不了
 ### 国泰海通：唯一真的按 RSI 超卖买的，亏得最多
 
 <div class="shot">
-<a class="shot-pic" href="../img/601211_guotaihaitong.jpg" target="_blank" rel="noopener"><img src="../img/601211_guotaihaitong.jpg" alt="国泰海通 601211 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
+<a class="shot-pic" href="../img/601211_guotaihaitong.jpg"><img src="../img/601211_guotaihaitong.jpg" alt="国泰海通 601211 日K线与 RSI，2026-12-16 收盘" loading="lazy"></a>
 <div class="shot-note">
 <div class="shot-t">国泰海通 601211 · 12-16 收盘</div>
 <ul>
