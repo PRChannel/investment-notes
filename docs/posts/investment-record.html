@@ -14,6 +14,7 @@
   --bg:#f6f7f9; --card:#fff; --ink:#16202b; --sub:#5b6875; --line:#e3e7ec;
   --red:#d0342c; --green:#1a8f5c; --blue:#2563a8; --amber:#b7791f;
   --accent:#1f4e79; --soft:#eef3f8;
+  --ink2:#4a515a; --faint:#9aa1ab; --line2:#f3f4f6;
 }
 .rb *{box-sizing:border-box}
 .rb{margin:0;padding:28px 18px 60px;background:var(--bg);color:var(--ink);
@@ -62,6 +63,38 @@
 .rb .bar>i{display:block;height:100%;background:var(--accent)}
 @media(max-width:760px){.rb .kpi{grid-template-columns:repeat(2,1fr)}
 .rb .two, .rb .three{grid-template-columns:1fr}}
+.rb /* 执行清单：勾选 + 图示 */
+.ck-top{margin:0 0 34px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.rb .ck-top-t{font-size:19px;font-weight:700;margin:0 0 8px;letter-spacing:.01em}
+.rb .ck-top-s{font-size:15px;line-height:1.8;color:var(--ink2)}
+.rb .ck-prog{display:flex;align-items:center;gap:14px;margin-top:16px}
+.rb .ck-bar{flex:0 0 180px;height:2px;background:var(--line);position:relative}
+.rb .ck-bar>i{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}
+.rb .ck-n{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.rb .ck-reset{margin-left:auto;font:inherit;font-size:13px;color:var(--faint);background:none;
+  border:0;padding:0;cursor:pointer}
+.rb .ck-reset:hover{color:var(--ink)}
+.rb .ck{margin:26px 0 34px}
+.rb .ck-h{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.1em;
+  margin:0 0 4px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.rb .ck-row{display:flex;gap:13px;align-items:flex-start;padding:13px 0;
+  border-bottom:1px solid var(--line2)}
+.rb .ck-row:last-child{border-bottom:0}
+.rb .ck-row input{appearance:none;-webkit-appearance:none;flex:0 0 17px;width:17px;height:17px;
+  margin:4px 0 0;border:1.5px solid var(--faint);border-radius:3px;background:#fff;
+  cursor:pointer;position:relative}
+.rb .ck-row input:hover{border-color:var(--ink)}
+.rb .ck-row input:checked{background:var(--ink);border-color:var(--ink)}
+.rb .ck-row input:checked::after{content:"";position:absolute;left:4.5px;top:1px;width:4px;height:9px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.rb .ck-row label{flex:1;cursor:pointer;min-width:0}
+.rb .ck-row .t{display:block;font-size:15.5px;line-height:1.6;color:var(--ink)}
+.rb .ck-row .why{display:block;font-size:13.5px;line-height:1.7;color:var(--sub);margin-top:3px}
+.rb .ck-row input:checked + label .t{color:var(--faint);text-decoration:line-through}
+.rb .fig{margin:24px 0 30px}
+.rb .fig svg{display:block;width:100%;height:auto;max-width:680px;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.rb .fig-c{font-size:13px;line-height:1.75;color:var(--sub);margin-top:10px;max-width:680px}
 
 .rb .card,.rb .tldr,.rb .warn,.rb .bad,.rb .good,.rb .info,.rb .step{
   background:none!important;border-radius:0!important;box-shadow:none!important}
@@ -115,95 +148,143 @@
 
 <h2 id="sec-0">零、执行清单（照着做）</h2>
 
-<div class="info">
-<b>这一节是可执行的全部动作。</b>后面几节是这些动作的依据。
-如果只想知道「现在做什么、每月做什么、什么情况下改」，看这一节就够了。
+<div class="ck-top">
+<div class="ck-top-t">三个动作，看图就能动手</div>
+<div class="ck-top-s"><b>现在</b>买个股（一次性）→ <b>每月</b>定投国债（长期）→ <b>看 PE</b> 决定要不要改。后面几节是依据，不看也能执行。</div>
+<div class="ck-prog"><div class="ck-bar"><i></i></div><span class="ck-n">已完成 0 / 12</span><button type="button" class="ck-reset">重置进度</button></div>
 </div>
 
 <h3>动作一 · 现金 ¥63,182 买个股（一次性）</h3>
 
-<table>
-<thead><tr><th>规则</th><th>具体要求</th><th>为什么</th></tr></thead>
-<tbody>
-<tr><td><b>分 3 批买入</b></td><td>每批 ¥21,061，间隔 2–4 周</td><td>一次性买入等于押注单日点位。分批摊平择时风险，也给你时间观察新标的</td></tr>
-<tr><td><b>不追加现有 6 只</b></td><td>国电电力、中信证券、山东高速、国泰海通、中国核电、中国银行一律不加</td><td>加仓后国电电力占个股比例由 39.1% <b>自然降至 13.9%</b>，行业集中度被动稀释。反之若继续加，两个行业占比会从 74.6% 继续上升</td></tr>
-<tr><td><b>单只上限 ¥19,650</b></td><td>总资产的 10%</td><td>加仓后个股占 50.7%，单只再重就变成赌一只股票</td></tr>
-<tr><td><b>新标的 PE ≤ 13.25</b></td><td>不高于沪深300 当前 PE</td><td>现有个股组合加权 PE 16.74，已比沪深300 贵 26.4%。<b>承担了个股风险，没换来估值优势</b>——新买的不该重复这个错误</td></tr>
-</tbody>
-</table>
+<div class="fig">
+<svg viewBox="0 0 680 150" role="img" aria-label="分三批买入时间线">
+  <line x1="70" y1="66" x2="610" y2="66" stroke="#ebedf0" stroke-width="2"/>
+  <g font-size="12.5" fill="#9aa1ab" text-anchor="middle">
+    <text x="215" y="56">间隔 2–4 周</text>
+    <text x="465" y="56">间隔 2–4 周</text>
+  </g>
+  <g text-anchor="middle">
+    <circle cx="90" cy="66" r="8" fill="#1f2329"/>
+    <text x="90" y="38" font-size="14" font-weight="600" fill="#1f2329">第 1 批</text>
+    <text x="90" y="96" font-size="15" fill="#1f2329">¥21,061</text>
+    <text x="90" y="118" font-size="12.5" fill="#9aa1ab">现在</text>
+    <circle cx="340" cy="66" r="8" fill="#fff" stroke="#9aa1ab" stroke-width="2"/>
+    <text x="340" y="38" font-size="14" font-weight="600" fill="#4a515a">第 2 批</text>
+    <text x="340" y="96" font-size="15" fill="#4a515a">¥21,061</text>
+    <text x="340" y="118" font-size="12.5" fill="#9aa1ab">第 2–4 周</text>
+    <circle cx="590" cy="66" r="8" fill="#fff" stroke="#9aa1ab" stroke-width="2"/>
+    <text x="590" y="38" font-size="14" font-weight="600" fill="#4a515a">第 3 批</text>
+    <text x="590" y="96" font-size="15" fill="#4a515a">¥21,061</text>
+    <text x="590" y="118" font-size="12.5" fill="#9aa1ab">第 4–8 周</text>
+  </g>
+</svg>
+<div class="fig-c">一次性全买 = 押注单日点位。分 3 批摊平择时风险，也给你时间观察新标的。</div>
+</div>
 
-<div class="warn">
-<b>为什么不建议在电力公用和券商里加。</b>现有 6 只里，电力公用 41.9% + 券商 32.7% = <b>74.6%</b>。
-而这两个行业基本面在恶化：国电电力 2026 三季报净利同比 <b>−41.5%</b>（降幅在扩大，−22.8% → −18.2% → −41.5%），
-毛利率 16.7% → 15.5% → 14.2% → <b>12.4%</b> 四季度单向下行；中国核电 PE 27.27 配 ROE 5.06%，四项指标全垫底。
-<b>新资金应该去你完全没有暴露的行业。</b>
+<div class="ck">
+<div class="ck-h">买之前，逐条打勾</div>
+<div class="ck-row"><input type="checkbox" id="c1"><label for="c1"><span class="t">不追加现有 6 只</span><span class="why">国电电力、中信证券、山东高速、国泰海通、中国核电、中国银行一律不加。不加的话，国电电力占个股比例从 39.1% 自然降到 13.9%</span></label></div>
+<div class="ck-row"><input type="checkbox" id="c2"><label for="c2"><span class="t">单只不超过 ¥19,650</span><span class="why">总资产的 10%。加仓后个股占 50.7%，单只再重就变成赌一只股票</span></label></div>
+<div class="ck-row"><input type="checkbox" id="c3"><label for="c3"><span class="t">新标的 PE 不高于 13.25</span><span class="why">沪深300 当前水平。你现有组合加权 PE 16.74，已贵 26.4%——承担了个股风险，没换来估值优势</span></label></div>
+<div class="ck-row"><input type="checkbox" id="c4"><label for="c4"><span class="t">不碰电力公用和券商</span><span class="why">这两个行业已占你个股 74.6%，且基本面在恶化：国电电力净利同比 −41.5% 且降幅扩大，中国核电 PE 27.27 配 ROE 5.06% 四项垫底</span></label></div>
 </div>
 
 <h3>动作二 · 每月定投（长期，核心）</h3>
 
-<div class="bad">
-<b>方向已经定了：月投全部买稳健层，不买权益。</b>
-权益已经 72.4%，继续加权益会让它在三年后漂到 <b>78–80%</b>，机动现金被稀释到 3.8–4.3%。
-月投 1,000–2,000 是<b>唯一还能把结构往回拉的通道</b>。
+<div class="fig">
+<svg viewBox="0 0 680 168" role="img" aria-label="月投循环流程">
+  <g fill="none" stroke="#9aa1ab" stroke-width="1.5">
+    <rect x="14" y="22" width="176" height="56"/>
+    <rect x="252" y="22" width="176" height="56"/>
+    <rect x="490" y="22" width="176" height="56"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="102" y="45" font-size="14.5" font-weight="600" fill="#1f2329">每月投入</text>
+    <text x="102" y="66" font-size="13.5" fill="#4a515a">¥1,000 – 2,000</text>
+    <text x="340" y="45" font-size="14.5" font-weight="600" fill="#1f2329">进 511880 银华日利</text>
+    <text x="340" y="66" font-size="13.5" fill="#4a515a">T+0，1 手 ¥10,106</text>
+    <text x="578" y="45" font-size="14.5" font-weight="600" fill="#1f2329">换 1 手 511580</text>
+    <text x="578" y="66" font-size="13.5" fill="#4a515a">国债ETF ¥11,040</text>
+  </g>
+  <g stroke="#9aa1ab" stroke-width="1.5" fill="none">
+    <path d="M196 50 H244"/><path d="M238 45 L245 50 L238 55"/>
+    <path d="M434 50 H482"/><path d="M476 45 L483 50 L476 55"/>
+  </g>
+  <g fill="none" stroke="#9aa1ab" stroke-width="1.5">
+    <path d="M578 82 V120 H340 V86"/>
+    <path d="M335 92 L340 85 L345 92"/>
+  </g>
+  <text x="459" y="114" font-size="12.5" fill="#9aa1ab" text-anchor="middle">攒够 ¥11,040 就换，重复</text>
+  <text x="459" y="146" font-size="13" fill="#4a515a" text-anchor="middle">方向：全部买稳健层，<tspan font-weight="600" fill="#1f2329">不买权益</tspan></text>
+</svg>
+<div class="fig-c">为什么不能直接买 511580：它 1 手 = ¥11,040，而月投只有 1,000–2,000，买不起 1 手。所以先进银华日利累积。</div>
 </div>
 
 <table>
-<thead><tr><th>每月投入</th><th>每月动作</th><th>够买 1 手 511580</th><th>稳健层到 35%</th></tr></thead>
+<thead><tr><th>每月投入</th><th>攒够 1 手 511580</th><th>稳健层到 35%</th></tr></thead>
 <tbody>
-<tr><td class="num">¥1,000</td><td>全部放 511880 银华日利累积</td><td class="num">11.0 个月</td><td class="num">37.9 个月</td></tr>
-<tr><td class="num">¥1,500</td><td>全部放 511880 银华日利累积</td><td class="num">7.4 个月</td><td class="num">25.2 个月</td></tr>
-<tr><td class="num">¥2,000</td><td>全部放 511880 银华日利累积</td><td class="num">5.5 个月</td><td class="num">18.9 个月</td></tr>
+<tr><td class="num">¥1,000</td><td class="num">11.0 个月</td><td class="num">37.9 个月</td></tr>
+<tr><td class="num">¥1,500</td><td class="num">7.4 个月</td><td class="num">25.2 个月</td></tr>
+<tr><td class="num">¥2,000</td><td class="num">5.5 个月</td><td class="num">18.9 个月</td></tr>
 </tbody>
 </table>
 
-<div class="warn">
-<b>为什么要先放 511880 累积，不能直接买 511580。</b>
-511580 国债ETF 现价 110.404，<b>1 手 = ¥11,040</b>，而月投只有 1,000–2,000，<b>买不起 1 手</b>。
-511880 银华日利 1 手 = ¥10,106，门槛略低且 T+0 可随时转出。
-<b>流程：月投先进 511880 → 攒够 ¥11,040 → 换成 1 手 511580 → 重复。</b>
+<div class="ck">
+<div class="ck-h">每月做一次</div>
+<div class="ck-row"><input type="checkbox" id="c5"><label for="c5"><span class="t">本月月投已放进 511880</span><span class="why">权益已 72.4%，月投是唯一能把结构往回拉的通道。若继续买权益，三年后权益漂到 78–80%</span></label></div>
+<div class="ck-row"><input type="checkbox" id="c6"><label for="c6"><span class="t">511880 攒满 ¥11,040 就换 1 手 511580</span><span class="why">资金躺在银华日利期间收益约 1%，略低于 511580 的 1.07%，可接受</span></label></div>
 </div>
 
-<div class="info">
-<b>稳健层到 35% 的缺口是 ¥37,866，不是 ¥24,613。</b>
-因为月投买入债券时总资产同步变大，35% 对应的目标金额会随之上移
-（现在 ¥68,774 → 达标时 ¥82,027）。达标时总资产约 ¥234,363，<b>权益自然回落到 60.7%</b>。
-<b>你不需要卖出任何权益，只要月投方向对，结构会自己降下来。</b>
-</div>
+<h3>动作三 · 什么情况下改做法</h3>
 
-<h3>动作三 · 什么情况下改变做法</h3>
+<div class="fig">
+<svg viewBox="0 0 680 156" role="img" aria-label="沪深300 PE 触发标尺">
+  <text x="320" y="30" font-size="13.5" font-weight="600" fill="#1f2329" text-anchor="middle">当前 PE 13.25</text>
+  <line x1="320" y1="40" x2="320" y2="88" stroke="#1f2329" stroke-width="1.5"/>
+  <circle cx="320" cy="42" r="4" fill="#1f2329"/>
+  <rect x="60" y="74" width="120" height="8" fill="#d1d5db"/>
+  <rect x="180" y="74" width="360" height="8" fill="#f3f4f6"/>
+  <rect x="540" y="74" width="80" height="8" fill="#d1d5db"/>
+  <g font-size="12.5" fill="#9aa1ab" text-anchor="middle">
+    <text x="60" y="102">10</text>
+    <text x="180" y="102">11.5</text>
+    <text x="540" y="102">16</text>
+    <text x="620" y="102">17</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="120" y="126" font-size="14" font-weight="600" fill="#1f2329">加倍买</text>
+    <text x="120" y="146" font-size="12.5" fill="#6b7280">约 3,471 点</text>
+    <text x="360" y="126" font-size="14" font-weight="600" fill="#4a515a">正常定投</text>
+    <text x="360" y="146" font-size="12.5" fill="#6b7280">现在就在这里</text>
+    <text x="580" y="126" font-size="14" font-weight="600" fill="#1f2329">暂停</text>
+    <text x="580" y="146" font-size="12.5" fill="#6b7280">约 4,830 点</text>
+  </g>
+</svg>
+<div class="fig-c">当前 PE 13.25 落在正常区间，<b>不需要任何额外动作</b>。只有跌破 11.5 或涨破 16 才改。点位是按盈利不变线性换算的估算值，不能当精确触发点。</div>
+</div>
 
 <table>
-<thead><tr><th>沪深300 官方 PE</th><th>对应指数</th><th>动作</th></tr></thead>
+<thead><tr><th>沪深300 官方 PE</th><th>对应指数</th><th>当月动作</th></tr></thead>
 <tbody>
-<tr><td><b>&lt; 11.5</b></td><td class="num">约 3,471 点<br>（较当前 −13.2%）</td><td><b>当月月投改买权益指数，并从机动现金追加</b>。这是规则不是判断</td></tr>
-<tr><td>11.5 – 15</td><td class="num">约 3,471–4,830 点</td><td>正常执行动作二（月投全买稳健层）</td></tr>
-<tr><td><b>&gt; 16</b></td><td class="num">约 4,830 点<br>（较当前 +20.8%）</td><td><b>暂停月投</b>，机动现金和稳健层都不动</td></tr>
+<tr><td><b>&lt; 11.5</b></td><td class="num">约 3,471 点（−13.2%）</td><td>月投改买权益指数，并从机动现金追加。<b>这是规则不是判断</b></td></tr>
+<tr><td>11.5 – 16</td><td class="num">约 3,471–4,830 点</td><td>正常执行动作二</td></tr>
+<tr><td><b>&gt; 16</b></td><td class="num">约 4,830 点（+20.8%）</td><td>暂停月投，机动现金和稳健层都不动</td></tr>
 </tbody>
 </table>
 
-<div class="info">
-<b>当前 PE 13.25，落在 11.5–15 的正常区间，不需要任何额外动作。</b>
-机动现金 ¥10,106（511880）就是为 PE &lt; 11.5 准备的弹药，
-按月投 1,500 × 1.5 的追加幅度算，<b>可支撑约 13.5 个月</b>。
+<div class="ck">
+<div class="ck-h">每季度复核一次</div>
+<div class="ck-row"><input type="checkbox" id="c7"><label for="c7"><span class="t">查沪深300 PE 落在哪个区间</span><span class="why">中证指数公司官网指数估值页，对照上面那张标尺</span></label></div>
+<div class="ck-row"><input type="checkbox" id="c8"><label for="c8"><span class="t">个股占权益是否超过 50%</span><span class="why">超了就停止加个股，改走指数</span></label></div>
+<div class="ck-row"><input type="checkbox" id="c9"><label for="c9"><span class="t">持仓个股财报与股息</span><span class="why">净利同比转负且降幅扩大 → 重新审视</span></label></div>
+<div class="ck-row"><input type="checkbox" id="c10"><label for="c10"><span class="t">月投有没有按时执行</span><span class="why">月投一旦断，稳健层永远到不了 35%，权益会一直停在 72% 以上</span></label></div>
 </div>
 
-<div class="warn">
-<b>估值触发规则给的不是一个动作，是第二个动作。</b>
-纯机械定投在「跌 20%」时只给你一个动作（继续买），估值触发给你第二个动作（加倍买）——
-它把「下跌」从「要不要停」变成「该加多少」。对有过追高止损经历的人，这个区别很关键。
+<div class="ck">
+<div class="ck-h">三条买入红线（每次下单前扫一眼）</div>
+<div class="ck-row"><input type="checkbox" id="c11"><label for="c11"><span class="t">不追加现有 6 只</span><span class="why">加了，两个行业占比从 74.6% 继续往上走</span></label></div>
+<div class="ck-row"><input type="checkbox" id="c12"><label for="c12"><span class="t">单只 ≤ ¥19,650 且 PE ≤ 13.25</span><span class="why">这两条是第三版风险控制的全部抓手，执行不到位就等于凭感觉买</span></label></div>
 </div>
-
-<h3>动作四 · 每季度复核一次</h3>
-
-<table>
-<thead><tr><th>频率</th><th>检查什么</th><th>怎么查</th></tr></thead>
-<tbody>
-<tr><td>每月</td><td>月投是否按时执行</td><td>看 511880 累积到多少，够 ¥11,040 就换 511580</td></tr>
-<tr><td>每季度</td><td>沪深300 PE 落在哪个区间</td><td>中证指数公司官网指数估值页，对照动作三</td></tr>
-<tr><td>每季度</td><td>个股占权益比例是否超 50%</td><td>超了就停止加个股，改走指数</td></tr>
-<tr><td>每年</td><td>持仓个股财报与股息</td><td>净利同比转负且降幅扩大 → 重新审视</td></tr>
-</tbody>
-</table>
 
 <h2 id="sec-1">一、账户现状</h2>
 
@@ -553,6 +634,40 @@ echarts.init(document.getElementById('chart4')).setOption({
   }]
 });
 
+
+
+/* 执行清单勾选状态：存 localStorage，刷新不丢 */
+(function(){
+  var KEY = 'investment-notes-checklist-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.ck-row input[type=checkbox]'));
+  if (!boxes.length) return;
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  var bar = document.querySelector('.ck-bar > i');
+  var num = document.querySelector('.ck-n');
+  var reset = document.querySelector('.ck-reset');
+  function refresh(){
+    var done = 0;
+    boxes.forEach(function(b){ if (b.checked) done++; });
+    if (bar) bar.style.width = (done / boxes.length * 100) + '%';
+    if (num) num.textContent = '已完成 ' + done + ' / ' + boxes.length;
+  }
+  boxes.forEach(function(b){
+    if (saved[b.id]) b.checked = true;
+    b.addEventListener('change', function(){
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      refresh();
+    });
+  });
+  if (reset) reset.addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    saved = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    refresh();
+  });
+  refresh();
+})();
 </script>
 <h2 class="part" id="持仓财报分析">持仓财报分析</h2>
 <p><strong>数据截止</strong>：2026-12-16 14:30 券商 App 实时价 / 2026 三季报（官方定期报告）
