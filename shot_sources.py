@@ -26,6 +26,30 @@ BAR_JS = """
 """
 
 
+KILL_JS = """
+(function(){
+  var kill = ['.login-modal','.modal-mask','.popup','.app-pop','.em-modal','#loginModal',
+              '[class*="login-dialog"]','[class*="captcha"]','[class*="verify"]',
+              '[class*="slide"]','[id*="captcha"]','[id*="verify"]'];
+  kill.forEach(function(s){
+    document.querySelectorAll(s).forEach(function(e){ e.style.display='none'; });
+  });
+  document.querySelectorAll('iframe').forEach(function(e){
+    var r=e.getBoundingClientRect();
+    if (r.width < 700 && r.height < 700 && r.width > 100) e.style.display='none';
+  });
+  document.querySelectorAll('div,section,span').forEach(function(e){
+    var cs = getComputedStyle(e);
+    if ((cs.position === 'fixed' || cs.position === 'absolute') &&
+        parseInt(cs.zIndex || 0, 10) > 900) { e.style.display='none'; }
+  });
+  document.body.style.overflow = 'auto';
+  document.documentElement.style.overflow = 'auto';
+  return 'ok';
+})()
+"""
+
+
 def ab(*args):
     r = subprocess.run(["agent-browser", *args], capture_output=True, text=True, timeout=180)
     return (r.stdout or "") + (r.stderr or "")
@@ -40,6 +64,8 @@ def shot(name, url, label, viewport=(1280, 1600), wait=5, scroll=0):
     if scroll:
         ab("eval", "window.scrollTo(0,%d);'ok'" % scroll)
         time.sleep(2)
+    ab("eval", KILL_JS)
+    time.sleep(1)
     ab("eval", BAR_JS % (url.replace("'", ""), label))
     time.sleep(2)
     out = "img/%s.jpg" % name
