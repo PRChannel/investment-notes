@@ -356,6 +356,30 @@ a:hover{text-decoration:underline}
 .post-body .fn-list b{color:var(--ink);font-weight:600}
 .post-body .fn-back{color:var(--faint);text-decoration:none;margin-left:4px;font-size:12px}
 .post-body .fn-back:hover{color:var(--accent)}
+/* 脚注里的表格：脚注是 raw HTML，markdown 表格语法不会被解析，必须用 HTML table */
+.post-body .fn-list table.fn-t{width:auto;min-width:0;margin:10px 0 12px 1.7em;
+  font-size:13px;text-indent:0;border-collapse:collapse}
+.post-body .fn-list table.fn-t th,.post-body .fn-list table.fn-t td{
+  padding:6px 12px 6px 0;border-bottom:1px solid var(--line2);white-space:nowrap;
+  text-align:left;min-width:0}
+.post-body .fn-list table.fn-t th{color:var(--sub);font-weight:600;font-size:12.5px;
+  border-bottom:1px solid var(--ink2)}
+.post-body .fn-list table.fn-t td:first-child,.post-body .fn-list table.fn-t th:first-child{min-width:0}
+/* 脚注内的角标引用（脚注之间互引） */
+.post-body .fn-list sup.fn-ref a{font-size:12px}
+/* 截图上方的来源网址条：可点击，跳原始网页 */
+.post-body .shot-src{display:flex;align-items:baseline;gap:8px;margin:26px 0 8px;
+  font-size:13px;line-height:1.6;flex-wrap:wrap}
+.post-body .shot-src .tag{flex:none;font-size:11.5px;font-weight:600;color:#fff;
+  background:var(--ink2);border-radius:3px;padding:1px 6px;letter-spacing:.02em}
+.post-body .shot-src .tag.official{background:var(--accent)}
+.post-body .shot-src a{color:var(--accent);word-break:break-all;font-size:13px}
+.post-body .shot-src a:hover{text-decoration:underline}
+.post-body .shot-src .when{color:var(--faint);font-size:12.5px;flex:none}
+@media (max-width:760px){
+  .post-body .shot-src{margin:20px 0 6px;font-size:12.5px}
+  .post-body .shot-src a{font-size:12px}
+}
 .post-body tbody tr:hover{background:#fcfcfd}
 /* 大节：合并进来的各部分 */
 .post-body h2.part{margin:72px 0 26px;padding:14px 0 0;border-top:2px solid var(--ink);
