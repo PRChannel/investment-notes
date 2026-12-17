@@ -32,8 +32,9 @@ a:hover{text-decoration:underline}
 
 /* ── 首页 ── */
 .intro{margin-bottom:44px}
-.tools{margin-bottom:36px}
+.tools{margin-bottom:40px}
 .tools .post-item{border-bottom:1px solid var(--line)}
+.tools .post-item:last-child{border-bottom:0}
 .intro h1{font-size:28px;font-weight:700;margin:0 0 12px;letter-spacing:.01em}
 .intro p{margin:0;color:var(--sub);font-size:15.5px;line-height:1.8}
 .sec-title{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.1em;

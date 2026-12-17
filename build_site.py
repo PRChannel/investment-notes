@@ -223,8 +223,9 @@ a:hover{text-decoration:underline}
 
 /* ── 首页 ── */
 .intro{margin-bottom:44px}
-.tools{margin-bottom:36px}
+.tools{margin-bottom:40px}
 .tools .post-item{border-bottom:1px solid var(--line)}
+.tools .post-item:last-child{border-bottom:0}
 .intro h1{font-size:28px;font-weight:700;margin:0 0 12px;letter-spacing:.01em}
 .intro p{margin:0;color:var(--sub);font-size:15.5px;line-height:1.8}
 .sec-title{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.1em;
@@ -892,7 +893,8 @@ def build_index():
         '5 条产业链三条线索，逐层展开到三级行业。只呈现分类与位置，不含估值与财务数据。</p>'
         '</li></ul></section>'
     )
-    body = intro + tools + '<ul class="post-list">%s</ul>' % "".join(items)
+    body = (intro + tools + '<h2 class="sec-title">文章</h2>'
+            + '<ul class="post-list">%s</ul>' % "".join(items))
     return shell(SITE_NAME, "index.html", body, path="", jsonld=jsonld_website())
 
 
