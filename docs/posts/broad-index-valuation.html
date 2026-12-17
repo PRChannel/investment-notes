@@ -27,7 +27,7 @@
 </head>
 <body>
 <header class="site-head"><div class="site-head-in"><a class="site-name" href="../index.html">杨小乐投资笔记</a><nav class="menu"><a href="../index.html">首页</a><a href="../archive.html">归档</a><a href="../about.html">关于</a></nav></div></header>
-<main class="wrap post-wrap"><nav class="crumb" aria-label="面包屑"><a href="../index.html">首页</a><span>/</span><a href="../archive.html">估值分析</a></nav><header class="post-head"><h1>2026年12月统计：哪些宽基在低位，哪些是假便宜</h1><div class="post-meta"><time datetime="2026-12-16">2026-12-16</time><span>·</span><span>估值分析</span></div></header><div class="post-grid"><div class="post-main"><details class="toc-m"><summary>目录</summary><ul><li><a href="#sec-0">一、结论先行</a></li><li><a href="#sec-1">二、PE 分位与 PB 分位的排序几乎不重合</a></li><li><a href="#sec-2">三、全量估值总表</a></li><li><a href="#sec-3">四、分档结论</a></li><li><a href="#sec-4">五、便宜之外还得看盈利</a></li><li><a href="#sec-5">六、当前市场状态：政策底已现，盈利底未到</a></li><li><a href="#sec-6">七、观察清单：什么变了要重写判断</a></li><li><a href="#sec-7">八、数据来源与口径分歧</a></li><li><a href="#sec-8">九、数据来源与可核验证据</a></li></ul></details><article class="post-body">
+<main class="wrap post-wrap"><nav class="crumb" aria-label="面包屑"><a href="../index.html">首页</a><span>/</span><a href="../archive.html">估值分析</a></nav><header class="post-head"><h1>2026年12月统计：哪些宽基在低位，哪些是假便宜</h1><div class="post-meta"><time datetime="2026-12-16">2026-12-16</time><span>·</span><span>估值分析</span></div></header><div class="post-grid"><div class="post-main"><details class="toc-m" open><summary>目录</summary><ul><li><a href="#sec-0">一、结论先行</a></li><li><a href="#sec-1">二、PE 分位与 PB 分位的排序几乎不重合</a></li><li><a href="#sec-2">三、全量估值总表</a></li><li><a href="#sec-3">四、分档结论</a></li><li><a href="#sec-4">五、便宜之外还得看盈利</a></li><li><a href="#sec-5">六、当前市场状态：政策底已现，盈利底未到</a></li><li><a href="#sec-6">七、观察清单：什么变了要重写判断</a></li><li><a href="#sec-7">八、数据来源与口径分歧</a></li><li><a href="#sec-8">九、数据来源与可核验证据</a></li></ul></details><article class="post-body">
 <p><strong>统计时点</strong>：2026 年 12 月（估值基准日 2026-12-15 收盘，指数点位 2026-12-16 收盘）
 <strong>结论时效</strong>：本文所有分位、点位、涨跌幅均为<strong>该时点的截面快照</strong>，估值位置随行情逐日变化，不构成跨时间结论
 <strong>数据源</strong>：NeoData 估值快照、westock-data 行情、交易所与中证指数公司官方点位；券商研报与第三方平台数据已在文末单独标注</p>
@@ -852,12 +852,18 @@
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
-  /* 窄屏目录：点条目后自动收起，避免挡住正文 */
+  /* 窄屏目录：默认展开（折叠成一行时看起来像没有目录）；
+     点条目后收起，开始往下读时也自动收起一次，避免吸顶后挡住正文 */
   var tocM = document.querySelector('.toc-m');
   if (tocM) {
     tocM.addEventListener('click', function(e){
       if (e.target.tagName === 'A') tocM.removeAttribute('open');
     });
+    var autoClosed = false;
+    window.addEventListener('scroll', function(){
+      if (autoClosed || !tocM.hasAttribute('open')) return;
+      if (window.scrollY > 240) { tocM.removeAttribute('open'); autoClosed = true; }
+    }, {passive:true});
   }
 })();
 </script>

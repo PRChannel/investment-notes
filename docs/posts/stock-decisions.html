@@ -27,7 +27,7 @@
 </head>
 <body>
 <header class="site-head"><div class="site-head-in"><a class="site-name" href="../index.html">杨小乐投资笔记</a><nav class="menu"><a href="../index.html">首页</a><a href="../archive.html">归档</a><a href="../about.html">关于</a></nav></div></header>
-<main class="wrap post-wrap"><nav class="crumb" aria-label="面包屑"><a href="../index.html">首页</a><span>/</span><a href="../archive.html">复盘</a></nav><header class="post-head"><h1>六只个股的买入理由，和我犯的错</h1><div class="post-meta"><time datetime="2026-12-16">2026-12-16</time><span>·</span><span>复盘</span></div></header><div class="post-grid"><div class="post-main"><details class="toc-m"><summary>目录</summary><ul><li><a href="#sec-0">一、六笔买入，六条理由（原话）</a></li><li><a href="#sec-1">二、逐条核对</a></li><li><a href="#sec-2">三、五类错误</a></li><li><a href="#sec-3">四、哪些地方其实没错</a></li><li><a href="#sec-4">五、下一笔该怎么记录</a></li><li><a href="#sec-5">六、选股四道闸门</a></li><li><a href="#sec-6">七、这份记录怎么用</a></li><li><a href="#sec-7">注释</a></li></ul></details><article class="post-body">
+<main class="wrap post-wrap"><nav class="crumb" aria-label="面包屑"><a href="../index.html">首页</a><span>/</span><a href="../archive.html">复盘</a></nav><header class="post-head"><h1>六只个股的买入理由，和我犯的错</h1><div class="post-meta"><time datetime="2026-12-16">2026-12-16</time><span>·</span><span>复盘</span></div></header><div class="post-grid"><div class="post-main"><details class="toc-m" open><summary>目录</summary><ul><li><a href="#sec-0">一、六笔买入，六条理由（原话）</a></li><li><a href="#sec-1">二、逐条核对</a></li><li><a href="#sec-2">三、五类错误</a></li><li><a href="#sec-3">四、哪些地方其实没错</a></li><li><a href="#sec-4">五、下一笔该怎么记录</a></li><li><a href="#sec-5">六、选股四道闸门</a></li><li><a href="#sec-6">七、这份记录怎么用</a></li><li><a href="#sec-7">注释</a></li></ul></details><article class="post-body">
 <p><strong>写这篇文章的目的</strong>：把每笔买入当时的理由原话记下来，然后拿数据核对一遍。
 理由对不对不重要，重要的是<strong>哪些理由根本没被验证过</strong>，以及<strong>买的时候有没有想清楚什么时候该卖</strong>。</p>
 <p><strong>数据时点</strong>：持仓成本与盈亏为 2026-12-16 14:30 券商 App 口径；RSI、均线、市值为当日收盘（同花顺）截图；
@@ -1089,12 +1089,18 @@ PB 1.24 是六只里最低。券商板块 2027 年净利预测 −24% 的环境�
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
-  /* 窄屏目录：点条目后自动收起，避免挡住正文 */
+  /* 窄屏目录：默认展开（折叠成一行时看起来像没有目录）；
+     点条目后收起，开始往下读时也自动收起一次，避免吸顶后挡住正文 */
   var tocM = document.querySelector('.toc-m');
   if (tocM) {
     tocM.addEventListener('click', function(e){
       if (e.target.tagName === 'A') tocM.removeAttribute('open');
     });
+    var autoClosed = false;
+    window.addEventListener('scroll', function(){
+      if (autoClosed || !tocM.hasAttribute('open')) return;
+      if (window.scrollY > 240) { tocM.removeAttribute('open'); autoClosed = true; }
+    }, {passive:true});
   }
 })();
 </script>

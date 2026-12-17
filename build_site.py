@@ -1037,12 +1037,18 @@ TOC_SPY_JS = """<script>
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
-  /* 窄屏目录：点条目后自动收起，避免挡住正文 */
+  /* 窄屏目录：默认展开（折叠成一行时看起来像没有目录）；
+     点条目后收起，开始往下读时也自动收起一次，避免吸顶后挡住正文 */
   var tocM = document.querySelector('.toc-m');
   if (tocM) {
     tocM.addEventListener('click', function(e){
       if (e.target.tagName === 'A') tocM.removeAttribute('open');
     });
+    var autoClosed = false;
+    window.addEventListener('scroll', function(){
+      if (autoClosed || !tocM.hasAttribute('open')) return;
+      if (window.scrollY > 240) { tocM.removeAttribute('open'); autoClosed = true; }
+    }, {passive:true});
   }
 })();
 </script>
@@ -1079,7 +1085,8 @@ def build_post(idx):
         '<li><a href="#%s">%s</a></li>' % (u, html.escape(tx)) for u, tx in toc_items
     )
     side_toc = '<aside class="side-toc"><div class="toc-title">目录</div><ul>%s</ul></aside>' % toc_links
-    toc_m = '<details class="toc-m"><summary>目录</summary><ul>%s</ul></details>' % toc_links
+    # 窄屏目录默认展开：折叠成一行「目录 +」时看起来像没有目录
+    toc_m = '<details class="toc-m" open><summary>目录</summary><ul>%s</ul></details>' % toc_links
 
     body = (
         '<nav class="crumb" aria-label="面包屑"><a href="../index.html">首页</a><span>/</span>'
