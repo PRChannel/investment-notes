@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>全行业脑图 · 杨小乐投资笔记</title>
+<meta name="description" content="以生活场景与产业链位置两条线索梳理 A 股 336 个申万三级行业的结构关系，不含估值与财务数据。">
+<meta name="author" content="杨小乐">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://touzi.net487.com/industry-map.html">
+<link rel="icon" href="https://touzi.net487.com/assets/favicon.svg" type="image/svg+xml">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="杨小乐投资笔记">
+<meta property="og:type" content="website">
+<meta property="og:title" content="全行业脑图 · 杨小乐投资笔记">
+<meta property="og:description" content="以生活场景与产业链位置两条线索梳理 A 股 336 个申万三级行业的结构关系，不含估值与财务数据。">
+<meta property="og:url" content="https://touzi.net487.com/industry-map.html">
+<meta name="twitter:card" content="summary">
+<style>
+:root{
+  --ink:#1f2329; --ink2:#4a515a; --sub:#6b7280; --faint:#9aa1ab;
+  --line:#ebedf0; --line2:#f3f4f6; --accent:#2563a8; --accent-soft:#f2f6fb;
+  --up:#c0392b; --down:#1e8449;
+  --conn:#e2e5e9;
+  --maxw:1040px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);
+  overflow-x:clip;max-width:100%;
+  font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ── 页头（与站点一致） ── */
+.site-head{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:30}
+.site-head-in{max-width:var(--maxw);margin:0 auto;padding:0 24px;height:60px;
+  display:flex;align-items:center;gap:32px}
+.site-name{font-size:18px;font-weight:700;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
+.site-name:hover{text-decoration:none}
+.menu{display:flex;gap:24px;margin-left:auto;font-size:15px}
+.menu a{color:var(--ink2);padding:4px 0;border-bottom:2px solid transparent}
+.menu a:hover{color:var(--ink);text-decoration:none}
+.menu a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+
+/* ── 布局 ── */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:48px 24px 80px}
+.crumb{font-size:13.5px;color:var(--faint);margin-bottom:26px}
+.crumb a{color:var(--sub)}
+.crumb span{margin:0 6px}
+.post-head{margin-bottom:30px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.post-head h1{font-size:28px;font-weight:700;line-height:1.45;margin:0 0 14px;letter-spacing:.01em}
+.post-meta{font-size:13.5px;color:var(--faint);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lede{font-size:16px;line-height:1.9;color:var(--ink2);margin:0 0 30px}
+.sec-title{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.1em;
+  margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+
+/* ── 编制说明 ── */
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:0 0 34px}
+.howto h4{font-size:15.5px;font-weight:600;margin:0 0 6px;color:var(--ink2)}
+.howto p{margin:0;font-size:14.5px;line-height:1.85;color:var(--ink2)}
+.howto b{color:var(--ink);font-weight:600}
+
+/* ── 控制条 ── */
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;
+  padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.ctl{display:flex;align-items:center}
+.ctl>span{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.1em;margin-right:12px}
+.ctl button{font:inherit;font-size:15px;padding:4px 0;margin-right:18px;border:none;background:none;
+  color:var(--ink2);cursor:pointer;border-bottom:2px solid transparent}
+.ctl button:hover{color:var(--ink)}
+.ctl button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--accent)}
+input[type=search]{font:inherit;font-size:15px;padding:4px 0;border:none;border-bottom:1px solid var(--line);
+  background:transparent;min-width:180px;outline:none;color:var(--ink)}
+input[type=search]:focus{border-bottom-color:var(--accent)}
+input[type=search]::placeholder{color:var(--faint)}
+.stat{margin-left:auto;font-size:13px;color:var(--faint)}
+
+/* ── 图 ── */
+figure.fig{margin:0 0 40px;padding:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--sub);margin-bottom:14px;
+  align-items:center}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:1px;margin-right:5px;vertical-align:0}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:0}
+.map{overflow:auto;max-height:72vh;padding:6px 4px 10px 0}
+.side{border-left:1px solid var(--line);padding:2px 0 10px 24px;max-height:72vh;overflow:auto}
+figcaption{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);
+  font-size:13px;line-height:1.75;color:var(--sub)}
+figcaption b{color:var(--ink2);font-weight:600}
+
+/* ── 节点 ── */
+.nd{position:relative;display:flex;align-items:center;padding:2px 0}
+.kids{position:relative;margin-left:26px;flex:0 0 auto}
+.nd::before{content:'';position:absolute;left:-26px;top:50%;width:26px;height:0;
+  border-top:1px solid var(--conn)}
+.nd::after{content:'';position:absolute;left:-26px;top:0;bottom:0;width:0;
+  border-left:1px solid var(--conn)}
+.kids>.nd:first-child::after{top:50%}
+.kids>.nd:last-child::after{bottom:50%}
+.kids>.nd:only-child::after{display:none}
+.root>.nd{align-items:flex-start}
+.root>.nd::before,.root>.nd::after{display:none}
+
+.lb{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:7px;padding:3px 8px 3px 4px;
+  cursor:pointer;font-size:14px;line-height:1.6;white-space:nowrap;border-bottom:2px solid transparent;
+  user-select:none}
+.lb::before{content:'';width:7px;height:7px;background:var(--c,#9aa1ab);border-radius:1px;
+  align-self:center;flex:0 0 auto}
+.lb:hover{background:var(--line2)}
+.lb.sel{background:var(--accent-soft);border-bottom-color:var(--accent)}
+.lb.hit{background:var(--accent-soft);box-shadow:inset 2px 0 0 var(--accent)}
+.lb .tg{width:0;height:0;flex:0 0 auto;align-self:center;
+  border-left:4px solid transparent;border-right:4px solid transparent;
+  border-top:5px solid var(--c,#9aa1ab);opacity:.75}
+.nd.closed>.lb .tg{border-top:4px solid transparent;border-bottom:4px solid transparent;
+  border-left:5px solid var(--c,#9aa1ab)}
+.nd>.lb.leaf .tg{display:none}
+.lb .tx{color:var(--ink)}
+.lb .ct{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.nd.closed>.kids{display:none}
+.lb.t-root{font-size:17px;font-weight:700;padding:0 2px 6px;border-bottom:2px solid var(--ink);
+  margin-bottom:6px}
+.lb.t-root::before{display:none}
+.lb.t-root .tg{display:none}
+.lb.t-root .ct{font-size:13px;font-weight:400}
+.lb.t-scene .tx,.lb.t-chain .tx,.lb.t-l1 .tx{font-size:15.5px;font-weight:600}
+.lb.t-scene,.lb.t-chain,.lb.t-l1{padding-top:5px;padding-bottom:5px}
+.lb.t-nl .tx,.lb.t-nlleaf .tx{color:var(--sub);font-style:italic}
+.lb.t-nl::before,.lb.t-nlleaf::before{background:none;border:1px solid var(--faint)}
+.lb.t-nlleaf{font-size:13px;cursor:default}
+
+/* ── 注释栏 ── */
+.side h3{font-size:17px;font-weight:600;margin:0 0 6px;line-height:1.5}
+.side .crumb{font-size:13px;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.side .crumb b{color:var(--ink2);font-weight:600}
+.side p{margin:10px 0;font-size:14.5px;line-height:1.85;color:var(--ink2)}
+.side h4{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.1em;
+  margin:18px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.side ul{margin:0;padding-left:20px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.side li{margin:4px 0}
+.side .kv{display:flex;justify-content:space-between;gap:14px;font-size:14px;padding:5px 0;
+  border-bottom:1px solid var(--line2)}
+.side .kv span:first-child{color:var(--sub)}
+.side .rel{padding:12px 0;border-bottom:1px solid var(--line2)}
+.side .rel:last-child{border-bottom:none}
+.side .rel .h{font-size:14.5px;font-weight:600;margin-bottom:4px}
+.side .rel .t{font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--accent);
+  border-radius:3px;padding:0 5px;line-height:1.6;margin-left:7px}
+.side .rel .s{font-size:13px;color:var(--sub);margin-top:6px}
+.side .empty{color:var(--faint);font-size:14px}
+.chip{display:inline-block;font-size:14px;margin:0 14px 6px 0;color:var(--accent);cursor:pointer;
+  border-bottom:1px solid transparent}
+.chip:hover{border-bottom-color:var(--accent)}
+
+/* ── 参考文献与方法 ── */
+.refs h2{font-size:20px;font-weight:700;margin:44px 0 14px;line-height:1.5}
+.refs .sub{font-size:14.5px;color:var(--sub);margin:0 0 14px}
+.refs ol{margin:14px 0;padding-left:24px;font-size:14px;line-height:1.9;color:var(--ink2)}
+.refs li{margin:7px 0}
+.refs li .wh{color:var(--faint)}
+.method{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:34px}
+.method h3{font-size:17px;font-weight:600;margin:0 0 10px}
+.method ul{margin:0;padding-left:20px}
+.method li{font-size:14px;line-height:1.9;color:var(--ink2);margin:7px 0}
+.method b{color:var(--ink);font-weight:600}
+
+/* ── 页脚（与站点一致） ── */
+.site-foot{border-top:1px solid var(--line);padding:28px 24px 48px;
+  font-size:13px;color:var(--faint);line-height:1.9}
+.site-foot-in{max-width:var(--maxw);margin:0 auto}
+
+@media (max-width:900px){
+  .site-head-in{padding:0 16px;gap:16px}
+  .site-name{font-size:16px}
+  .menu{gap:16px;font-size:14px}
+  .wrap{padding:32px 16px 56px}
+  .post-head h1{font-size:23px}
+  .howto{grid-template-columns:1fr;gap:18px}
+  .main{grid-template-columns:1fr}
+  .side{border-left:none;border-top:1px solid var(--line);padding:18px 0 0;margin-top:18px;max-height:none}
+  .map{max-height:64vh}
+  .method{grid-template-columns:1fr;gap:20px}
+}
+@media print{
+  .site-head,.controls{display:none}
+  .map,.side{max-height:none;overflow:visible}
+  .main{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head"><div class="site-head-in">
+  <a class="site-name" href="https://touzi.net487.com/">杨小乐投资笔记</a>
+  <nav class="menu">
+    <a href="https://touzi.net487.com/">首页</a>
+    <a href="https://touzi.net487.com/archive.html">归档</a>
+    <a class="on" href="https://touzi.net487.com/industry-map.html">行业图谱</a>
+    <a href="https://touzi.net487.com/about.html">关于</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+  <nav class="crumb" aria-label="面包屑"><a href="https://touzi.net487.com/">首页</a><span>/</span>行业结构图谱</nav>
+
+  <div class="post-head">
+    <h1>全行业脑图</h1>
+    <div class="post-meta">
+      <time datetime="2026-12-17">2026-12-17</time><span>行业分析</span>
+      <span>申万一级 31 / 二级 131 / 三级 336</span><span>13 个生活场景</span><span>5 条产业链</span>
+    </div>
+  </div>
+
+  <p class="lede">以「人如何生活」与「公司处在链上哪一环」两条线索，梳理 A 股 336 个申万三级行业的结构关系。
+  本页只呈现分类与位置，不含估值、盈利与成分股数据。</p>
+
+  <h2 class="sec-title">怎么读</h2>
+  <section class="howto">
+    <div><h4>结构</h4>
+      <p>自左向右逐层细化：生活场景 → 产业链位置 → 申万二级行业 → 申万三级行业。点击节点展开或收起，数字为该节点下辖的三级行业数。</p></div>
+    <div><h4>设色</h4>
+      <p>方块颜色表示分类维度，可切换：按生活场景、按产业链位置、按申万一级行业。颜色只用于区分归属，不表示优劣。</p></div>
+    <div><h4>关系层的性质</h4>
+      <p>行业分类来自申万体系；场景归类、环节划分与传导关系为<b>人工整理的公开资料</b>，逐条附来源，见文末参考文献。</p></div>
+  </section>
+
+  <h2 class="sec-title">图谱</h2>
+  <nav class="controls">
+    <div class="ctl" id="gView"><span>视角</span>
+      <button class="on" data-v="life">生活场景</button>
+      <button data-v="sw">申万行业树</button>
+      <button data-v="chain">产业链</button>
+    </div>
+    <div class="ctl" id="gColor"><span>设色</span>
+      <button class="on" data-c="scene">场景</button>
+      <button data-c="pos">上下游</button>
+      <button data-c="l1">申万一级</button>
+    </div>
+    <div class="ctl"><span>检索</span>
+      <input type="search" id="q" placeholder="行业 / 场景 / 产业链">
+    </div>
+    <div class="ctl">
+      <button id="bOpen">全部展开</button>
+      <button id="bClose">全部收起</button>
+    </div>
+    <span class="stat" id="stat"></span>
+  </nav>
+
+  <figure class="fig">
+    <div class="legend" id="legend"></div>
+    <div class="main">
+      <div class="map" id="map"></div>
+      <aside class="side" id="side"></aside>
+    </div>
+    <figcaption id="cap"></figcaption>
+  </figure>
+
+  <section class="refs">
+    <h2>参考文献与资料来源</h2>
+    <p class="sub">关系层所依据的公开资料，共 <span id="refsCnt">0</span> 条，按首次出现顺序排列。</p>
+    <ol id="refsList"></ol>
+
+    <div class="method">
+      <div>
+        <h3>方法与口径</h3>
+        <ul>
+          <li><b>分类体系</b>：申万行业分类，取自新浪财经申万行业节点，一级 31 / 二级 131 / 三级 336；归属按三级代码前 2 位匹配一级、前 4 位匹配二级。</li>
+          <li><b>场景归类</b>：由编制者按主营业务人工归入 13 个生活场景；同一二级行业下的三级行业归入同一场景与位置。</li>
+          <li><b>位置标注</b>：上游 / 中游 / 下游 / 服务四类，按其在产业链中的角色人工判定，不代表利润分配。</li>
+          <li><b>未上市环节</b>：真实存在但无上市标的的部分（如街边店、个体诊所）单列于各场景之下，不参与任何统计。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>已知局限</h3>
+        <ul>
+          <li>已整理的 5 条产业链覆盖 <span id="uniqCnt">0</span> 个行业，其余行业仅有位置标注，没有上下游传导关系。</li>
+          <li>场景与位置的归类属于人工判断，边界行业按主营业务归入单一类别。</li>
+          <li>环节划分与传导关系引自公开研报与行业报告，不同来源的口径并不一致，引用时请核对原文。</li>
+          <li>本页不含估值、盈利与成分股数据；需要这些数据请另行查阅带数据的版本。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="site-foot"><div class="site-foot-in">
+杨小乐投资笔记 · 行业结构图谱<br>
+分类来源：申万行业分类（新浪财经申万行业节点）。关系层为人工整理，逐条附来源。<br>
+本页为个人投资记录的一部分，基于公开资料整理，不构成投资建议。市场有风险，投资需谨慎。
+</div></footer>
+
+<script>
+const D = {"inds":[{"c":"sw3_480201","n":"国有大型银行Ⅲ","l1":"银行","l2":"国有大型银行Ⅱ","sc":"money","p":"svc"},{"c":"sw3_270104","n":"数字芯片设计","l1":"电子","l2":"半导体","sc":"compute","p":"up"},{"c":"sw3_750301","n":"炼油化工","l1":"石油石化","l2":"炼化及贸易","sc":"power","p":"mid"},{"c":"sw3_490101","n":"证券Ⅲ","l1":"非银金融","l2":"证券Ⅱ","sc":"money","p":"svc"},{"c":"sw3_480301","n":"股份制银行Ⅲ","l1":"银行","l2":"股份制银行Ⅱ","sc":"money","p":"svc"},{"c":"sw3_730102","n":"电信运营商","l1":"通信","l2":"通信服务","sc":"compute","p":"svc"},{"c":"sw3_340501","n":"白酒Ⅲ","l1":"食品饮料","l2":"白酒Ⅱ","sc":"eat","p":"mid"},{"c":"sw3_490201","n":"保险Ⅲ","l1":"非银金融","l2":"保险Ⅱ","sc":"money","p":"svc"},{"c":"sw3_270504","n":"消费电子零部件及组装","l1":"电子","l2":"消费电子","sc":"compute","p":"down"},{"c":"sw3_740101","n":"动力煤","l1":"煤炭","l2":"煤炭开采","sc":"power","p":"up"},{"c":"sw3_370102","n":"化学制剂","l1":"医药生物","l2":"化学制药","sc":"heal","p":"mid"},{"c":"sw3_270108","n":"半导体设备","l1":"电子","l2":"半导体","sc":"compute","p":"up"},{"c":"sw3_730204","n":"通信网络设备及器件","l1":"通信","l2":"通信设备","sc":"compute","p":"mid"},{"c":"sw3_270202","n":"印制电路板","l1":"电子","l2":"元件","sc":"compute","p":"up"},{"c":"sw3_270106","n":"集成电路制造","l1":"电子","l2":"半导体","sc":"compute","p":"up"},{"c":"sw3_750101","n":"油气开采Ⅲ","l1":"石油石化","l2":"油气开采Ⅱ","sc":"power","p":"up"},{"c":"sw3_630701","n":"锂电池","l1":"电力设备","l2":"电池","sc":"power","p":"mid"},{"c":"sw3_480401","n":"城商行Ⅲ","l1":"银行","l2":"城商行Ⅱ","sc":"money","p":"svc"},{"c":"sw3_240302","n":"铜","l1":"有色金属","l2":"工业金属","sc":"make","p":"up"},{"c":"sw3_410102","n":"水力发电","l1":"公用事业","l2":"电力","sc":"power","p":"mid"},{"c":"sw3_710301","n":"IT服务Ⅲ","l1":"计算机","l2":"IT服务Ⅱ","sc":"compute","p":"svc"},{"c":"sw3_280203","n":"底盘与发动机系统","l1":"汽车","l2":"汽车零部件","sc":"move","p":"up"},{"c":"sw3_710401","n":"垂直应用软件","l1":"计算机","l2":"软件开发","sc":"compute","p":"mid"},{"c":"sw3_330102","n":"空调","l1":"家用电器","l2":"白色家电","sc":"live","p":"down"},{"c":"sw3_650201","n":"航空装备Ⅲ","l1":"国防军工","l2":"航空装备Ⅱ","sc":"make","p":"mid"},{"c":"sw3_410101","n":"火力发电","l1":"公用事业","l2":"电力","sc":"power","p":"mid"},{"c":"sw3_370603","n":"医疗研发外包","l1":"医药生物","l2":"医疗服务","sc":"heal","p":"svc"},{"c":"sw3_280501","n":"电动乘用车","l1":"汽车","l2":"乘用车","sc":"move","p":"mid"},{"c":"sw3_370201","n":"中药Ⅲ","l1":"医药生物","l2":"中药Ⅱ","sc":"heal","p":"mid"},{"c":"sw3_270103","n":"半导体材料","l1":"电子","l2":"半导体","sc":"compute","p":"up"},{"c":"sw3_421101","n":"航运","l1":"交通运输","l2":"航运港口","sc":"move","p":"svc"},{"c":"sw3_620306","n":"基建市政工程","l1":"建筑装饰","l2":"基础建设","sc":"live","p":"mid"},{"c":"sw3_240301","n":"铝","l1":"有色金属","l2":"工业金属","sc":"make","p":"up"},{"c":"sw3_270301","n":"面板","l1":"电子","l2":"光学光电子","sc":"compute","p":"mid"},{"c":"sw3_650501","n":"军工电子Ⅲ","l1":"国防军工","l2":"军工电子Ⅱ","sc":"make","p":"mid"},{"c":"sw3_710103","n":"其他计算机设备","l1":"计算机","l2":"计算机设备","sc":"compute","p":"mid"},{"c":"sw3_410107","n":"风力发电","l1":"公用事业","l2":"电力","sc":"power","p":"mid"},{"c":"sw3_640209","n":"其他专用设备","l1":"机械设备","l2":"专用设备","sc":"make","p":"mid"},{"c":"sw3_640108","n":"金属制品","l1":"机械设备","l2":"通用设备","sc":"make","p":"mid"},{"c":"sw3_630702","n":"电池化学品","l1":"电力设备","l2":"电池","sc":"power","p":"mid"},{"c":"sw3_270107","n":"集成电路封测","l1":"电子","l2":"半导体","sc":"compute","p":"up"},{"c":"sw3_370502","n":"医疗设备","l1":"医药生物","l2":"医疗器械","sc":"heal","p":"mid"},{"c":"sw3_270601","n":"电子化学品Ⅲ","l1":"电子","l2":"电子化学品Ⅱ","sc":"compute","p":"up"},{"c":"sw3_421102","n":"港口","l1":"交通运输","l2":"航运港口","sc":"move","p":"svc"},{"c":"sw3_650401","n":"航海装备Ⅲ","l1":"国防军工","l2":"航海装备Ⅱ","sc":"make","p":"mid"},{"c":"sw3_410108","n":"核力发电","l1":"公用事业","l2":"电力","sc":"power","p":"mid"},{"c":"sw3_640701","n":"机器人","l1":"机械设备","l2":"自动化设备","sc":"make","p":"mid"},{"c":"sw3_640107","n":"仪器仪表","l1":"机械设备","l2":"通用设备","sc":"make","p":"mid"},{"c":"sw3_710402","n":"横向通用软件","l1":"计算机","l2":"软件开发","sc":"compute","p":"mid"},{"c":"sw3_270105","n":"模拟芯片设计","l1":"电子","l2":"半导体","sc":"compute","p":"up"},{"c":"sw3_730205","n":"通信线缆及配套","l1":"通信","l2":"通信设备","sc":"compute","p":"mid"},{"c":"sw3_640601","n":"工程机械整机","l1":"机械设备","l2":"工程机械","sc":"make","p":"mid"},{"c":"sw3_430101","n":"住宅开发","l1":"房地产","l2":"房地产开发","sc":"live","p":"mid"},{"c":"sw3_710102","n":"安防设备","l1":"计算机","l2":"计算机设备","sc":"compute","p":"mid"},{"c":"sw3_640203","n":"能源及重型设备","l1":"机械设备","l2":"专用设备","sc":"make","p":"mid"},{"c":"sw3_240401","n":"黄金","l1":"有色金属","l2":"贵金属","sc":"make","p":"up"},{"c":"sw3_280202","n":"车身附件及饰件","l1":"汽车","l2":"汽车零部件","sc":"move","p":"up"},{"c":"sw3_110702","n":"生猪养殖","l1":"农林牧渔","l2":"养殖业","sc":"eat","p":"up"},{"c":"sw3_640501","n":"轨交设备Ⅲ","l1":"机械设备","l2":"轨交设备Ⅱ","sc":"move","p":"up"},{"c":"sw3_630801","n":"输变电设备","l1":"电力设备","l2":"电网设备","sc":"power","p":"mid"},{"c":"sw3_630803","n":"电网自动化设备","l1":"电力设备","l2":"电网设备","sc":"power","p":"mid"},{"c":"sw3_421001","n":"航空运输","l1":"交通运输","l2":"航空机场","sc":"move","p":"svc"},{"c":"sw3_370304","n":"其他生物制品","l1":"医药生物","l2":"生物制品","sc":"heal","p":"mid"},{"c":"sw3_370503","n":"医疗耗材","l1":"医药生物","l2":"医疗器械","sc":"heal","p":"mid"},{"c":"sw3_640702","n":"工控设备","l1":"机械设备","l2":"自动化设备","sc":"make","p":"mid"},{"c":"sw3_270102","n":"分立器件","l1":"电子","l2":"半导体","sc":"compute","p":"up"},{"c":"sw3_420903","n":"铁路运输","l1":"交通运输","l2":"铁路公路","sc":"move","p":"svc"},{"c":"sw3_230402","n":"板材","l1":"钢铁","l2":"普钢","sc":"make","p":"mid"},{"c":"sw3_720401","n":"游戏Ⅲ","l1":"传媒","l2":"游戏Ⅱ","sc":"play","p":"mid"},{"c":"sw3_420901","n":"高速公路","l1":"交通运输","l2":"铁路公路","sc":"move","p":"svc"},{"c":"sw3_220309","n":"其他化学制品","l1":"基础化工","l2":"化学制品","sc":"make","p":"up"},{"c":"sw3_730206","n":"通信终端及配件","l1":"通信","l2":"通信设备","sc":"compute","p":"mid"},{"c":"sw3_610202","n":"玻纤制造","l1":"建筑材料","l2":"玻璃玻纤","sc":"live","p":"up"},{"c":"sw3_340901","n":"调味发酵品Ⅲ","l1":"食品饮料","l2":"调味发酵品Ⅱ","sc":"eat","p":"mid"},{"c":"sw3_280206","n":"汽车电子电气系统","l1":"汽车","l2":"汽车零部件","sc":"move","p":"up"},{"c":"sw3_270203","n":"被动元件","l1":"电子","l2":"元件","sc":"compute","p":"up"},{"c":"sw3_280502","n":"综合乘用车","l1":"汽车","l2":"乘用车","sc":"move","p":"mid"},{"c":"sw3_240501","n":"稀土","l1":"有色金属","l2":"小金属","sc":"make","p":"up"},{"c":"sw3_330601","n":"家电零部件Ⅲ","l1":"家用电器","l2":"家电零部件Ⅱ","sc":"live","p":"up"},{"c":"sw3_270401","n":"其他电子Ⅲ","l1":"电子","l2":"其他电子Ⅱ","sc":"compute","p":"mid"},{"c":"sw3_630306","n":"其他电源设备Ⅲ","l1":"电力设备","l2":"其他电源设备Ⅱ","sc":"power","p":"mid"},{"c":"sw3_640106","n":"其他通用设备","l1":"机械设备","l2":"通用设备","sc":"make","p":"mid"},{"c":"sw3_270303","n":"光学元件","l1":"电子","l2":"光学光电子","sc":"compute","p":"mid"},{"c":"sw3_340702","n":"乳品","l1":"食品饮料","l2":"饮料乳品","sc":"eat","p":"mid"},{"c":"sw3_370101","n":"原料药","l1":"医药生物","l2":"化学制药","sc":"heal","p":"mid"},{"c":"sw3_630502","n":"光伏电池组件","l1":"电力设备","l2":"光伏设备","sc":"power","p":"mid"},{"c":"sw3_280205","n":"其他汽车零部件","l1":"汽车","l2":"汽车零部件","sc":"move","p":"up"},{"c":"sw3_630503","n":"逆变器","l1":"电力设备","l2":"光伏设备","sc":"power","p":"mid"},{"c":"sw3_630805","n":"线缆部件及其他","l1":"电力设备","l2":"电网设备","sc":"power","p":"mid"},{"c":"sw3_640704","n":"其他自动化设备","l1":"机械设备","l2":"自动化设备","sc":"make","p":"mid"},{"c":"sw3_270503","n":"品牌消费电子","l1":"电子","l2":"消费电子","sc":"compute","p":"down"},{"c":"sw3_480501","n":"农商行Ⅲ","l1":"银行","l2":"农商行Ⅱ","sc":"money","p":"svc"},{"c":"sw3_650101","n":"航天装备Ⅲ","l1":"国防军工","l2":"航天装备Ⅱ","sc":"make","p":"mid"},{"c":"sw3_420804","n":"快递","l1":"交通运输","l2":"物流","sc":"move","p":"svc"},{"c":"sw3_760103","n":"固废治理","l1":"环保","l2":"环境治理","sc":"power","p":"svc"},{"c":"sw3_220804","n":"钾肥","l1":"基础化工","l2":"农化制品","sc":"make","p":"up"},{"c":"sw3_370504","n":"体外诊断","l1":"医药生物","l2":"医疗器械","sc":"heal","p":"mid"},{"c":"sw3_240504","n":"其他小金属","l1":"有色金属","l2":"小金属","sc":"make","p":"up"},{"c":"sw3_630101","n":"电机Ⅲ","l1":"电力设备","l2":"电机Ⅱ","sc":"power","p":"mid"},{"c":"sw3_620101","n":"房屋建设Ⅲ","l1":"建筑装饰","l2":"房屋建设Ⅱ","sc":"live","p":"mid"},{"c":"sw3_760102","n":"水务及水治理","l1":"环保","l2":"环境治理","sc":"power","p":"svc"},{"c":"sw3_410301","n":"燃气Ⅲ","l1":"公用事业","l2":"燃气Ⅱ","sc":"power","p":"svc"},{"c":"sw3_330106","n":"冰洗","l1":"家用电器","l2":"白色家电","sc":"live","p":"down"},{"c":"sw3_220313","n":"聚氨酯","l1":"基础化工","l2":"化学制品","sc":"make","p":"up"},{"c":"sw3_640703","n":"激光设备","l1":"机械设备","l2":"自动化设备","sc":"make","p":"mid"},{"c":"sw3_610101","n":"水泥制造","l1":"建筑材料","l2":"水泥","sc":"live","p":"up"},{"c":"sw3_350209","n":"非运动服装","l1":"纺织服饰","l2":"服装家纺","sc":"wear","p":"mid"},{"c":"sw3_220315","n":"食品及饲料添加剂","l1":"基础化工","l2":"化学制品","sc":"make","p":"up"},{"c":"sw3_220205","n":"煤化工","l1":"基础化工","l2":"化学原料","sc":"make","p":"up"},{"c":"sw3_370402","n":"医药流通","l1":"医药生物","l2":"医药商业","sc":"heal","p":"down"},{"c":"sw3_740102","n":"焦煤","l1":"煤炭","l2":"煤炭开采","sc":"power","p":"up"},{"c":"sw3_410110","n":"电能综合服务","l1":"公用事业","l2":"电力","sc":"power","p":"mid"},{"c":"sw3_280204","n":"轮胎轮毂","l1":"汽车","l2":"汽车零部件","sc":"move","p":"up"},{"c":"sw3_220311","n":"氟化工","l1":"基础化工","l2":"化学制品","sc":"make","p":"up"},{"c":"sw3_640602","n":"工程机械器件","l1":"机械设备","l2":"工程机械","sc":"make","p":"mid"},{"c":"sw3_240303","n":"铅锌","l1":"有色金属","l2":"工业金属","sc":"make","p":"up"},{"c":"sw3_490302","n":"金融控股","l1":"非银金融","l2":"多元金融","sc":"money","p":"svc"},{"c":"sw3_270302","n":"LED","l1":"电子","l2":"光学光电子","sc":"compute","p":"mid"},{"c":"sw3_220505","n":"膜材料","l1":"基础化工","l2":"塑料","sc":"use","p":"up"},{"c":"sw3_730104","n":"通信应用增值服务","l1":"通信","l2":"通信服务","sc":"compute","p":"svc"},{"c":"sw3_240603","n":"锂","l1":"有色金属","l2":"能源金属","sc":"make","p":"up"},{"c":"sw3_630602","n":"风电零部件","l1":"电力设备","l2":"风电设备","sc":"power","p":"mid"},{"c":"sw3_430102","n":"商业地产","l1":"房地产","l2":"房地产开发","sc":"live","p":"mid"},{"c":"sw3_630505","n":"光伏加工设备","l1":"电力设备","l2":"光伏设备","sc":"power","p":"mid"},{"c":"sw3_370604","n":"医院","l1":"医药生物","l2":"医疗服务","sc":"heal","p":"svc"},{"c":"sw3_360311","n":"其他家居用品","l1":"轻工制造","l2":"家居用品","sc":"live","p":"down"},{"c":"sw3_620601","n":"工程咨询服务Ⅲ","l1":"建筑装饰","l2":"工程咨询服务Ⅱ","sc":"live","p":"svc"},{"c":"sw3_230501","n":"特钢Ⅲ","l1":"钢铁","l2":"特钢Ⅱ","sc":"make","p":"mid"},{"c":"sw3_720501","n":"营销代理","l1":"传媒","l2":"广告营销","sc":"play","p":"svc"},{"c":"sw3_420805","n":"跨境物流","l1":"交通运输","l2":"物流","sc":"move","p":"svc"},{"c":"sw3_220803","n":"农药","l1":"基础化工","l2":"农化制品","sc":"make","p":"up"},{"c":"sw3_450304","n":"商业物业经营","l1":"商贸零售","l2":"一般零售","sc":"eat","p":"down"},{"c":"sw3_220504","n":"合成树脂","l1":"基础化工","l2":"塑料","sc":"use","p":"up"},{"c":"sw3_630301","n":"综合电力设备商","l1":"电力设备","l2":"其他电源设备Ⅱ","sc":"power","p":"mid"},{"c":"sw3_630802","n":"配电设备","l1":"电力设备","l2":"电网设备","sc":"power","p":"mid"},{"c":"sw3_630703","n":"锂电专用设备","l1":"电力设备","l2":"电池","sc":"power","p":"mid"},{"c":"sw3_620404","n":"其他专业工程","l1":"建筑装饰","l2":"专业工程","sc":"live","p":"mid"},{"c":"sw3_240502","n":"钨","l1":"有色金属","l2":"小金属","sc":"make","p":"up"},{"c":"sw3_220802","n":"磷肥及磷化工","l1":"基础化工","l2":"农化制品","sc":"make","p":"up"},{"c":"sw3_340701","n":"软饮料","l1":"食品饮料","l2":"饮料乳品","sc":"eat","p":"mid"},{"c":"sw3_340601","n":"啤酒","l1":"食品饮料","l2":"非白酒","sc":"eat","p":"mid"},{"c":"sw3_240202","n":"磁性材料","l1":"有色金属","l2":"金属新材料","sc":"make","p":"mid"},{"c":"sw3_110502","n":"粮油加工","l1":"农林牧渔","l2":"农产品加工","sc":"eat","p":"mid"},{"c":"sw3_750201","n":"油田服务","l1":"石油石化","l2":"油服工程","sc":"power","p":"svc"},{"c":"sw3_280402","n":"摩托车","l1":"汽车","l2":"摩托车及其他","sc":"move","p":"mid"},{"c":"sw3_280601","n":"商用载货车","l1":"汽车","l2":"商用车","sc":"move","p":"mid"},{"c":"sw3_220204","n":"其他化学原料","l1":"基础化工","l2":"化学原料","sc":"make","p":"up"},{"c":"sw3_510101","n":"综合Ⅲ","l1":"综合","l2":"综合Ⅱ","sc":"other","p":"svc"},{"c":"sw3_630501","n":"硅料硅片","l1":"电力设备","l2":"光伏设备","sc":"power","p":"mid"},{"c":"sw3_720601","n":"影视动漫制作","l1":"传媒","l2":"影视院线","sc":"play","p":"mid"},{"c":"sw3_220503","n":"改性塑料","l1":"基础化工","l2":"塑料","sc":"use","p":"up"},{"c":"sw3_640105","n":"制冷空调设备","l1":"机械设备","l2":"通用设备","sc":"make","p":"mid"},{"c":"sw3_630504","n":"光伏辅材","l1":"电力设备","l2":"光伏设备","sc":"power","p":"mid"},{"c":"sw3_240201","n":"其他金属新材料","l1":"有色金属","l2":"金属新材料","sc":"make","p":"mid"},{"c":"sw3_720901","n":"教育出版","l1":"传媒","l2":"出版","sc":"play","p":"mid"},{"c":"sw3_720902","n":"大众出版","l1":"传媒","l2":"出版","sc":"play","p":"mid"},{"c":"sw3_220202","n":"氯碱","l1":"基础化工","l2":"化学原料","sc":"make","p":"up"},{"c":"sw3_330302","n":"清洁小家电","l1":"家用电器","l2":"小家电","sc":"live","p":"down"},{"c":"sw3_640101","n":"机床工具","l1":"机械设备","l2":"通用设备","sc":"make","p":"mid"},{"c":"sw3_721001","n":"电视广播Ⅲ","l1":"传媒","l2":"电视广播Ⅱ","sc":"play","p":"mid"},{"c":"sw3_460802","n":"检测服务","l1":"社会服务","l2":"专业服务","sc":"learn","p":"svc"},{"c":"sw3_760201","n":"环保设备Ⅲ","l1":"环保","l2":"环保设备Ⅱ","sc":"power","p":"svc"},{"c":"sw3_450701","n":"旅游零售Ⅲ","l1":"商贸零售","l2":"旅游零售Ⅱ","sc":"eat","p":"down"},{"c":"sw3_340401","n":"肉制品","l1":"食品饮料","l2":"食品加工","sc":"eat","p":"mid"},{"c":"sw3_430103","n":"产业地产","l1":"房地产","l2":"房地产开发","sc":"live","p":"mid"},{"c":"sw3_650301","n":"地面兵装Ⅲ","l1":"国防军工","l2":"地面兵装Ⅱ","sc":"make","p":"mid"},{"c":"sw3_370303","n":"疫苗","l1":"医药生物","l2":"生物制品","sc":"heal","p":"mid"},{"c":"sw3_450301","n":"百货","l1":"商贸零售","l2":"一般零售","sc":"eat","p":"down"},{"c":"sw3_220307","n":"民爆制品","l1":"基础化工","l2":"化学制品","sc":"make","p":"up"},{"c":"sw3_450201","n":"贸易Ⅲ","l1":"商贸零售","l2":"贸易Ⅱ","sc":"other","p":"svc"},{"c":"sw3_630601","n":"风电整机","l1":"电力设备","l2":"风电设备","sc":"power","p":"mid"},{"c":"sw3_360205","n":"纸包装","l1":"轻工制造","l2":"包装印刷","sc":"use","p":"mid"},{"c":"sw3_360307","n":"成品家居","l1":"轻工制造","l2":"家居用品","sc":"live","p":"down"},{"c":"sw3_370302","n":"血液制品","l1":"医药生物","l2":"生物制品","sc":"heal","p":"mid"},{"c":"sw3_610303","n":"其他建材","l1":"建筑材料","l2":"装修建材","sc":"live","p":"up"},{"c":"sw3_240505","n":"钼","l1":"有色金属","l2":"小金属","sc":"make","p":"up"},{"c":"sw3_410106","n":"光伏发电","l1":"公用事业","l2":"电力","sc":"power","p":"mid"},{"c":"sw3_410104","n":"热力服务","l1":"公用事业","l2":"电力","sc":"power","p":"mid"},{"c":"sw3_420802","n":"原材料供应链服务","l1":"交通运输","l2":"物流","sc":"move","p":"svc"},{"c":"sw3_421002","n":"机场","l1":"交通运输","l2":"航空机场","sc":"move","p":"svc"},{"c":"sw3_330301","n":"厨房小家电","l1":"家用电器","l2":"小家电","sc":"live","p":"down"},{"c":"sw3_220501","n":"其他塑料制品","l1":"基础化工","l2":"塑料","sc":"use","p":"up"},{"c":"sw3_330201","n":"彩电","l1":"家用电器","l2":"黑色家电","sc":"live","p":"down"},{"c":"sw3_350301","n":"钟表珠宝","l1":"纺织服饰","l2":"饰品","sc":"wear","p":"down"},{"c":"sw3_640103","n":"磨具磨料","l1":"机械设备","l2":"通用设备","sc":"make","p":"mid"},{"c":"sw3_370403","n":"线下药店","l1":"医药生物","l2":"医药商业","sc":"heal","p":"down"},{"c":"sw3_750303","n":"其他石化","l1":"石油石化","l2":"炼化及贸易","sc":"power","p":"mid"},{"c":"sw3_620201","n":"装修装饰Ⅲ","l1":"建筑装饰","l2":"装修装饰Ⅱ","sc":"live","p":"mid"},{"c":"sw3_450302","n":"超市","l1":"商贸零售","l2":"一般零售","sc":"eat","p":"down"},{"c":"sw3_110403","n":"水产饲料","l1":"农林牧渔","l2":"饲料","sc":"eat","p":"up"},{"c":"sw3_220901","n":"非金属材料Ⅲ","l1":"基础化工","l2":"非金属材料Ⅱ","sc":"make","p":"up"},{"c":"sw3_110402","n":"畜禽饲料","l1":"农林牧渔","l2":"饲料","sc":"eat","p":"up"},{"c":"sw3_720502","n":"广告媒体","l1":"传媒","l2":"广告营销","sc":"play","p":"svc"},{"c":"sw3_220308","n":"纺织化学制品","l1":"基础化工","l2":"化学制品","sc":"make","p":"up"},{"c":"sw3_220316","n":"有机硅","l1":"基础化工","l2":"化学制品","sc":"make","p":"up"},{"c":"sw3_280602","n":"商用载客车","l1":"汽车","l2":"商用车","sc":"move","p":"mid"},{"c":"sw3_490305","n":"租赁","l1":"非银金融","l2":"多元金融","sc":"money","p":"svc"},{"c":"sw3_240601","n":"钴","l1":"有色金属","l2":"能源金属","sc":"make","p":"up"},{"c":"sw3_360102","n":"大宗用纸","l1":"轻工制造","l2":"造纸","sc":"use","p":"up"},{"c":"sw3_770202","n":"品牌化妆品","l1":"美容护理","l2":"化妆品","sc":"use","p":"down"},{"c":"sw3_230302","n":"冶钢辅料","l1":"钢铁","l2":"冶钢原料","sc":"live","p":"up"},{"c":"sw3_110504","n":"其他农产品加工","l1":"农林牧渔","l2":"农产品加工","sc":"eat","p":"mid"},{"c":"sw3_330501","n":"照明设备Ⅲ","l1":"家用电器","l2":"照明设备Ⅱ","sc":"live","p":"down"},{"c":"sw3_220801","n":"氮肥","l1":"基础化工","l2":"农化制品","sc":"make","p":"up"},{"c":"sw3_220203","n":"无机盐","l1":"基础化工","l2":"化学原料","sc":"make","p":"up"},{"c":"sw3_220805","n":"复合肥","l1":"基础化工","l2":"农化制品","sc":"make","p":"up"},{"c":"sw3_230301","n":"铁矿石","l1":"钢铁","l2":"冶钢原料","sc":"live","p":"up"},{"c":"sw3_730103","n":"通信工程及服务","l1":"通信","l2":"通信服务","sc":"compute","p":"svc"},{"c":"sw3_630804","n":"电工仪器仪表","l1":"电力设备","l2":"电网设备","sc":"power","p":"mid"},{"c":"sw3_280401","n":"其他运输设备","l1":"汽车","l2":"摩托车及其他","sc":"move","p":"mid"},{"c":"sw3_750302","n":"油品石化贸易","l1":"石油石化","l2":"炼化及贸易","sc":"power","p":"mid"},{"c":"sw3_640204","n":"楼宇设备","l1":"机械设备","l2":"专用设备","sc":"make","p":"mid"},{"c":"sw3_220404","n":"其他化学纤维","l1":"基础化工","l2":"化学纤维","sc":"make","p":"up"},{"c":"sw3_640206","n":"纺织服装设备","l1":"机械设备","l2":"专用设备","sc":"make","p":"mid"},{"c":"sw3_750202","n":"油气及炼化工程","l1":"石油石化","l2":"油服工程","sc":"power","p":"svc"},{"c":"sw3_730207","n":"其他通信设备","l1":"通信","l2":"通信设备","sc":"compute","p":"mid"},{"c":"sw3_110703","n":"肉鸡养殖","l1":"农林牧渔","l2":"养殖业","sc":"eat","p":"up"},{"c":"sw3_360306","n":"瓷砖地板","l1":"轻工制造","l2":"家居用品","sc":"live","p":"down"},{"c":"sw3_620402","n":"化学工程","l1":"建筑装饰","l2":"专业工程","sc":"live","p":"mid"},{"c":"sw3_220401","n":"涤纶","l1":"基础化工","l2":"化学纤维","sc":"make","p":"up"},{"c":"sw3_340406","n":"预加工食品","l1":"食品饮料","l2":"食品加工","sc":"eat","p":"mid"},{"c":"sw3_220305","n":"涂料油墨","l1":"基础化工","l2":"化学制品","sc":"make","p":"up"},{"c":"sw3_240602","n":"镍","l1":"有色金属","l2":"能源金属","sc":"make","p":"up"},{"c":"sw3_340602","n":"其他酒类","l1":"食品饮料","l2":"非白酒","sc":"eat","p":"mid"},{"c":"sw3_630705","n":"蓄电池及其他电池","l1":"电力设备","l2":"电池","sc":"power","p":"mid"},{"c":"sw3_450303","n":"多业态零售","l1":"商贸零售","l2":"一般零售","sc":"eat","p":"down"},{"c":"sw3_490304","n":"信托","l1":"非银金融","l2":"多元金融","sc":"money","p":"svc"},{"c":"sw3_360103","n":"特种纸","l1":"轻工制造","l2":"造纸","sc":"use","p":"up"},{"c":"sw3_461003","n":"自然景区","l1":"社会服务","l2":"旅游及景区","sc":"play","p":"svc"},{"c":"sw3_220206","n":"钛白粉","l1":"基础化工","l2":"化学原料","sc":"make","p":"up"},{"c":"sw3_340801","n":"零食","l1":"食品饮料","l2":"休闲食品","sc":"eat","p":"mid"},{"c":"sw3_350106","n":"其他纺织","l1":"纺织服饰","l2":"纺织制造","sc":"wear","p":"up"},{"c":"sw3_360308","n":"定制家居","l1":"轻工制造","l2":"家居用品","sc":"live","p":"down"},{"c":"sw3_461102","n":"培训教育","l1":"社会服务","l2":"教育","sc":"learn","p":"svc"},{"c":"sw3_770301","n":"医美耗材","l1":"美容护理","l2":"医疗美容","sc":"heal","p":"svc"},{"c":"sw3_110801","n":"动物保健Ⅲ","l1":"农林牧渔","l2":"动物保健Ⅱ","sc":"eat","p":"up"},{"c":"sw3_620401","n":"钢结构","l1":"建筑装饰","l2":"专业工程","sc":"live","p":"mid"},{"c":"sw3_770101","n":"生活用纸","l1":"美容护理","l2":"个护用品","sc":"use","p":"down"},{"c":"sw3_110101","n":"种子","l1":"农林牧渔","l2":"种植业","sc":"eat","p":"up"},{"c":"sw3_760104","n":"综合环境治理","l1":"环保","l2":"环境治理","sc":"power","p":"svc"},{"c":"sw3_340407","n":"保健品","l1":"食品饮料","l2":"食品加工","sc":"eat","p":"mid"},{"c":"sw3_460901","n":"酒店","l1":"社会服务","l2":"酒店餐饮","sc":"play","p":"svc"},{"c":"sw3_450602","n":"跨境电商","l1":"商贸零售","l2":"互联网电商","sc":"eat","p":"down"},{"c":"sw3_720704","n":"门户网站","l1":"传媒","l2":"数字媒体","sc":"play","p":"mid"},{"c":"sw3_350107","n":"纺织鞋类制造","l1":"纺织服饰","l2":"纺织制造","sc":"wear","p":"up"},{"c":"sw3_360502","n":"娱乐用品","l1":"轻工制造","l2":"文娱用品","sc":"use","p":"down"},{"c":"sw3_220405","n":"氨纶","l1":"基础化工","l2":"化学纤维","sc":"make","p":"up"},{"c":"sw3_620403","n":"国际工程","l1":"建筑装饰","l2":"专业工程","sc":"live","p":"mid"},{"c":"sw3_370602","n":"诊断服务","l1":"医药生物","l2":"医疗服务","sc":"heal","p":"svc"},{"c":"sw3_110501","n":"果蔬加工","l1":"农林牧渔","l2":"农产品加工","sc":"eat","p":"mid"},{"c":"sw3_720701","n":"视频媒体","l1":"传媒","l2":"数字媒体","sc":"play","p":"mid"},{"c":"sw3_490303","n":"期货","l1":"非银金融","l2":"多元金融","sc":"money","p":"svc"},{"c":"sw3_640208","n":"印刷包装机械","l1":"机械设备","l2":"专用设备","sc":"make","p":"mid"},{"c":"sw3_220201","n":"纯碱","l1":"基础化工","l2":"化学原料","sc":"make","p":"up"},{"c":"sw3_360203","n":"金属包装","l1":"轻工制造","l2":"包装印刷","sc":"use","p":"mid"},{"c":"sw3_110103","n":"其他种植业","l1":"农林牧渔","l2":"种植业","sc":"eat","p":"up"},{"c":"sw3_220602","n":"其他橡胶制品","l1":"基础化工","l2":"橡胶","sc":"use","p":"up"},{"c":"sw3_740201","n":"焦炭Ⅲ","l1":"煤炭","l2":"焦炭Ⅱ","sc":"power","p":"up"},{"c":"sw3_360501","n":"文化用品","l1":"轻工制造","l2":"文娱用品","sc":"use","p":"down"},{"c":"sw3_610201","n":"玻璃制造","l1":"建筑材料","l2":"玻璃玻纤","sc":"live","p":"up"},{"c":"sw3_350102","n":"棉纺","l1":"纺织服饰","l2":"纺织制造","sc":"wear","p":"up"},{"c":"sw3_350205","n":"鞋帽及其他","l1":"纺织服饰","l2":"服装家纺","sc":"wear","p":"mid"},{"c":"sw3_720602","n":"院线","l1":"传媒","l2":"影视院线","sc":"play","p":"mid"},{"c":"sw3_450401","n":"专业连锁Ⅲ","l1":"商贸零售","l2":"专业连锁Ⅱ","sc":"eat","p":"down"},{"c":"sw3_640207","n":"农用机械","l1":"机械设备","l2":"专用设备","sc":"make","p":"mid"},{"c":"sw3_340802","n":"烘焙食品","l1":"食品饮料","l2":"休闲食品","sc":"eat","p":"mid"},{"c":"sw3_330202","n":"其他黑色家电","l1":"家用电器","l2":"黑色家电","sc":"live","p":"down"},{"c":"sw3_360204","n":"塑料包装","l1":"轻工制造","l2":"包装印刷","sc":"use","p":"mid"},{"c":"sw3_220604","n":"橡胶助剂","l1":"基础化工","l2":"橡胶","sc":"use","p":"up"},{"c":"sw3_620307","n":"园林工程","l1":"建筑装饰","l2":"基础建设","sc":"live","p":"mid"},{"c":"sw3_280303","n":"汽车综合服务","l1":"汽车","l2":"汽车服务","sc":"move","p":"svc"},{"c":"sw3_450603","n":"电商服务","l1":"商贸零售","l2":"互联网电商","sc":"eat","p":"down"},{"c":"sw3_110102","n":"粮食种植","l1":"农林牧渔","l2":"种植业","sc":"eat","p":"up"},{"c":"sw3_610304","n":"防水材料","l1":"建筑材料","l2":"装修建材","sc":"live","p":"up"},{"c":"sw3_220317","n":"胶黏剂及胶带","l1":"基础化工","l2":"化学制品","sc":"make","p":"up"},{"c":"sw3_420806","n":"仓储物流","l1":"交通运输","l2":"物流","sc":"move","p":"svc"},{"c":"sw3_610302","n":"管材","l1":"建筑材料","l2":"装修建材","sc":"live","p":"up"},{"c":"sw3_350206","n":"家纺","l1":"纺织服饰","l2":"服装家纺","sc":"wear","p":"mid"},{"c":"sw3_360309","n":"卫浴制品","l1":"轻工制造","l2":"家居用品","sc":"live","p":"down"},{"c":"sw3_330401","n":"厨房电器","l1":"家用电器","l2":"厨卫电器","sc":"live","p":"down"},{"c":"sw3_461004","n":"旅游综合","l1":"社会服务","l2":"旅游及景区","sc":"play","p":"svc"},{"c":"sw3_430301","n":"物业管理","l1":"房地产","l2":"房地产服务","sc":"live","p":"svc"},{"c":"sw3_461002","n":"人工景区","l1":"社会服务","l2":"旅游及景区","sc":"play","p":"svc"},{"c":"sw3_610301","n":"耐火材料","l1":"建筑材料","l2":"装修建材","sc":"live","p":"up"},{"c":"sw3_110404","n":"宠物食品","l1":"农林牧渔","l2":"饲料","sc":"eat","p":"up"},{"c":"sw3_490307","n":"资产管理","l1":"非银金融","l2":"多元金融","sc":"money","p":"svc"},{"c":"sw3_420902","n":"公交","l1":"交通运输","l2":"铁路公路","sc":"move","p":"svc"},{"c":"sw3_720706","n":"其他数字媒体","l1":"传媒","l2":"数字媒体","sc":"play","p":"mid"},{"c":"sw3_350105","n":"辅料","l1":"纺织服饰","l2":"纺织制造","sc":"wear","p":"up"},{"c":"sw3_610305","n":"涂料","l1":"建筑材料","l2":"装修建材","sc":"live","p":"up"},{"c":"sw3_420803","n":"中间产品及消费品供应链服务","l1":"交通运输","l2":"物流","sc":"move","p":"svc"},{"c":"sw3_450601","n":"综合电商","l1":"商贸零售","l2":"互联网电商","sc":"eat","p":"down"},{"c":"sw3_220603","n":"炭黑","l1":"基础化工","l2":"橡胶","sc":"use","p":"up"},{"c":"sw3_460801","n":"人力资源服务","l1":"社会服务","l2":"专业服务","sc":"learn","p":"svc"},{"c":"sw3_230403","n":"钢铁管材","l1":"钢铁","l2":"普钢","sc":"make","p":"mid"},{"c":"sw3_330303","n":"个护小家电","l1":"家用电器","l2":"小家电","sc":"live","p":"down"},{"c":"sw3_490306","n":"金融信息服务","l1":"非银金融","l2":"多元金融","sc":"money","p":"svc"},{"c":"sw3_420807","n":"公路货运","l1":"交通运输","l2":"物流","sc":"move","p":"svc"},{"c":"sw3_460804","n":"其他专业服务","l1":"社会服务","l2":"专业服务","sc":"learn","p":"svc"},{"c":"sw3_770201","n":"化妆品制造及其他","l1":"美容护理","l2":"化妆品","sc":"use","p":"down"},{"c":"sw3_240402","n":"白银","l1":"有色金属","l2":"贵金属","sc":"make","p":"up"},{"c":"sw3_220406","n":"锦纶","l1":"基础化工","l2":"化学纤维","sc":"make","p":"up"},{"c":"sw3_110301","n":"林业Ⅲ","l1":"农林牧渔","l2":"林业Ⅱ","sc":"eat","p":"up"},{"c":"sw3_770102","n":"洗护用品","l1":"美容护理","l2":"个护用品","sc":"use","p":"down"},{"c":"sw3_610102","n":"水泥制品","l1":"建筑材料","l2":"水泥","sc":"live","p":"up"},{"c":"sw3_630304","n":"火电设备","l1":"电力设备","l2":"其他电源设备Ⅱ","sc":"power","p":"mid"},{"c":"sw3_280302","n":"汽车经销商","l1":"汽车","l2":"汽车服务","sc":"move","p":"svc"},{"c":"sw3_430302","n":"房产租赁经纪","l1":"房地产","l2":"房地产服务","sc":"live","p":"svc"},{"c":"sw3_220403","n":"粘胶","l1":"基础化工","l2":"化学纤维","sc":"make","p":"up"},{"c":"sw3_340803","n":"熟食","l1":"食品饮料","l2":"休闲食品","sc":"eat","p":"mid"},{"c":"sw3_350104","n":"印染","l1":"纺织服饰","l2":"纺织制造","sc":"wear","p":"up"},{"c":"sw3_330402","n":"卫浴电器","l1":"家用电器","l2":"厨卫电器","sc":"live","p":"down"},{"c":"sw3_460803","n":"会展服务","l1":"社会服务","l2":"专业服务","sc":"learn","p":"svc"},{"c":"sw3_230401","n":"长材","l1":"钢铁","l2":"普钢","sc":"make","p":"mid"},{"c":"sw3_350208","n":"运动服装","l1":"纺织服饰","l2":"服装家纺","sc":"wear","p":"mid"},{"c":"sw3_110202","n":"水产养殖","l1":"农林牧渔","l2":"渔业","sc":"eat","p":"up"},{"c":"sw3_760101","n":"大气治理","l1":"环保","l2":"环境治理","sc":"power","p":"svc"},{"c":"sw3_360206","n":"综合包装","l1":"轻工制造","l2":"包装印刷","sc":"use","p":"mid"},{"c":"sw3_460902","n":"餐饮","l1":"社会服务","l2":"酒店餐饮","sc":"play","p":"svc"},{"c":"sw3_461103","n":"教育运营及其他","l1":"社会服务","l2":"教育","sc":"learn","p":"svc"},{"c":"sw3_360202","n":"印刷","l1":"轻工制造","l2":"包装印刷","sc":"use","p":"mid"},{"c":"sw3_370605","n":"其他医疗服务","l1":"医药生物","l2":"医疗服务","sc":"heal","p":"svc"},{"c":"sw3_720703","n":"图片媒体","l1":"传媒","l2":"数字媒体","sc":"play","p":"mid"},{"c":"sw3_720705","n":"文字媒体","l1":"传媒","l2":"数字媒体","sc":"play","p":"mid"},{"c":"sw3_330701","n":"其他家电Ⅲ","l1":"家用电器","l2":"其他家电Ⅱ","sc":"live","p":"down"},{"c":"sw3_461101","n":"学历教育","l1":"社会服务","l2":"教育","sc":"learn","p":"svc"},{"c":"sw3_110104","n":"食用菌","l1":"农林牧渔","l2":"种植业","sc":"eat","p":"up"},{"c":"sw3_110901","n":"农业综合Ⅲ","l1":"农林牧渔","l2":"农业综合Ⅱ","sc":"eat","p":"up"},{"c":"sw3_460601","n":"体育Ⅲ","l1":"社会服务","l2":"体育Ⅱ","sc":"play","p":"svc"},{"c":"sw3_110704","n":"其他养殖","l1":"农林牧渔","l2":"养殖业","sc":"eat","p":"up"},{"c":"sw3_770302","n":"医美服务","l1":"美容护理","l2":"医疗美容","sc":"heal","p":"svc"},{"c":"sw3_110201","n":"海洋捕捞","l1":"农林牧渔","l2":"渔业","sc":"eat","p":"up"},{"c":"sw3_410109","n":"其他能源发电","l1":"公用事业","l2":"电力","sc":"power","p":"mid"},{"c":"sw3_350303","n":"其他饰品","l1":"纺织服饰","l2":"饰品","sc":"wear","p":"down"},{"c":"sw3_430303","n":"房地产综合服务","l1":"房地产","l2":"房地产服务","sc":"live","p":"svc"},{"c":"sw3_630704","n":"燃料电池","l1":"电力设备","l2":"电池","sc":"power","p":"mid"}],"chains":[{"id":"semi","name":"半导体","scene":"compute","summary":"设备 → 材料 → 制造 → 封测 → 设计 → 终端应用。传导顺序是：晶圆厂资本开支先落设备订单（滞后 5-9 个月搬入），稼动率抬升才拉动材料与封测，设计端需求最后接棒。任一环节堵点会削弱全链条景气。","stages":[{"pos":"up","label":"上游 · 设备与材料","industries":["半导体设备","半导体材料","冶钢辅料"],"note":"设备是资本开支的先行指标。SEMI 数据显示 2026Q3 全球半导体制造设备销售额 488.4 亿美元，同比 +45%，连续三季度创新高。EUV 光刻机全球仅 ASML 能量产，刻蚀/薄膜沉积由 LAM、TEL、AMAT 主导。"},{"pos":"mid","label":"中游 · 设计与制造","industries":["数字芯片设计","模拟芯片设计","集成电路制造","分立器件"],"note":"设计（Fabless）依托 EDA 完成架构，晶圆制造（Foundry）在硅片上完成光刻沉积。早期 IDM 垂直整合，1980 年代后建厂成本飙升转向专业分工。"},{"pos":"mid","label":"中游 · 封测","industries":["集成电路封测"],"note":"2024 年全球封测市场 899 亿美元（+4.9%），预计 2026 年达 961 亿美元。Chiplet、光电共封装是先进封装主路径。"},{"pos":"down","label":"下游 · 终端应用","industries":["消费电子零部件及组装","品牌消费电子","通信终端及配件","汽车电子电气系统"],"note":"下游需求反向传导至中游资本开支与上游设备材料订单。"}],"key_relations":[{"from":"半导体设备","to":"半导体材料","type":"传导","desc":"设备订单落地 → 晶圆厂产能投资 → 稼动率抬升 → 材料与封测订单增加。第一段传导隔着物理时间（招标、交付、安装调试）。","source":"同花顺财经 · 设备走强之后，联动卡在哪：一条全链条传导路径上的三个堵点","url":"https://m.10jqka.com.cn/20261124/c682153828.shtml"},{"from":"半导体设备","to":"集成电路制造","type":"传导","desc":"中信证券：洁净室订单放量是资本开支先行信号，滞后 5-9 个月传导至设备搬入。","source":"同花顺财经 · 半导体芯片封测行业分析","url":"https://news.10jqka.com.cn/field/20261211/682766984.shtml"},{"from":"半导体材料","to":"集成电路制造","type":"供给","desc":"材料受晶圆厂稼动率直接拉动。国内晶圆厂先进与成熟制程基本满产，部分关键材料海外产能不足加速向国内供应链转移。","source":"国盛证券 · 半导体掘金五大方向","url":"https://www.fxbaogao.com/detail/5926704"},{"from":"数字芯片设计","to":"集成电路制造","type":"需求","desc":"设计公司向大陆晶圆厂转移订单，直接受益中芯国际、华虹等代工厂。","source":"国盛证券 · 半导体掘金五大方向","url":"https://www.fxbaogao.com/detail/5926704"}]},{"id":"battery","name":"锂电池 / 新能源车","scene":"move","summary":"锂矿 → 四大主材 → 电芯 → 整车 → 充电/回收。利润分布严重不对称：2026 上半年电池环节拿走产业链利润 39%，中游材料 23%，上游资源 19%，整车制造只剩 12%。","stages":[{"pos":"up","label":"上游 · 锂钴镍资源","industries":["锂","钴","镍","镍","钴","稀土","其他小金属"],"note":"碳酸锂成本曲线：盐湖约 3.39 万/吨、锂辉石 8-10 万、锂云母 10-12 万（云母跌破 12 万全行业亏损）。锂资源毛利率 50%-65%，是全链条利润最集中段。"},{"pos":"mid","label":"中游 · 四大主材","industries":["电池化学品","锂电专用设备"],"note":"正极占电芯 BOM 约 26%（锂价高位时可升至 40%+）、铜箔约 22%、电解液约 13%、隔膜约 13%、负极约 8%。中国四大主材全球市占率：正极 90%、负极 97%、电解液 85%、隔膜 83%。"},{"pos":"mid","label":"中游 · 电芯与电池包","industries":["锂电池","蓄电池及其他电池","燃料电池"],"note":"动力电池占整车成本 35%-40%（10 万元级铁锂车 30%-40%，20-40 万元中高端 40%-50%）。宁德时代 2026H1 动力电池系统毛利率 20.63%。"},{"pos":"down","label":"下游 · 整车与后市场","industries":["电动乘用车","综合乘用车","底盘与发动机系统","汽车电子电气系统","车身附件及饰件"],"note":"整车行业利润率约 4.1%（年末单月低至 1.8%），单车毛利约 1.3 万元。2026H1 宁德时代净利 432.84 亿，超过 13 家 A 股上市车企利润总和。"}],"key_relations":[{"from":"能源金属","to":"电池化学品","type":"成本传导","desc":"碳酸锂在磷酸铁锂正极成本中占比超 40%（部分口径超 60%）。锂价每涨 1 万元/吨，磷酸铁锂成本增加约 2500 元/吨。正极定价模式为「碳酸锂成本+固定加工费」，锂价涨跌只是过手，无法留存利润。","source":"三个皮匠 · 动力电池产业链结构","url":"https://www.sgpjbg.com.cn/searchtag/27640552.html"},{"from":"电池化学品","to":"锂电池","type":"成本传导","desc":"东吴证券 2026 年 8 月铁锂电芯成本拆解（按碳酸锂 9.5 万元/吨）：正极 26%、铜箔 22%、电解液 13%、隔膜 13%、负极 8%。正极占成本最大单项，毛利率却全链条最低。","source":"报告网 · 2026年动力电池产业链价值链分析","url":"http://baogao.com/chanye/1238537.html"},{"from":"锂电池","to":"电动乘用车","type":"成本传导","desc":"动力电池占整车成本 35%-40%，电机电控合计 12%-15%，三电系统合计接近整车成本一半到六成。","source":"三个皮匠 · 新能源汽车完整产业链结构图","url":"https://www.sgpjbg.com/searchtag/27467437.html"},{"from":"锂电池","to":"电动乘用车","type":"利润分配","desc":"2026H1 产业链利润分布：电池 39%、中游材料 23%、上游资源 19%、整车 12%（整车利润占比同比降 23 个百分点）。成本占比和利润占比不是一回事。","source":"三个皮匠 · 新能源汽车产业链结构图","url":"https://www.sgpjbg.com.cn/searchtag/27465998.html"}]},{"id":"solar","name":"光伏","scene":"power","summary":"硅料 → 硅片 → 电池片 → 组件 → 逆变器 → 电站。行业整体产能过剩，硅料硅片环节 PE 已达 756 倍（全行业亏损），是典型的周期底部特征。","stages":[{"pos":"up","label":"上游 · 硅料与硅片","industries":["硅料硅片","光伏辅材"],"note":"硅料硅片 PE 756.58（全行业亏损导致 PE 失真），是产能过剩最严重环节。"},{"pos":"mid","label":"中游 · 电池片与组件","industries":["光伏电池组件","光伏加工设备","逆变器"],"note":"逆变器 PE 14.37 是光伏链中估值最低环节，ROE 相对稳健。"},{"pos":"down","label":"下游 · 电站运营","industries":["光伏发电"],"note":"电站是稳定现金流环节，估值 47.25 倍。"}],"key_relations":[{"from":"硅料硅片","to":"光伏电池组件","type":"成本传导","desc":"硅料价格直接决定组件成本。行业产能过剩时硅料环节最先亏损，PE 因分母趋零而失真。","source":"申万三级行业数据（本项目自算）","url":"https://vip.stock.finance.sina.com.cn/mkt/#sw2_630400"}]},{"id":"pharma","name":"医药","scene":"heal","summary":"原料药 → 制剂/生物制品 → 医疗设备与耗材 → 医院与流通。CXO（医疗研发外包）是服务环节，与创新药研发景气度绑定。","stages":[{"pos":"up","label":"上游 · 原料药","industries":["原料药"],"note":"原料药 PE 37.83，47 只成分股。是制剂成本的上游。"},{"pos":"mid","label":"中游 · 制剂与生物制品","industries":["化学制剂","中药Ⅲ","其他生物制品","疫苗","血液制品"],"note":"化学制剂 112 只成分股、市值 1.93 万亿，是医药最大单一行业。"},{"pos":"mid","label":"中游 · 器械与诊断","industries":["医疗设备","医疗耗材","体外诊断"],"note":"医疗设备 45 只、医疗耗材 58 只、体外诊断 39 只。"},{"pos":"svc","label":"服务 · 研发外包与医院","industries":["医疗研发外包","医院","医美服务"],"note":"CXO 30 只、市值 8527 亿，PE 31.52。医院 15 只、市值 1812 亿。"},{"pos":"down","label":"下游 · 流通","industries":["医药流通","线下药店"],"note":"医药流通 PE 14.21，是医药链估值最低环节（渠道薄利）。"}],"key_relations":[{"from":"原料药","to":"化学制剂","type":"成本传导","desc":"原料药是制剂的直接成本项。集采压价时，制剂端价格下行会向上游原料药传导。","source":"申万三级行业数据（本项目自算）","url":"https://vip.stock.finance.sina.com.cn/mkt/#sw2_270100"},{"from":"医疗研发外包","to":"化学制剂","type":"服务","desc":"CXO 订单来自创新药研发投入。研发投入收缩时 CXO 订单首先下降。","source":"申万三级行业数据（本项目自算）","url":"https://vip.stock.finance.sina.com.cn/mkt/#sw2_270200"}]},{"id":"steel","name":"钢铁","scene":"make","summary":"铁矿石 → 冶钢辅料 → 普钢（板材/长材）→ 特钢 → 下游地产基建机械汽车。利润集中在资源端，冶炼环节长期薄利。","stages":[{"pos":"up","label":"上游 · 铁矿石与辅料","industries":["铁矿石","冶钢辅料"],"note":"铁矿石 7 只、市值 752 亿；冶钢辅料 3 只、市值 808 亿。"},{"pos":"mid","label":"中游 · 普钢与特钢","industries":["板材","长材","特钢Ⅲ","钢铁管材"],"note":"板材 16 只、市值 3905 亿；长材 PE 579.24（全行业亏损）。特钢 PE 13.38 相对稳健。"},{"pos":"down","label":"下游 · 地产基建机械汽车","industries":["住宅开发","基建市政工程","园林工程","工程机械整机","工程机械器件","底盘与发动机系统","车身附件及饰件","汽车电子电气系统","其他汽车零部件","轮胎轮毂","其他专用设备","能源及重型设备"],"note":"下游需求决定钢铁产量与价格。"}],"key_relations":[{"from":"铁矿石","to":"板材","type":"成本传导","desc":"铁矿石是炼钢最大成本项。矿价上行而钢价不涨时，冶炼环节利润被直接压缩。","source":"申万三级行业数据（本项目自算）","url":"https://vip.stock.finance.sina.com.cn/mkt/#sw2_230100"},{"from":"住宅开发","to":"长材","type":"需求","desc":"地产开工是长材（螺纹钢）的主要需求来源。地产投资下行时长材最先受损。","source":"申万三级行业数据（本项目自算）","url":"https://vip.stock.finance.sina.com.cn/mkt/#sw2_430100"}]}],"scenes":[{"key":"eat","name":"吃","desc":"从田间到餐桌：种养 → 加工 → 品牌 → 渠道"},{"key":"wear","name":"穿","desc":"纤维 → 面料 → 成衣 → 饰品"},{"key":"live","name":"住","desc":"建材 → 建造 → 装修 → 家电家居 → 物业服务"},{"key":"move","name":"行","desc":"零部件 → 整车 → 交通基建 → 物流"},{"key":"use","name":"用","desc":"日化个护、纸品包装、文娱用品等日常消耗"},{"key":"heal","name":"医","desc":"原料药 → 制药 → 器械 → 医疗服务 → 医美"},{"key":"learn","name":"教","desc":"教育与专业服务"},{"key":"play","name":"玩","desc":"内容 → 渠道 → 场景：传媒、旅游、酒店、体育"},{"key":"money","name":"钱","desc":"银行 → 证券 → 保险 → 多元金融"},{"key":"power","name":"能","desc":"一次能源 → 发电 → 电网 → 储能 → 环保"},{"key":"make","name":"造","desc":"基础材料 → 设备 → 装备制造 → 军工"},{"key":"compute","name":"算","desc":"芯片 → 设备 → 软件 → 通信网络"},{"key":"other","name":"他","desc":"综合与贸易"}],"nonlisted":{"eat":["餐饮个体户与街边店（无上市标的）","菜市场与生鲜摊位（无上市标的）","预制菜中央厨房（部分并入食品加工）"],"wear":["裁缝与改衣店（无上市标的）","二手衣物回收（无上市标的）"],"live":["物业保洁与家政（部分并入房地产服务）","房屋中介门店（部分并入房地产服务）","装修游击队（无上市标的）"],"move":["网约车与出租车（无上市标的）","共享单车运营（部分并入其他）","汽车维修个体户（部分并入汽车服务）"],"use":["便利店夫妻店（无上市标的）","日杂五金店（无上市标的）"],"heal":["个体诊所与牙科诊所（无上市标的）","中医馆与推拿（无上市标的）","药店单体店（部分并入医药商业）"],"learn":["课外辅导小微机构（无上市标的）","职业培训个体户（无上市标的）"],"play":["剧本杀与密室逃脱（无上市标的）","健身房个体户（无上市标的）","棋牌室与KTV（无上市标的）"],"money":["民间借贷与小额贷款（无上市标的）","支付机构（部分未上市）"],"power":["分布式户用光伏安装队（无上市标的）","废品回收站（无上市标的）"],"make":["中小型代工厂（无上市标的）","模具作坊（无上市标的）"],"compute":["IDC 机房运维（部分并入 IT 服务）","中小软件外包团队（无上市标的）"],"other":[]},"poslabel":{"up":"上游 · 原料与零部件","mid":"中游 · 制造与加工","down":"下游 · 品牌与渠道","svc":"服务与配套"}};
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const POS = {up:'上游',mid:'中游',down:'下游',svc:'服务'};
+const POSFULL = D.poslabel;
+const scMap = {}; D.scenes.forEach((s,i)=>{scMap[s.key]=s; s.color=SC(i)});
+const indByName = {}; D.inds.forEach(i=>indByName[i.n]=i);
+
+/* ---------- 配色：低饱和，与站点蓝 #2563a8 同族 ---------- */
+function SC(i){
+  const a=['#2563a8','#2f7d6f','#6a5a9c','#8f4a6e','#9a6a3c','#4f7a4a','#8a7a3c',
+           '#4a5a8c','#8c3b3b','#2f6f8f','#7a4a8c','#5c6b73','#8a8f98'];
+  return a[i%a.length];
+}
+const POSC = {up:'#4a5a8c',mid:'#2f7d6f',down:'#8f4a6e',svc:'#8a7a3c'};
+const l1list = [...new Set(D.inds.map(i=>i.l1))].sort();
+const l1c = {}; l1list.forEach((n,i)=>l1c[n]='hsl('+((i*137.508)%360).toFixed(1)+',32%,42%)');
+
+let view='life', cmode='scene';
+function colorOf(n){
+  if(n.type==='root') return '#1f2329';
+  if(cmode==='scene'){
+    const k=n.sc || (n.ind&&n.ind.sc) || (n.chain&&n.chain.scene);
+    return k ? scMap[k].color : '#9aa1ab';
+  }
+  if(cmode==='pos'){
+    const p=n.p || (n.ind&&n.ind.p) || (n.stage&&n.stage.pos);
+    return p ? POSC[p] : '#9aa1ab';
+  }
+  const l1=n.l1 || (n.ind&&n.ind.l1);
+  return l1 ? l1c[l1] : '#9aa1ab';
+}
+
+/* ---------- 树构建 ---------- */
+function mk(o){ o.children=o.children||[]; return o; }
+function recount(n){
+  if(!n.children.length) n.leafN = (n.type==='l3') ? 1 : 0;
+  else { n.children.forEach(recount); n.leafN = n.children.reduce((a,c)=>a+c.leafN,0); }
+  return n;
+}
+
+function buildLife(){
+  const root = mk({id:'root',type:'root',label:'生活全景',children:[]});
+  D.scenes.forEach(s=>{
+    const items = D.inds.filter(i=>i.sc===s.key);
+    if(!items.length) return;
+    const sc = mk({id:'sc-'+s.key,type:'scene',label:s.name,sc:s.key,scene:s,children:[]});
+    ['up','mid','down','svc'].forEach(p=>{
+      const its = items.filter(i=>i.p===p);
+      if(!its.length) return;
+      const pn = mk({id:'sc-'+s.key+'-'+p,type:'pos',label:POS[p],p:p,sc:s.key,children:[]});
+      [...new Set(its.map(i=>i.l2))].sort().forEach(l2=>{
+        const rows = its.filter(i=>i.l2===l2);
+        const l2n = mk({id:'sc-'+s.key+'-'+p+'-'+l2,type:'l2',label:l2,sc:s.key,p:p,l1:rows[0].l1,children:[]});
+        rows.slice().sort((a,b)=>a.n.localeCompare(b.n,'zh')).forEach(i=>{
+          l2n.children.push(mk({id:i.c,type:'l3',label:i.n,ind:i,sc:i.sc,p:i.p,l1:i.l1,children:[]}));
+        });
+        pn.children.push(l2n);
+      });
+      sc.children.push(pn);
+    });
+    const nl = D.nonlisted[s.key]||[];
+    if(nl.length){
+      sc.children.push(mk({id:'nl-'+s.key,type:'nl',label:'未上市环节',sc:s.key,children:
+        nl.map((t,k)=>mk({id:'nl-'+s.key+'-'+k,type:'nlleaf',label:t,sc:s.key,children:[]}))}));
+    }
+    root.children.push(sc);
+  });
+  return root;
+}
+function buildSW(){
+  const root = mk({id:'root',type:'root',label:'申万行业分类',children:[]});
+  l1list.forEach(l1=>{
+    const rows = D.inds.filter(i=>i.l1===l1);
+    const a = mk({id:'l1-'+l1,type:'l1',label:l1,l1:l1,sc:rows[0].sc,p:rows[0].p,children:[]});
+    [...new Set(rows.map(i=>i.l2))].sort().forEach(l2=>{
+      const rs = rows.filter(i=>i.l2===l2);
+      const b = mk({id:'l2-'+l2,type:'l2',label:l2,l1:l1,sc:rs[0].sc,p:rs[0].p,children:[]});
+      rs.slice().sort((x,y)=>x.n.localeCompare(y.n,'zh')).forEach(i=>{
+        b.children.push(mk({id:i.c,type:'l3',label:i.n,ind:i,sc:i.sc,p:i.p,l1:l1,children:[]}));
+      });
+      a.children.push(b);
+    });
+    root.children.push(a);
+  });
+  return root;
+}
+function buildChain(){
+  const root = mk({id:'root',type:'root',label:'产业链',children:[]});
+  D.chains.forEach(c=>{
+    const cn = mk({id:'ch-'+c.id,type:'chain',label:c.name,chain:c,sc:c.scene,children:[]});
+    c.stages.forEach((s,k)=>{
+      const names=[...new Set(s.industries)];
+      cn.children.push(mk({id:'ch-'+c.id+'-'+k,type:'stage',label:s.label,stage:s,p:s.pos,sc:c.scene,
+        chain:c,children:names.map(nm=>{
+          const ind=indByName[nm];
+          return mk({id:'ch-'+c.id+'-'+k+'-'+nm,type:'l3',label:nm,ind:ind||null,
+            sc:ind?ind.sc:c.scene,p:s.pos,l1:ind?ind.l1:null,children:[]});
+        })}));
+    });
+    root.children.push(cn);
+  });
+  root.uniq = new Set(D.chains.flatMap(c=>c.stages.flatMap(s=>s.industries))).size;
+  return root;
+}
+const BUILD = {life:buildLife, sw:buildSW, chain:buildChain};
+let TREE = null;
+const DEF_OPEN = {life:['root','scene'], sw:['root','l1'], chain:['root','chain']};
+function resetOpen(){
+  const def = DEF_OPEN[view];
+  (function walk(n){ n.open = def.includes(n.type); n.children.forEach(walk); })(TREE);
+}
+
+/* ---------- 渲染 ---------- */
+function render(){
+  const map = $('#map');
+  const sl=map.scrollLeft, st=map.scrollTop;
+  map.innerHTML='';
+  const rootWrap=document.createElement('div'); rootWrap.className='root';
+  rootWrap.appendChild(renderNode(TREE,0));
+  map.appendChild(rootWrap);
+  map.scrollLeft=sl; map.scrollTop=st;
+  renderLegend(); renderCaption();
+}
+function renderNode(n,depth){
+  const el=document.createElement('div');
+  const hasKids=n.children.length>0;
+  el.className='nd'+((hasKids && !n.open)?' closed':'');
+  el.dataset.id=n.id;
+  const lb=document.createElement('div');
+  lb.className='lb t-'+n.type+(hasKids?'':' leaf');
+  lb.style.setProperty('--c', colorOf(n));
+  const tg=document.createElement('span'); tg.className='tg';
+  const tx=document.createElement('span'); tx.className='tx'; tx.textContent=n.label;
+  lb.appendChild(tg); lb.appendChild(tx);
+  if(hasKids && n.type!=='root'){
+    const ct=document.createElement('span'); ct.className='ct';
+    ct.textContent = n.leafN ? n.leafN : n.children.length;
+    lb.appendChild(ct);
+  } else if(n.type==='root'){
+    const ct=document.createElement('span'); ct.className='ct';
+    ct.textContent = view==='chain' ? `${n.children.length} 条链 · ${n.uniq} 个行业`
+                                     : `${n.leafN} 个行业`;
+    lb.appendChild(ct);
+  }
+  lb.onclick = e => {
+    e.stopPropagation();
+    if(hasKids){ n.open=!n.open; syncNode(el,n); }
+    select(n,lb);
+  };
+  el.appendChild(lb);
+  if(hasKids){
+    const kids=document.createElement('div'); kids.className='kids';
+    n.children.forEach(c=>kids.appendChild(renderNode(c,depth+1)));
+    el.appendChild(kids);
+  }
+  return el;
+}
+function syncNode(el,n){ el.classList.toggle('closed', !n.open); }
+function renderLegend(){
+  let h='<b>图例</b>';
+  if(cmode==='scene'){
+    h+=D.scenes.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('');
+  } else if(cmode==='pos'){
+    h+=['up','mid','down','svc'].map(p=>`<span><i style="background:${POSC[p]}"></i>${POSFULL[p]}</span>`).join('');
+  } else {
+    h+=l1list.map(n=>`<span><i style="background:${l1c[n]}"></i>${n}</span>`).join('');
+  }
+  $('#legend').innerHTML=h;
+}
+const CAPTION = {
+  life:'<b>图 1</b>　生活场景视角：由 13 个场景逐层展开至申万三级行业；数字为该节点下辖的三级行业数。点击行业名可在右侧查看其归属与相关传导关系。',
+  sw:'<b>图 1</b>　申万行业分类视角：一级 31 / 二级 131 / 三级 336；数字为该节点下辖的三级行业数。',
+  chain:'<b>图 1</b>　产业链视角：5 条链按上游、中游、下游、服务排列；数字为该环节内的行业数，同一行业可出现在多条链中。'
+};
+function renderCaption(){ $('#cap').innerHTML = CAPTION[view]; }
+
+/* ---------- 注释栏 ---------- */
+let SEL=null;
+function select(n,lb){
+  document.querySelectorAll('.lb.sel').forEach(x=>x.classList.remove('sel'));
+  if(lb) lb.classList.add('sel');
+  SEL=n;
+  const s=$('#side');
+  let h='';
+  if(n.type==='root'){
+    const sub = view==='chain'
+      ? `${D.chains.length} 条产业链 · 涉及 ${TREE.uniq} 个行业（同一行业可出现在多条链中）`
+      : (view==='sw' ? '申万一级 31 / 二级 131 / 三级 336' : '336 个申万三级行业');
+    h=`<h3>${esc(n.label)}</h3><div class="crumb">${sub}</div>
+      <p>同一批行业的三种看法：</p>
+      <ul><li><b>生活场景</b>——从人如何过日子出发，吃、穿、住、行、用、医、教、学、玩、钱、能、造、算、他。</li>
+      <li><b>申万行业树</b>——按官方分类体系排列。</li>
+      <li><b>产业链</b>——5 条链，按上游到下游排开。</li></ul>
+      <p>方块颜色可在上方切换：按场景、按上下游位置、按申万一级行业。颜色只表示归属，不表示优劣。</p>`;
+  } else if(n.type==='scene'){
+    const sc=n.scene;
+    const its=D.inds.filter(i=>i.sc===sc.key);
+    const by={}; its.forEach(i=>by[i.p]=(by[i.p]||0)+1);
+    h=`<h3>${esc(sc.name)}</h3><div class="crumb">生活场景 · ${its.length} 个行业</div>
+      <p>${esc(sc.desc)}</p>
+      <div class="kv"><span>上游</span><span>${by.up||0} 个行业</span></div>
+      <div class="kv"><span>中游</span><span>${by.mid||0} 个行业</span></div>
+      <div class="kv"><span>下游</span><span>${by.down||0} 个行业</span></div>
+      <div class="kv"><span>服务</span><span>${by.svc||0} 个行业</span></div>`;
+    const nl=D.nonlisted[sc.key]||[];
+    if(nl.length) h+=`<h4>未上市环节</h4><ul>${nl.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+    const cs=D.chains.filter(c=>c.scene===sc.key);
+    if(cs.length) h+=`<h4>相关产业链</h4>`+cs.map(c=>`<span class="chip" data-ch="${c.id}">${esc(c.name)}</span>`).join('');
+  } else if(n.type==='pos'){
+    const its=D.inds.filter(i=>i.sc===n.sc&&i.p===n.p);
+    h=`<h3>${esc(POSFULL[n.p])}</h3>
+      <div class="crumb">${esc(scMap[n.sc].name)} · ${its.length} 个行业</div>
+      <p>${n.p==='up'?'把原料、零部件与设备供给中游。':n.p==='mid'?'把上游的投入加工成产品。':
+         n.p==='down'?'做品牌与渠道，直接面向终端需求。':'不直接生产产品，提供配套与服务。'}</p>
+      <h4>本层二级行业</h4>
+      <div>${[...new Set(its.map(i=>i.l2))].sort().map(l2=>`<span class="chip" data-q="${esc(l2)}">${esc(l2)}</span>`).join('')}</div>`;
+  } else if(n.type==='l1'){
+    const rows=D.inds.filter(i=>i.l1===n.l1);
+    h=`<h3>${esc(n.l1)}</h3><div class="crumb">申万一级行业 · 下辖 ${rows.length} 个三级行业</div>
+      <h4>下辖二级行业</h4>
+      <div>${[...new Set(rows.map(i=>i.l2))].sort().map(l2=>`<span class="chip" data-q="${esc(l2)}">${esc(l2)}</span>`).join('')}</div>`;
+  } else if(n.type==='l2'){
+    const rows=D.inds.filter(i=>i.l2===n.label);
+    h=`<h3>${esc(n.label)}</h3><div class="crumb">申万二级 · ${esc(n.l1)} · 下辖 ${rows.length} 个三级行业</div>
+      <h4>三级行业</h4>
+      <div>${rows.map(i=>`<span class="chip" data-q="${esc(i.n)}">${esc(i.n)}</span>`).join('')}</div>`;
+  } else if(n.type==='chain'){
+    const c=n.chain;
+    h=`<h3>${esc(c.name)}</h3><div class="crumb">产业链 · ${c.stages.length} 个环节 · ${c.key_relations.length} 条关系</div>
+      <p>${esc(c.summary)}</p>
+      <h4>传导关系（整理）</h4>
+      ${c.key_relations.map(r=>`<div class="rel"><div class="h">${esc(r.from)} → ${esc(r.to)}<span class="t">${esc(r.type)}</span></div>
+        <div>${esc(r.desc)}</div>
+        <div class="s">依据：<a href="${r.url}" target="_blank" rel="noopener">${esc(r.source)}</a></div></div>`).join('')}`;
+  } else if(n.type==='stage'){
+    const s=n.stage;
+    h=`<h3>${esc(s.label)}</h3><div class="crumb">${esc(n.chain.name)} · ${esc(POSFULL[s.pos]||'')}</div>
+      <p>${esc(s.note)}</p>
+      <h4>环节内行业</h4>
+      <div>${[...new Set(s.industries)].map(nm=>`<span class="chip" data-q="${esc(nm)}">${esc(nm)}</span>`).join('')}</div>`;
+  } else if(n.type==='l3'){
+    const i=n.ind;
+    if(i){
+      h=`<h3>${esc(i.n)}</h3>
+        <div class="crumb">${esc(i.l1)} / ${esc(i.l2)} / <b>${esc(i.n)}</b></div>
+        <div class="kv"><span>生活场景</span><span>${esc(scMap[i.sc].name)}</span></div>
+        <div class="kv"><span>产业链位置</span><span>${esc(POSFULL[i.p])}</span></div>`;
+      const inCh=[];
+      D.chains.forEach(c=>c.stages.forEach(s=>{ if(s.industries.includes(i.n)) inCh.push({c,s}); }));
+      if(inCh.length){
+        h+=`<h4>出现的产业链</h4>`+inCh.map(x=>
+          `<div class="kv"><span>${esc(x.c.name)}</span><span>${esc(x.s.label)}</span></div>`).join('');
+      } else {
+        h+=`<h4>产业链</h4><p class="empty">未列入已整理的 5 条产业链。</p>`;
+      }
+      const rels=[];
+      D.chains.forEach(c=>c.key_relations.forEach(r=>{ if(r.from===i.n||r.to===i.n) rels.push({c,r}); }));
+      if(rels.length){
+        h+=`<h4>相关传导关系（整理）</h4>`+rels.map(x=>
+          `<div class="rel"><div class="h">${esc(x.r.from)} → ${esc(x.r.to)}<span class="t">${esc(x.r.type)}</span></div>
+           <div>${esc(x.r.desc)}</div>
+           <div class="s">${esc(x.c.name)} · 依据：<a href="${x.r.url}" target="_blank" rel="noopener">${esc(x.r.source)}</a></div></div>`).join('');
+      }
+    } else {
+      h=`<h3>${esc(n.label)}</h3><p class="empty">未匹配到申万三级行业。</p>`;
+    }
+  } else if(n.type==='nl'){
+    const nl=D.nonlisted[n.sc]||[];
+    h=`<h3>未上市环节</h3><div class="crumb">${esc(scMap[n.sc].name)}</div>
+      <p>这些环节真实存在，但规模分散、没有上市标的，因此不在申万分类之内。列出是为了让场景完整，它们不参与任何统计。</p>
+      <ul>${nl.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+  } else if(n.type==='nlleaf'){
+    h=`<h3>${esc(n.label)}</h3><p class="empty">无上市标的，仅作为场景补充。</p>`;
+  }
+  s.innerHTML=h;
+  s.scrollTop=0;
+  s.querySelectorAll('.chip[data-q]').forEach(c=>c.onclick=()=>doSearch(c.dataset.q,true));
+  s.querySelectorAll('.chip[data-ch]').forEach(c=>c.onclick=()=>{
+    setView('chain');
+    const t=findNode(TREE,'ch-'+c.dataset.ch); if(t) focusNode(t);
+  });
+}
+function findNode(n,id){
+  if(n.id===id) return n;
+  for(const c of n.children){ const r=findNode(c,id); if(r) return r; }
+  return null;
+}
+function focusNode(t){
+  (function openUp(n){ n.open=true; n.children.forEach(openUp); })(t);
+  render();
+  const el=document.querySelector(`.nd[data-id="${CSS.escape(t.id)}"]>.lb`);
+  if(el){ el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});
+    document.querySelectorAll('.lb.sel').forEach(x=>x.classList.remove('sel'));
+    el.classList.add('sel'); select(t,el); }
+}
+
+/* ---------- 检索 ---------- */
+function doSearch(q,exact,tried){
+  q=(q||'').trim();
+  document.querySelectorAll('.lb.hit').forEach(x=>x.classList.remove('hit'));
+  if(!q) return;
+  tried=tried||[];
+  const ql=q.toLowerCase();
+  const hits=[];
+  (function walk(n){
+    const m = exact ? n.label===q : n.label.toLowerCase().includes(ql);
+    if(m && n.type!=='root') hits.push(n);
+    n.children.forEach(walk);
+  })(TREE);
+  if(!hits.length){
+    const order=['life','sw','chain'].filter(v=>v!==view&&!tried.includes(v));
+    if(!order.length){ $('#stat').textContent=`未检索到「${q}」`; return; }
+    tried.push(view);
+    setView(order[0]);
+    return doSearch(q,exact,tried);
+  }
+  const path=new Map();
+  (function walk(n,anc){
+    if(hits.includes(n)) anc.forEach(a=>path.set(a.id,a));
+    n.children.forEach(c=>walk(c,anc.concat([n])));
+  })(TREE,[]);
+  path.forEach(a=>a.open=true);
+  hits.forEach(h=>{h.open=true});
+  render();
+  const els=[];
+  hits.forEach(h=>{
+    const el=document.querySelector(`.nd[data-id="${CSS.escape(h.id)}"]>.lb`);
+    if(el){ el.classList.add('hit'); els.push(el); }
+  });
+  if(els.length) els[0].scrollIntoView({block:'center',inline:'center',behavior:'smooth'});
+  select(hits[0], els[0]||null);
+  $('#stat').textContent = `检索「${q}」命中 ${hits.length} 项`;
+}
+
+/* ---------- 参考文献 ---------- */
+function renderRefs(){
+  const seen=new Map();
+  D.chains.forEach(c=>c.key_relations.forEach(r=>{
+    if(!seen.has(r.url)) seen.set(r.url,{source:r.source,url:r.url,chains:new Set()});
+    seen.get(r.url).chains.add(c.name);
+  }));
+  const arr=[...seen.values()];
+  $('#refsList').innerHTML = arr.map(x=>
+    `<li>${esc(x.source)}　<span class="wh">（${[...x.chains].map(esc).join('、')}）</span>
+     <a href="${x.url}" target="_blank" rel="noopener">原文链接</a></li>`).join('');
+  $('#refsCnt').textContent = arr.length;
+  $('#uniqCnt').textContent = new Set(D.chains.flatMap(c=>c.stages.flatMap(s=>s.industries))).size;
+}
+
+/* ---------- 交互 ---------- */
+function setView(v){
+  view=v; TREE=BUILD[v](); recount(TREE); resetOpen(); render();
+  document.querySelectorAll('#gView button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  document.querySelectorAll('.lb.sel').forEach(x=>x.classList.remove('sel'));
+  $('#stat').textContent='';
+  select(TREE,null);
+}
+document.querySelectorAll('#gView button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+document.querySelectorAll('#gColor button').forEach(b=>b.onclick=()=>{
+  cmode=b.dataset.c;
+  document.querySelectorAll('#gColor button').forEach(x=>x.classList.toggle('on',x===b));
+  render();
+  if(SEL) select(SEL, document.querySelector(`.nd[data-id="${CSS.escape(SEL.id)}"]>.lb`));
+});
+$('#q').addEventListener('input',e=>doSearch(e.target.value,false));
+$('#bOpen').onclick=()=>{ (function w(n){n.open=true;n.children.forEach(w)})(TREE); render(); };
+$('#bClose').onclick=()=>{ (function w(n){n.open=(n.type==='root');n.children.forEach(w)})(TREE); render(); };
+
+TREE=BUILD.life(); recount(TREE); resetOpen(); render(); select(TREE,null);
+renderRefs();
+</script>
+</body>
+</html>

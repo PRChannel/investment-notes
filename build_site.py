@@ -223,6 +223,8 @@ a:hover{text-decoration:underline}
 
 /* ── 首页 ── */
 .intro{margin-bottom:44px}
+.tools{margin-bottom:36px}
+.tools .post-item{border-bottom:1px solid var(--line)}
 .intro h1{font-size:28px;font-weight:700;margin:0 0 12px;letter-spacing:.01em}
 .intro p{margin:0;color:var(--sub);font-size:15.5px;line-height:1.8}
 .sec-title{font-size:13px;font-weight:600;color:var(--faint);letter-spacing:.1em;
@@ -791,7 +793,8 @@ def md_body(fname):
 
 
 def head_html(active):
-    items = [("index.html", "首页"), ("archive.html", "归档"), ("about.html", "关于")]
+    items = [("index.html", "首页"), ("archive.html", "归档"),
+             ("industry-map.html", "行业图谱"), ("about.html", "关于")]
     menu = "".join(
         '<a href="%s"%s>%s</a>' % (u, ' class="on"' if u == active else "", t)
         for u, t in items
@@ -880,7 +883,16 @@ def build_index():
         )
     intro = ('<div class="intro"><h1>%s</h1><p>%s</p></div>'
              % (SITE_NAME, html.escape(SITE_DESC)))
-    body = intro + '<ul class="post-list">%s</ul>' % "".join(items)
+    tools = (
+        '<section class="tools"><h2 class="sec-title">工具</h2>'
+        '<ul class="post-list"><li class="post-item">'
+        '<div class="post-top"><span class="post-cat">行业结构图谱</span></div>'
+        '<h2><a href="industry-map.html">全行业脑图：336 个申万三级行业的上下游与分支</a></h2>'
+        '<p>从「吃穿住行用医教学玩钱能造算他」13 个生活场景出发，或按申万行业树、'
+        '5 条产业链三条线索，逐层展开到三级行业。只呈现分类与位置，不含估值与财务数据。</p>'
+        '</li></ul></section>'
+    )
+    body = intro + tools + '<ul class="post-list">%s</ul>' % "".join(items)
     return shell(SITE_NAME, "index.html", body, path="", jsonld=jsonld_website())
 
 
@@ -931,6 +943,11 @@ def build_about():
 <li><a href="data/holdings_20261216.csv">持仓明细 CSV</a></li>
 <li><a href="data/index_valuation_20261216.csv">指数估值 CSV</a></li>
 <li><a href="data/etf_facts_20261216.csv">ETF 要素 CSV</a></li>
+</ul>
+
+<h2>工具</h2>
+<ul>
+<li><a href="industry-map.html">全行业脑图</a>：336 个申万三级行业的生活场景、产业链位置与上下游关系</li>
 </ul>
 </div>"""
     return shell("关于", "about.html", body, path="about.html",
@@ -1118,6 +1135,7 @@ def build_post(idx):
     page = page.replace('href="index.html"', 'href="../index.html"')
     page = page.replace('href="archive.html"', 'href="../archive.html"')
     page = page.replace('href="about.html"', 'href="../about.html"')
+    page = page.replace('href="industry-map.html"', 'href="../industry-map.html"')
     page = page.replace('href="data/', 'href="../data/')
     page = page.replace('href="posts/', 'href="')
     return page
@@ -1145,6 +1163,7 @@ def html_to_text(h):
 def build_sitemap():
     urls = [("", TODAY, "weekly", "1.0"),
             ("archive.html", TODAY, "weekly", "0.6"),
+            ("industry-map.html", TODAY, "monthly", "0.8"),
             ("about.html", TODAY, "monthly", "0.5")]
     for slug, _, _, _, dt, _, _ in POSTS:
         urls.append(("posts/%s.html" % slug, dt, "monthly", "0.9"))
@@ -1304,6 +1323,13 @@ def build():
         shutil.copyfile(vendor, os.path.join(OUT, "assets", "echarts.min.js"))
     else:
         print("  ! 缺少 vendor/echarts.min.js，图表将无法渲染")
+
+    # 独立工具页：全行业脑图（由 industry_map/build_mindmap.py 生成，单文件无外部依赖）
+    map_src = os.path.join(ROOT, "industry-map.html")
+    if os.path.exists(map_src):
+        shutil.copyfile(map_src, os.path.join(OUT, "industry-map.html"))
+    else:
+        print("  ! 缺少 industry-map.html，导航里的「行业图谱」会 404")
 
     with open(os.path.join(OUT, ".nojekyll"), "w") as f:
         f.write("")
