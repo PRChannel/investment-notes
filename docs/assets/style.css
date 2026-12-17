@@ -161,7 +161,17 @@ a:hover{text-decoration:underline}
 .post-body sup.fn-ref a{color:var(--accent);text-decoration:none;padding:0 2px;font-weight:600}
 .post-body sup.fn-ref a:hover{text-decoration:underline}
 .post-body .fn-list{margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
-/* 悬挂缩进：编号顶格，正文换行后对齐，首行与后续行同一左边界 */
+/* 脚注条目：整条一个容器，内部段落统一字号与行距 */
+.post-body .fn-list .fn-item{margin:0;padding:14px 0 0;scroll-margin-top:88px}
+.post-body .fn-list .fn-item:target{background:#fffbea;
+  box-shadow:-8px 0 0 #fffbea,8px 0 0 #fffbea}
+/* 脚注内所有文字统一 13.5px / 1.75，避免段落与表格字号不一 */
+.post-body .fn-list .fn-item p{margin:0;padding:8px 0 0;font-size:13.5px;
+  line-height:1.75;color:var(--ink2);text-indent:0}
+.post-body .fn-list .fn-item p.fn-head{padding-top:0}
+/* 悬挂缩进：编号顶格，正文换行后对齐 */
+.post-body .fn-list .fn-item p.fn-head{padding-left:1.7em;text-indent:-1.7em}
+/* 旧结构兼容：单段脚注直接用 <p id="fnN"> */
 .post-body .fn-list p{margin:0;padding:10px 0 0 1.7em;text-indent:-1.7em;
   font-size:13.5px;line-height:1.75;color:var(--ink2);scroll-margin-top:88px}
 .post-body .fn-list p:target{background:#fffbea;box-shadow:-8px 0 0 #fffbea,8px 0 0 #fffbea}
@@ -169,15 +179,26 @@ a:hover{text-decoration:underline}
 .post-body .fn-list b{color:var(--ink);font-weight:600}
 .post-body .fn-back{color:var(--faint);text-decoration:none;margin-left:4px;font-size:12px}
 .post-body .fn-back:hover{color:var(--accent)}
-/* 脚注里的表格：脚注是 raw HTML，markdown 表格语法不会被解析，必须用 HTML table */
-.post-body .fn-list table.fn-t{width:auto;min-width:0;margin:10px 0 12px 1.7em;
-  font-size:13px;text-indent:0;border-collapse:collapse}
+/* 脚注里的表格：占满脚注宽度，字号与脚注正文一致 */
+.post-body .fn-list table.fn-t{width:100%;min-width:0;margin:12px 0 14px;
+  font-size:13.5px;line-height:1.6;text-indent:0;border-collapse:collapse;table-layout:auto}
 .post-body .fn-list table.fn-t th,.post-body .fn-list table.fn-t td{
-  padding:6px 12px 6px 0;border-bottom:1px solid var(--line2);white-space:nowrap;
+  padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;
   text-align:left;min-width:0}
-.post-body .fn-list table.fn-t th{color:var(--sub);font-weight:600;font-size:12.5px;
+.post-body .fn-list table.fn-t th:first-child,.post-body .fn-list table.fn-t td:first-child{
+  padding-left:0}
+.post-body .fn-list table.fn-t th:last-child,.post-body .fn-list table.fn-t td:last-child{
+  padding-right:0;text-align:right}
+.post-body .fn-list table.fn-t th{color:var(--sub);font-weight:600;font-size:13.5px;
   border-bottom:1px solid var(--ink2)}
 .post-body .fn-list table.fn-t td:first-child,.post-body .fn-list table.fn-t th:first-child{min-width:0}
+/* 窄屏：脚注表格允许换行，不横向滚动 */
+@media (max-width:760px){
+  .post-body .fn-list table.fn-t{font-size:12.5px}
+  .post-body .fn-list table.fn-t th,.post-body .fn-list table.fn-t td{
+    padding:7px 6px;white-space:normal;overflow-wrap:anywhere}
+  .post-body .fn-list table.fn-t th{font-size:12.5px}
+}
 /* 脚注内的角标引用（脚注之间互引） */
 .post-body .fn-list sup.fn-ref a{font-size:12px}
 /* 截图上方的来源网址条：可点击，跳原始网页 */
@@ -359,4 +380,5 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
   html{scroll-padding-top:124px}
   .post-body sup.fn-ref{scroll-margin-top:132px}
   .post-body .fn-list p{scroll-margin-top:124px}
+  .post-body .fn-list .fn-item{scroll-margin-top:124px}
 }

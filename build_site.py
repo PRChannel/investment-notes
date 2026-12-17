@@ -348,7 +348,17 @@ a:hover{text-decoration:underline}
 .post-body sup.fn-ref a{color:var(--accent);text-decoration:none;padding:0 2px;font-weight:600}
 .post-body sup.fn-ref a:hover{text-decoration:underline}
 .post-body .fn-list{margin:16px 0 0;padding:0;border-top:1px solid var(--line)}
-/* 悬挂缩进：编号顶格，正文换行后对齐，首行与后续行同一左边界 */
+/* 脚注条目：整条一个容器，内部段落统一字号与行距 */
+.post-body .fn-list .fn-item{margin:0;padding:14px 0 0;scroll-margin-top:88px}
+.post-body .fn-list .fn-item:target{background:#fffbea;
+  box-shadow:-8px 0 0 #fffbea,8px 0 0 #fffbea}
+/* 脚注内所有文字统一 13.5px / 1.75，避免段落与表格字号不一 */
+.post-body .fn-list .fn-item p{margin:0;padding:8px 0 0;font-size:13.5px;
+  line-height:1.75;color:var(--ink2);text-indent:0}
+.post-body .fn-list .fn-item p.fn-head{padding-top:0}
+/* 悬挂缩进：编号顶格，正文换行后对齐 */
+.post-body .fn-list .fn-item p.fn-head{padding-left:1.7em;text-indent:-1.7em}
+/* 旧结构兼容：单段脚注直接用 <p id="fnN"> */
 .post-body .fn-list p{margin:0;padding:10px 0 0 1.7em;text-indent:-1.7em;
   font-size:13.5px;line-height:1.75;color:var(--ink2);scroll-margin-top:88px}
 .post-body .fn-list p:target{background:#fffbea;box-shadow:-8px 0 0 #fffbea,8px 0 0 #fffbea}
@@ -356,15 +366,26 @@ a:hover{text-decoration:underline}
 .post-body .fn-list b{color:var(--ink);font-weight:600}
 .post-body .fn-back{color:var(--faint);text-decoration:none;margin-left:4px;font-size:12px}
 .post-body .fn-back:hover{color:var(--accent)}
-/* 脚注里的表格：脚注是 raw HTML，markdown 表格语法不会被解析，必须用 HTML table */
-.post-body .fn-list table.fn-t{width:auto;min-width:0;margin:10px 0 12px 1.7em;
-  font-size:13px;text-indent:0;border-collapse:collapse}
+/* 脚注里的表格：占满脚注宽度，字号与脚注正文一致 */
+.post-body .fn-list table.fn-t{width:100%;min-width:0;margin:12px 0 14px;
+  font-size:13.5px;line-height:1.6;text-indent:0;border-collapse:collapse;table-layout:auto}
 .post-body .fn-list table.fn-t th,.post-body .fn-list table.fn-t td{
-  padding:6px 12px 6px 0;border-bottom:1px solid var(--line2);white-space:nowrap;
+  padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap;
   text-align:left;min-width:0}
-.post-body .fn-list table.fn-t th{color:var(--sub);font-weight:600;font-size:12.5px;
+.post-body .fn-list table.fn-t th:first-child,.post-body .fn-list table.fn-t td:first-child{
+  padding-left:0}
+.post-body .fn-list table.fn-t th:last-child,.post-body .fn-list table.fn-t td:last-child{
+  padding-right:0;text-align:right}
+.post-body .fn-list table.fn-t th{color:var(--sub);font-weight:600;font-size:13.5px;
   border-bottom:1px solid var(--ink2)}
 .post-body .fn-list table.fn-t td:first-child,.post-body .fn-list table.fn-t th:first-child{min-width:0}
+/* 窄屏：脚注表格允许换行，不横向滚动 */
+@media (max-width:760px){
+  .post-body .fn-list table.fn-t{font-size:12.5px}
+  .post-body .fn-list table.fn-t th,.post-body .fn-list table.fn-t td{
+    padding:7px 6px;white-space:normal;overflow-wrap:anywhere}
+  .post-body .fn-list table.fn-t th{font-size:12.5px}
+}
 /* 脚注内的角标引用（脚注之间互引） */
 .post-body .fn-list sup.fn-ref a{font-size:12px}
 /* 截图上方的来源网址条：可点击，跳原始网页 */
@@ -546,6 +567,7 @@ html{scroll-behavior:smooth;scroll-padding-top:88px}
   html{scroll-padding-top:124px}
   .post-body sup.fn-ref{scroll-margin-top:132px}
   .post-body .fn-list p{scroll-margin-top:124px}
+  .post-body .fn-list .fn-item{scroll-margin-top:124px}
 }
 """
 
@@ -642,6 +664,50 @@ def report_body():
     )
 
 
+def protect_raw(text):
+    """把脚注区（raw HTML）整块挖出来，避免被 markdown 拆散。
+
+    markdown 会把 <div class="fn-list"> 里的内容当普通段落重新解析，
+    还会被后面 "</table>" → "</table></div>" 的替换提前闭合容器，
+    导致脚注后半段掉出 .fn-list 样式（字号变回正文 16px）。
+
+    fn-list 内部还嵌着 .fn-item 的 </div>，所以不能用非贪婪正则，
+    这里按 div 嵌套深度找到真正配对的闭合标签。
+    """
+    blocks = []
+    out = []
+    pos = 0
+    opener = '<div class="fn-list">'
+    while True:
+        start = text.find(opener, pos)
+        if start < 0:
+            out.append(text[pos:])
+            break
+        out.append(text[pos:start])
+        depth = 0
+        i = start
+        end = -1
+        for m in re.finditer(r"<div\b[^>]*>|</div>", text[start:]):
+            depth += 1 if m.group(0) != "</div>" else -1
+            if depth == 0:
+                end = start + m.end()
+                break
+        if end < 0:
+            out.append(text[start:])
+            break
+        blocks.append(text[start:end])
+        out.append("\n\n<!--RAWBLOCK%d-->\n\n" % (len(blocks) - 1))
+        pos = end
+    return "".join(out), blocks
+
+
+def restore_raw(body, blocks):
+    for i, blk in enumerate(blocks):
+        body = body.replace("<p><!--RAWBLOCK%d--></p>" % i, blk)
+        body = body.replace("<!--RAWBLOCK%d-->" % i, blk)
+    return body
+
+
 def part_body(fname, part_title, drop_nums):
     """把一个 md 文件转成文章的一个大节。
 
@@ -674,11 +740,13 @@ def part_body(fname, part_title, drop_nums):
     # 去掉 emoji（标题里的 ⚠️ 等），正文用文字表达
     text = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]\uFE0F?\s?", "", text)
 
+    text, raw_blocks = protect_raw(text)
     body = markdown.markdown(
         text, extensions=["tables", "fenced_code", "attr_list", "sane_lists"],
         output_format="html5",
     )
     body = body.replace("<table>", '<div class="tablewrap"><table>').replace("</table>", "</table></div>")
+    body = restore_raw(body, raw_blocks)
     return '<h2 class="part" id="%s">%s</h2>\n%s' % (part_title, html.escape(part_title), body)
 
 
@@ -697,6 +765,7 @@ def md_body(fname):
         if fn.endswith(".md"):
             text = text.replace("](./%s)" % fn, "](%s.html)" % slug)
     text = text.replace("](./data/)", "](data/snapshot_20261216.json)")
+    text, raw_blocks = protect_raw(text)
     body = markdown.markdown(
         text, extensions=["tables", "fenced_code", "attr_list", "sane_lists"],
         output_format="html5",
@@ -713,6 +782,7 @@ def md_body(fname):
     # 含「待观察」标记的整行高亮
     body = re.sub(r"<tr>((?:(?!</tr>).)*?watch-tag.*?)</tr>",
                   r'<tr class="is-watch">\1</tr>', body, flags=re.S)
+    body = restore_raw(body, raw_blocks)
     return body
 
 
