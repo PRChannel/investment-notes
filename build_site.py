@@ -97,6 +97,10 @@ def jsonld_about():
 # 博文：(slug, 源, 标题, 分类, 日期, 摘要, 是否置顶)
 # 同一次分析的完整记录合并为一篇，不拆成多篇
 POSTS = [
+    ("value-scan", "VALUESCAN", "2026年12月：全市场扫描，盈利质量好、估值合理、股价没涨的 14 只",
+     "选股扫描", "2026-12-18",
+     "从全市场 5582 只 A 股出发，按盈利质量、估值合理、股价没涨三条线索逐层筛选，最终 14 只通过。ROE 三年均 ≥10%、扣非占比 ≥80%、经营现金流/净利 ≥0.8、毛利率与净利率在三级行业前 40%，个股 PE 与 PB 均不超过行业中位 1.2 倍，再用 TTM 重算要求 ≤25 倍，近一年涨幅 ≤+15%、距一年高点回撤 ≥15%。最便宜的铝业三只被剔除：TTM PE 只有 5.3～6.8 倍，但净利率是前三年均值的 1.6～2.4 倍，而沪铝主力近一年跌 12%、处一年区间 6% 分位——铝价在低位而利润率翻倍，是周期高点兑现的利润。行情软件的 PE 等于现价除以 2025 年报 EPS，对暴跌股失真，宁德时代快照 12.8 倍、TTM 只有 10.9 倍。14 只逐只用 F10 复核毛利率、每股净资产、每股经营现金流，三项全部一致。文末附完整漏斗、剔除说明与已知局限。",
+     False),
     ("bank-stocks", "BANK-STOCKS.md", "2026年12月：银行股看着都一样？41家上市银行全量数据对比",
      "行业分析", "2026-12-17",
      "「银行股都差不多」是统计假象。四类银行的中位数确实接近（净息差 1.29%～1.58%），但组内差异是组间差异的 2～3 倍——农商行净息差极差 1.31pp（紫金 1.11% 到常熟 2.42%），是国有大行 0.36pp 的 3.6 倍。最硬的证据是江苏：GDP 5.2%，省内 9 家上市银行质量从 0 分到 8 分。拨备覆盖率是最直接的估值锚：≥350% 的 10 家 PB 中位 0.84、利润增速 +8.1%；<200% 的 9 家 PB 0.42、利润增速 −4.7%，3 家已击穿 150% 监管底线。地方银行的投资逻辑是净息差、不良率、拨备、区域四个维度同时过线，41 家里只有 4 家满足，而它们 PB 已 0.65～0.93——市场定价过了。上海银行是最佳反例：上海 GDP 5.5% 全国第二，但房地产敞口集中爆发，不良率一年从 1.18% 跳到 1.99%，Q3 单季净利 −92.77%。文末附逐家可核的 F10 网址与带网址条截图。",
@@ -137,6 +141,7 @@ MERGE_PARTS = [
 ]
 
 REPORT_SRC = "40万资产配置方案_完整版_20261216.html"
+VALUESCAN_SRC = "value_scan_20261218.html"
 
 # 自定义域名（GitHub Pages 靠 docs/CNAME 识别，丢失后域名即失效）
 CUSTOM_DOMAIN = "touzi.net487.com"
@@ -671,6 +676,57 @@ def report_body():
     )
 
 
+# 价值扫描页的样式覆盖：报告自带 .note/.warn 有底色、.card 有边框，
+# 站点是「白底 + 1px 细线、无卡片」的扁平风格，这里统一压平。
+VS_OVERRIDE = """
+.rb .card{border:0!important;padding:20px 0 0;margin:30px 0 0;
+  border-top:1px solid var(--line)!important}
+.rb .card:first-of-type{border-top:0!important;padding-top:0}
+.rb .note,.rb .warn{background:none!important;border-left:2px solid var(--line)!important;
+  padding:0 0 0 16px!important;margin:22px 0!important;color:var(--ink2);
+  font-size:15px;line-height:1.85}
+.rb .note b,.rb .warn b{color:var(--ink)}
+.rb .tablewrap{margin:20px 0;max-width:100%}
+.rb .tablewrap>table{margin:0}
+@media (max-width:760px){
+  .rb table{font-size:12.5px}
+  .rb th,.rb td{padding:7px 8px}
+  .rb .tablewrap{margin:14px 0}
+}
+"""
+
+
+def valuescan_body():
+    """把价值扫描页的正文、样式、渲染脚本拆出来内嵌进博文。
+
+    与 report_body 的差别：这份报告没有图表，只有一张宽表和一批由 JS 渲染的
+    详情卡片，因此不做图表配色改写；表格已自带 .tablewrap，不再二次包裹。
+    """
+    with open(os.path.join(WORKSPACE, VALUESCAN_SRC), encoding="utf-8") as f:
+        raw = f.read()
+
+    style = re.search(r"<style>(.*?)</style>", raw, re.S).group(1)
+    body = re.search(r"<body[^>]*>(.*)</body>", raw, re.S).group(1)
+    scripts = re.findall(r"<script>(.*?)</script>", raw, re.S)
+    js = scripts[-1] if scripts else ""
+
+    # 剥掉独立页自带的外壳：页头、面包屑、大标题区、页脚、脚本
+    body = re.sub(r"<header class=\"site-head\">.*?</header>", "", body, flags=re.S)
+    body = re.sub(r"<nav class=\"crumb\".*?</nav>", "", body, flags=re.S)
+    body = re.sub(r"<div class=\"post-head\">.*?</div>\s*</div>", "", body, flags=re.S)
+    body = re.sub(r"<footer class=\"site-foot\">.*?</footer>", "", body, flags=re.S)
+    body = re.sub(r"<script>.*?</script>", "", body, flags=re.S)
+    # 去掉外层 wrap（博文已有 .post-wrap）
+    body = re.sub(r'<div class="wrap">', "", body, count=1)
+    body = re.sub(r"</div>\s*$", "", body.rstrip(), count=1)
+
+    return (
+        "<style>%s\n%s</style>"
+        '<div class="rb">%s</div>'
+        "<script>%s</script>" % (scope_css(style), VS_OVERRIDE, body, js)
+    )
+
+
 def protect_raw(text):
     """把脚注区（raw HTML）整块挖出来，避免被 markdown 拆散。
 
@@ -1084,6 +1140,8 @@ def build_post(idx):
         body_html = merged_body()
     elif src == "REPORT":
         body_html = report_body()
+    elif src == "VALUESCAN":
+        body_html = valuescan_body()
     else:
         body_html = md_body(src)
         body_html = re.sub(r"<h1>.*?</h1>", "", body_html, count=1, flags=re.S)
